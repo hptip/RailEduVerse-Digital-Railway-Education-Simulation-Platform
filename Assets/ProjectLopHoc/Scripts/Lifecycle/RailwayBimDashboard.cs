@@ -9,7 +9,7 @@ using SFB;
 using UttVr.BridgePilot;
 
 /// <summary>Adapter for the copied ChiTietSaBan dashboard. All selection routes use the same controller.</summary>
-public sealed class RailwayBimDashboard:MonoBehaviour
+public sealed partial class RailwayBimDashboard:MonoBehaviour
 {
     public RailwayBimController controller;
     public RectTransform listContent,fieldsContent;public GameObject assetPanel;
@@ -28,7 +28,7 @@ public sealed class RailwayBimDashboard:MonoBehaviour
     public RailwayBimWorkbook.Preview PendingImport{get;private set;}
     public Dictionary<string,TMP_InputField> Inputs{get;}=new Dictionary<string,TMP_InputField>();
     readonly List<Button> items=new List<Button>();readonly Dictionary<string,Button> byID=new Dictionary<string,Button>();
-    sealed class Row{public ElementInfoRow view;public TMP_InputField input;}
+    sealed class Row{public ElementInfoRow view;public TMP_InputField input;public GameObject actions;}
     readonly List<Row> rows=new List<Row>();int usedRows;
     string listedContext;
     RailwayBimExplorer explorer;
@@ -38,7 +38,11 @@ public sealed class RailwayBimDashboard:MonoBehaviour
     public IReadOnlyDictionary<string,Button> NavigationButtons=>byID;
     void Start()
     {
-        if (UttWebPresentation.Active) explorer = new RailwayBimExplorer(this, SelectInExplorer);
+        bool desktop = UttWebPresentation.Active;
+#if UNITY_EDITOR
+        desktop |= UnityEditor.SessionState.GetBool("UTTVR.BimRefinement.TestDesktop", false);
+#endif
+        if (desktop) explorer = new RailwayBimExplorer(this, SelectInExplorer);
         controller.Changed+=Refresh;controller.Status+=SetStatus;
         if (explorer == null)
         {
@@ -245,7 +249,7 @@ public sealed class RailwayBimDashboard:MonoBehaviour
     public void ShowStage(string stage){RailwayBimStages.Get(stage);ActiveTab="Lifecycle";ActiveStage=stage;StageView="Profile";historyOffset=0;RefreshInfo();}
     public void ShowStageView(string view){StageView=view;historyOffset=0;RefreshInfo();}
     void Update(){if(explorer!=null){explorer.Tick();return;}for(int i=0;i<stageButtons.Length;i++)if(stageButtons[i]!=null&&stageButtons[i].gameObject.activeInHierarchy)stageButtons[i].transform.localScale=Vector3.Lerp(stageButtons[i].transform.localScale,Vector3.one*(RailwayBimStages.All[i].key==ActiveStage?1.04f:1),1-Mathf.Exp(-Time.unscaledDeltaTime*18));}
-    void BeginRows(){usedRows=0;Inputs.Clear();foreach(var r in rows)r.view.gameObject.SetActive(false);}
+    void BeginRows(){usedRows=0;Inputs.Clear();editableAttributes.Clear();foreach(var r in rows)r.view.gameObject.SetActive(false);}
     void Field(string key,string value,bool editable=false,string unit=null,string displayLabel=null,bool section=false)
     {
         if(usedRows==rows.Count)
@@ -266,7 +270,7 @@ public sealed class RailwayBimDashboard:MonoBehaviour
             var labels=view.GetComponentsInChildren<TMP_Text>(true).Where(t=>!t.transform.IsChildOf(input.transform)&&t.name.Contains("Txt")).ToArray();foreach(var label in labels){bool isName=label.name.Contains("Name");var lr=(RectTransform)label.transform;lr.anchorMin=new Vector2(isName?.02f:.43f,0);lr.anchorMax=new Vector2(isName?.41f:.98f,1);lr.offsetMin=lr.offsetMax=Vector2.zero;label.fontSize=23;label.color=new Color(.90f,.94f,1);label.enableWordWrapping=true;label.alignment=TextAlignmentOptions.MidlineLeft;}
             rows.Add(new Row{view=view,input=input});
         }
-        var row=rows[usedRows++];row.view.gameObject.SetActive(true);row.view.Set((displayLabel??RailwayBimVietnamese.Text(key))+(string.IsNullOrEmpty(unit)?"":" ["+unit+"]"),RailwayBimVietnamese.Text(value));row.input.gameObject.SetActive(editable);row.input.SetTextWithoutNotify(value??"");
+        var row=rows[usedRows++];if(row.actions!=null)row.actions.SetActive(false);row.view.gameObject.SetActive(true);row.view.Set((displayLabel??RailwayBimVietnamese.Text(key))+(string.IsNullOrEmpty(unit)?"":" ["+unit+"]"),RailwayBimVietnamese.Text(value));row.input.gameObject.SetActive(editable);row.input.SetTextWithoutNotify(value??"");
         foreach (var label in row.view.GetComponentsInChildren<TMP_Text>(true).Where(t => !t.transform.IsChildOf(row.input.transform)))
         {
             if (label.name.Contains("Value")) label.gameObject.SetActive(!editable && !section);
@@ -288,9 +292,16 @@ public sealed class RailwayBimDashboard:MonoBehaviour
         for(int i=0;i<stageButtons.Length;i++)SetButtonColor(stageButtons[i],ActiveStage==RailwayBimStages.All[i].key);
         bool web = explorer != null;
         var bridgeEntry = controller.SelectedBridge;
+        if (bridgeEntry != null && ActiveTab == "Lifecycle") StageView = "Profile";
         string selectedId = web ? SelectedElement : bridgeEntry?.assetId ?? controller.SelectedID;
         if (!web && bridgeEntry != null && ActiveTab == "General") ActiveTab = "Technical";
         if (web) explorer.Show(ActiveTab, selectedId);
+        if (attributeDialog != null && attributeDialogContext != EditingContext)
+        {
+            CloseAttributeDialog();
+            pendingAttributes = null;
+            applyButton.interactable = false;
+        }
         BeginRows();bool selected=selectedId!=null,life=ActiveTab=="Lifecycle";
         if (web && ActiveTab == "General") return;
         if (web && controller.GroupSelection is { } scope)
@@ -348,7 +359,10 @@ public sealed class RailwayBimDashboard:MonoBehaviour
         switch(ActiveTab)
         {
             case "General":Field("AssetID",id);Field("DisplayName",asset.DisplayName,true);foreach(var p in typeof(BimAsset).GetProperties().Where(p=>p.Name!="AssetID"&&p.Name!="DisplayName"))Field(p.Name,Convert.ToString(p.GetValue(asset),CultureInfo.InvariantCulture));break;
-            case "Technical":foreach(var p in controller.Store.Properties(id))Field(p.Name,p.Value,true,p.Unit);break;
+            case "Technical":
+                if (!RenderManagedAttributes(id, RailwayBimAttributes.Technical))
+                    foreach (var p in controller.Store.Properties(id)) Field(p.Name,p.Value,!RailwayBimAttributes.Protected(p.Name),p.Unit);
+                break;
             case "Lifecycle":RenderStage(id);break;
             case "Inspection":
                 foreach(var i in controller.Store.Inspections(id)){Field(i.InspectionDate+" — "+i.ConditionGrade,i.Finding+"\n"+i.Inspector+" · "+i.Notes);}
@@ -372,7 +386,7 @@ public sealed class RailwayBimDashboard:MonoBehaviour
         if (lifecycle)
         {
             var stage = RailwayBimStages.Get(ActiveStage);
-            var saved = controller.BridgeStore.Stage(entry.globalId, ActiveStage);
+            if (RenderManagedAttributes(entry.assetId,ActiveStage)) return; var saved = controller.BridgeStore.Stage(entry.globalId, ActiveStage);
             var fields = stage.fields.Where(f => !f.readOnly).ToDictionary(f => f, f => controller.BridgeStore.StageField(entry.globalId, ActiveStage, f.key));
             if (hasSample)
             {
@@ -454,7 +468,7 @@ public sealed class RailwayBimDashboard:MonoBehaviour
             Field("Vai trò", RailwayBimSampleProfiles.Function(sample.Type));
             Field("Tiếp giáp với", RailwayBimSampleProfiles.Interface(sample.Type));
         }
-        if (explorer?.ProfileType(entry.assetId) is { } technicalType) RenderStandardTechnical(technicalType);
+        if (RenderManagedAttributes(entry.assetId,RailwayBimAttributes.Technical)) return; if (explorer?.ProfileType(entry.assetId) is { } technicalType) RenderStandardTechnical(technicalType);
         Field("BridgeUser", "", displayLabel: "DỮ LIỆU NGƯỜI DÙNG", section: true);
         Field("BridgeTechnicalNote", controller.BridgeStore.TechnicalNote(entry.globalId), true, displayLabel: "Ghi chú kỹ thuật");
         foreach (var parameter in controller.BridgeStore.Parameters(entry.globalId))
@@ -534,6 +548,7 @@ public sealed class RailwayBimDashboard:MonoBehaviour
         Field("BlockID", asset.BlockID);
         Field("ChainageStart", Convert.ToString(asset.ChainageStart, CultureInfo.InvariantCulture), unit: "m");
         Field("ChainageEnd", Convert.ToString(asset.ChainageEnd, CultureInfo.InvariantCulture), unit: "m");
+        if (RenderManagedAttributes(id,RailwayBimAttributes.Technical)) return;
         var properties = controller.Store.Properties(id);
         Field("Properties", "", displayLabel: "THÔNG SỐ KỸ THUẬT", section: true);
         foreach (var p in properties.Where(p => !Provenance(p.Name))) TechnicalField(p);
@@ -567,6 +582,7 @@ public sealed class RailwayBimDashboard:MonoBehaviour
             {foreach(var record in controller.Store.Maintenance(id))Field(record.MaintenanceDate+" · "+record.MaintenanceType,record.Description+"\n"+record.Cost.ToString("N0")+" VND · "+record.Result);Field("MaintenanceDate",DateTime.Today.ToString("yyyy-MM-dd"),true);Field("MaintenanceType","",true);Field("Description","",true);Field("Cost","0",true);Field("Result","",true);}
             return;
         }
+        if (RenderManagedAttributes(id,ActiveStage)) return;
         if (explorer?.ProfileType(id) is { } profileType) RenderStandardStage(profileType, stage);
         var state=controller.Store.Stage(id,ActiveStage);Field("Status",state.Status,true,displayLabel:"Trạng thái hồ sơ");var values=controller.Store.StageFields(id,ActiveStage);
         foreach(var field in stage.fields)Field(field.key,values[field.key],!field.readOnly,field.unit,field.label);
@@ -601,6 +617,7 @@ public sealed class RailwayBimDashboard:MonoBehaviour
     }
     public void Save()
     {
+        if (SaveManagedAttributes()) return;
         var bridge = controller.SelectedBridge;
         if (bridge != null)
         {
@@ -636,7 +653,8 @@ public sealed class RailwayBimDashboard:MonoBehaviour
         if(ActiveTab=="General")controller.Store.Rename(id,Inputs["DisplayName"].text);
         else if(ActiveTab=="Technical")
         {
-            var ps=controller.Store.Properties(id);foreach(var p in ps)p.Value=Inputs[explorer == null ? p.Name : "Property:" + p.Name].text;
+            var ps=controller.Store.Properties(id).Where(p=>!RailwayBimAttributes.Protected(p.Name)).ToList();
+            foreach(var p in ps) if(Inputs.TryGetValue(explorer == null ? p.Name : "Property:" + p.Name, out var input))p.Value=input.text;
             if (explorer == null) controller.Store.SaveProperties(id,ps);
             else
             {
@@ -652,6 +670,12 @@ public sealed class RailwayBimDashboard:MonoBehaviour
     public void AddMaintenance(){controller.Store.AddMaintenance(new BimMaintenance{AssetID=controller.SelectedID,MaintenanceDate=Inputs["MaintenanceDate"].text,MaintenanceType=Inputs["MaintenanceType"].text,Description=Inputs["Description"].text,Cost=double.Parse(Inputs["Cost"].text,CultureInfo.InvariantCulture),Result=Inputs["Result"].text});Refresh();SetStatus("Đã lưu bảo trì cho đúng mã tài sản");}
     private void ExportSelectedForWeb()
     {
+        if (controller.Ready && AttributeStore.Contains(DisplayedID))
+        {
+            UttBrowserWorkbook.Download("TaiSanBIM.xlsx", path => RailwayBimWorkbook.Write(path, ExportAttributes()));
+            SetStatus("Đã xuất hồ sơ của " + DisplayedID);
+            return;
+        }
         if(controller.ActiveInfrastructure!=null&&controller.SelectedBridge is { } element)
         {
             UttBrowserWorkbook.Download("TaiSanHaTang.xlsx",path=>RailwayBimWorkbook.Write(path,
@@ -673,6 +697,12 @@ public sealed class RailwayBimDashboard:MonoBehaviour
 
     public void Export(string path)
     {
+        if (controller.Ready && AttributeStore.Contains(DisplayedID))
+        {
+            RailwayBimWorkbook.Write(path, ExportAttributes());
+            SetStatus("Đã xuất hồ sơ: " + path);
+            return;
+        }
         var sheets=controller.ActiveInfrastructure!=null&&controller.SelectedBridge!=null?
             RailwayInfrastructureWorkbook.Export(controller.BridgeStore,controller.SelectedBridge):RailwayBimWorkbook.ExportData(controller.Store);
         RailwayBimWorkbook.Write(path,sheets);
@@ -680,7 +710,15 @@ public sealed class RailwayBimDashboard:MonoBehaviour
     }
     public void Preview(string path)
     {
-        PendingImport=null;pendingInfrastructureImport=null;pendingInfrastructureId=null;applyButton.interactable=false;
+        PendingImport=null;pendingInfrastructureImport=null;pendingInfrastructureId=null;pendingAttributes=null;applyButton.interactable=false;
+        CloseAttributeDialog();
+        if (controller.Ready)
+        {
+            pendingAttributes = PreviewAttributes(path);
+            applyButton.interactable = true;
+            ShowAttributeImport(pendingAttributes);
+            return;
+        }
         if(controller.ActiveInfrastructure!=null&&controller.SelectedBridge is { } element)
         {
             pendingInfrastructureImport=RailwayInfrastructureWorkbook.Read(path,element.assetId);
@@ -695,6 +733,18 @@ public sealed class RailwayBimDashboard:MonoBehaviour
     }
     public void Apply()
     {
+        if (pendingAttributes is { } attributes)
+        {
+            AttributeStore.Commit(attributes.Changes, attributes.Revision, attributes.Legacy == null ? null :
+                () => RailwayBimWorkbook.Apply(controller.Store, attributes.Legacy));
+            pendingAttributes = null;
+            applyButton.interactable = false;
+            CloseAttributeDialog();
+            explorer?.NamesChanged();
+            Refresh();
+            SetStatus("Đã nhập " + attributes.Changes.Count + " thuộc tính.");
+            return;
+        }
         bool infrastructureImport = pendingInfrastructureImport != null;
         if(infrastructureImport)
         {

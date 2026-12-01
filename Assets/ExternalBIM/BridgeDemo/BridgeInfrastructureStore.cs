@@ -82,6 +82,25 @@ namespace UttVr.BridgePilot
             }
         }
 
+        internal static IEnumerable<string> ExistingAttributeIds(BridgeBimCatalog catalog, string stage, string key)
+        {
+            if (catalog == null) return Array.Empty<string>();
+            string path = Path.Combine(Application.persistentDataPath, DatabaseFile(catalog.schema));
+            if (!File.Exists(path) && !Directory.Exists(path)) return Array.Empty<string>();
+            using var source = new SQLiteConnection(path, SQLiteOpenFlags.ReadOnly);
+            HashSet<string> globals;
+            if (stage == "Technical")
+                globals = (key == "TechnicalNote" ? source.QueryScalars<string>("SELECT GlobalId FROM BridgeNotes") :
+                    source.QueryScalars<string>("SELECT GlobalId FROM BridgeParameters WHERE Name=? COLLATE NOCASE", key))
+                    .ToHashSet(StringComparer.Ordinal);
+            else
+                globals = (key == "ProfileStatus" || key == "ProfileNotes" ?
+                    source.QueryScalars<string>("SELECT GlobalId FROM BridgeStages WHERE StageKey=?", stage) :
+                    source.QueryScalars<string>("SELECT GlobalId FROM BridgeStageFields WHERE StageKey=? AND Name=? COLLATE NOCASE", stage, key))
+                    .ToHashSet(StringComparer.Ordinal);
+            return catalog.entries.Where(item => item.IsElement && globals.Contains(item.globalId)).Select(item => item.assetId).ToArray();
+        }
+
         void Require(string id)
         {
             if (!ids.Contains(id)) throw new ArgumentException("Mã cấu kiện không thuộc danh mục cầu.", nameof(id));
@@ -138,9 +157,8 @@ namespace UttVr.BridgePilot
                 db.Execute("INSERT OR REPLACE INTO BridgeStages VALUES (?,?,?,?)", id, stage, status, notes);
                 foreach (var field in fields)
                 {
-                    if (string.IsNullOrWhiteSpace(field.Value))
-                        db.Execute("DELETE FROM BridgeStageFields WHERE GlobalId=? AND StageKey=? AND Name=?", id, stage, field.Key);
-                    else db.Execute("INSERT OR REPLACE INTO BridgeStageFields VALUES (?,?,?,?)", id, stage, field.Key, field.Value);
+                    if (!string.IsNullOrWhiteSpace(field.Value))
+                        db.Execute("INSERT OR REPLACE INTO BridgeStageFields VALUES (?,?,?,?)", id, stage, field.Key, field.Value);
                 }
             });
         }

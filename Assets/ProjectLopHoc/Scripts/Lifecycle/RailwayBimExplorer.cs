@@ -84,7 +84,7 @@ sealed class RailwayBimExplorer
         if (ui.search.placeholder is TMP_Text placeholder)
         {
             placeholder.fontSize = 17;
-            placeholder.text = "Tìm theo tên, mã hoặc “hồ sơ mẫu”…";
+            placeholder.text = "Tìm theo tên hoặc mã cấu kiện…";
         }
         count = Text("Tree count", list, ui.itemTemplate, 13);
         count.color = Muted;
@@ -227,10 +227,10 @@ sealed class RailwayBimExplorer
         profileFilter.onClick.RemoveAllListeners();
         profileFilter.onClick.AddListener(() =>
         {
-            tree.CycleFilter();
-            var text = tree.FilterLabel;
+            tree.ToggleProfileFilter();
+            var text = tree.OnlyCompleteProfiles ? "Đủ hồ sơ" : "Tất cả";
             Label(profileFilter, text, 14);
-            ColorButton(profileFilter, text != "Tất cả");
+            ColorButton(profileFilter, tree.OnlyCompleteProfiles);
             Audit("ProfileFilter," + text + "," + tree.VisibleCount);
         });
         tree.CloseSearch += () => ui.search.SetTextWithoutNotify("");
@@ -285,7 +285,7 @@ sealed class RailwayBimExplorer
 
     public void Refresh(string id)
     {
-        tree.Load(ui.controller.Store, ui.controller.zoneViewer);
+        tree.Load(ui.controller.Store, ui.controller.zoneViewer, ui.controller.Attributes.ProfileIds);
         id = ui.controller.GroupSelection?.Key ?? id;
         if (!fromTree && id != null && ui.search.text.Length > 0 && id != lastSelection)
         {

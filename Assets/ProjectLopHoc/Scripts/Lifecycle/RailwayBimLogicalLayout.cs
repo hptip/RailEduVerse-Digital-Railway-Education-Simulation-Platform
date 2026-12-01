@@ -86,6 +86,14 @@ public static class RailwayBimLogicalLayout
             if (slot.Contains("Bolt", StringComparison.Ordinal)) return "Liên kết vỏ hầm";
             return "Thiết bị và cấu kiện trong hầm";
         }
+        if (entry.assetId.Contains("-WireL-", StringComparison.Ordinal) ||
+            entry.assetId.Contains("-WireR-", StringComparison.Ordinal))
+        {
+            if (slot == "Contact") return "Dây tiếp xúc";
+            if (slot == "Messenger") return "Dây chịu lực";
+            if (slot.StartsWith("Dropper", StringComparison.Ordinal)) return "Dây treo";
+            if (slot.StartsWith("Clamp", StringComparison.Ordinal)) return "Kẹp dây";
+        }
         if (slot.Contains("Wire", StringComparison.Ordinal) || slot.Contains("Cable", StringComparison.Ordinal)) return "Dây và cáp";
         if (slot.Contains("Insulator", StringComparison.Ordinal) || slot.Contains("Ceramic", StringComparison.Ordinal)) return "Cách điện";
         if (slot.Contains("Mast", StringComparison.Ordinal) || slot.Contains("Column", StringComparison.Ordinal)) return "Cột";

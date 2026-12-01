@@ -1,0 +1,18 @@
+<linker>
+  <assembly fullname="Assembly-CSharp">
+    <type fullname="BimAsset" preserve="all" />
+    <type fullname="BimProperty" preserve="all" />
+    <type fullname="BimLifecycle" preserve="all" />
+    <type fullname="BimInspection" preserve="all" />
+    <type fullname="BimMaintenance" preserve="all" />
+    <type fullname="BimHistory" preserve="all" />
+    <type fullname="BimStage" preserve="all" />
+    <type fullname="BimStageField" preserve="all" />
+    <type fullname="BimV3Profile" preserve="all" />
+    <type fullname="BimV3StageProfile" preserve="all" />
+    <type fullname="BimV3Operation" preserve="all" />
+    <type fullname="BimV3OperationEvent" preserve="all" />
+    <type fullname="BimV3Bookmark" preserve="all" />
+    <type fullname="BimV3ScenarioRun" preserve="all" />
+  </assembly>
+</linker>
