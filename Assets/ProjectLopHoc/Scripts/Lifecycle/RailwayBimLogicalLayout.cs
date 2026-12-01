@@ -11,6 +11,7 @@ internal sealed class RailwayBimSelectionScope
     public readonly int ProfileCount;
     public readonly float Start, End;
     public readonly bool WholeRoute;
+    public bool IsSection => Key.StartsWith("section:", StringComparison.Ordinal);
 
     public RailwayBimSelectionScope(string key, string label, IEnumerable<string> assets, IEnumerable<string> zones,
         int profileCount, float start, float end, bool wholeRoute)

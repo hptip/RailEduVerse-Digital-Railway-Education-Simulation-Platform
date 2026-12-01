@@ -46,10 +46,10 @@ public sealed partial class RailwayBimController
         SelectedID = null;
         GroupSelection = scope;
         zoneViewer?.PrepareGroupView();
-        zoneViewer?.OpenScope(scope);
+        bool focusPending = zoneViewer?.OpenScope(scope) == true;
         zoneViewer?.RefineGroupView(scope);
         RefreshScopeView();
-        if (scope.WholeRoute) FocusSelected();
+        if (scope.IsSection && !focusPending) FocusSelected();
         RailwayBimExplorer.Audit($"BimScope,{scope.Key},{scope.AssetIds.Count},{string.Join("|", scope.Zones)}");
         Changed?.Invoke();
     }

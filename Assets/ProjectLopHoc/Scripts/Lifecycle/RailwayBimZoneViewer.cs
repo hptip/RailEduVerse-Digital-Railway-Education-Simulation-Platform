@@ -36,6 +36,7 @@ public sealed class RailwayBimZoneViewer : MonoBehaviour
     bool focusInfrastructure;
     string[] requestedScope;
     bool requestedFocus;
+    RailwayBimSelectionScope pendingSectionFocus;
 
     internal IEnumerable<GameObject> VisibleZones => loaded.Values;
 
@@ -62,15 +63,18 @@ public sealed class RailwayBimZoneViewer : MonoBehaviour
         controller.bridge = productionLoader.ActiveAdapter;
     }
 
-    internal void OpenScope(RailwayBimSelectionScope scope)
+    internal bool OpenScope(RailwayBimSelectionScope scope)
     {
         // The scope keeps all IDs. The route-level view reuses whichever zone is
         // already visible rather than loading the entire 17-scene environment.
-        if (scope.WholeRoute || scope.Zones.Length == 0) return;
+        if (scope.WholeRoute || scope.Zones.Length == 0) return false;
         var desired = scope.Zones.Where(zone => zones.Any(z => z.id == zone)).ToArray();
-        if (desired.Length == 0) return;
+        if (desired.Length == 0) return false;
         string anchor = desired.Contains(ActiveZone) ? ActiveZone : desired[0];
         OpenInternal(anchor, false, desired);
+        if (!scope.IsSection || anchor == DetailedZone || ActiveZone == anchor && !NeedsScopeLoad()) return false;
+        pendingSectionFocus = scope;
+        return true;
     }
 
     public bool OpenInfrastructureAsset(string assetId,bool focus)
@@ -178,6 +182,7 @@ public sealed class RailwayBimZoneViewer : MonoBehaviour
     void OpenInternal(string zoneId, bool focus, string[] scope)
     {
         if (!zones.Any(x => x.id == zoneId)) return;
+        pendingSectionFocus = null;
         pendingBridgeAsset = null;
         pendingBridgeGroup = null;
         activeBridgeGroup = null;
@@ -241,7 +246,12 @@ public sealed class RailwayBimZoneViewer : MonoBehaviour
             if (failed || requested != target)
             {
                 foreach (var instance in incoming.Values) Destroy(instance);
-                if (failed && requested == target) { requested = ActiveZone; requestedScope = null; }
+                if (failed && requested == target)
+                {
+                    requested = ActiveZone;
+                    requestedScope = null;
+                    pendingSectionFocus = null;
+                }
                 if (incoming.Count > 0) releaseAssets = true;
                 continue;
             }
@@ -322,6 +332,12 @@ public sealed class RailwayBimZoneViewer : MonoBehaviour
         }
         RefineGroupView(controller.GroupSelection);
         controller.RefreshScopeView();
+        if (pendingSectionFocus is { } sectionToFocus && !NeedsScopeLoad())
+        {
+            pendingSectionFocus = null;
+            if (ReferenceEquals(sectionToFocus, controller.GroupSelection))
+                controller.FocusSelected();
+        }
     }
 
     void FocusZone(string id)
