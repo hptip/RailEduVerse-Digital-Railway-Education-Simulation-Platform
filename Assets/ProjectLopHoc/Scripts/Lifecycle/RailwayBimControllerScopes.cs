@@ -49,6 +49,7 @@ public sealed partial class RailwayBimController
         zoneViewer?.OpenScope(scope);
         zoneViewer?.RefineGroupView(scope);
         RefreshScopeView();
+        if (scope.WholeRoute) FocusSelected();
         RailwayBimExplorer.Audit($"BimScope,{scope.Key},{scope.AssetIds.Count},{string.Join("|", scope.Zones)}");
         Changed?.Invoke();
     }
