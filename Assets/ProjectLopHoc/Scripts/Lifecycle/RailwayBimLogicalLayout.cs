@@ -11,6 +11,7 @@ internal sealed class RailwayBimSelectionScope
     public readonly int ProfileCount;
     public readonly float Start, End;
     public readonly bool WholeRoute;
+    public bool IsSection => Key.StartsWith("section:", StringComparison.Ordinal);
 
     public RailwayBimSelectionScope(string key, string label, IEnumerable<string> assets, IEnumerable<string> zones,
         int profileCount, float start, float end, bool wholeRoute)
@@ -85,6 +86,14 @@ public static class RailwayBimLogicalLayout
             if (slot.Length > 1 && slot[0] == 'A' && char.IsDigit(slot[1])) return "Vỏ hầm";
             if (slot.Contains("Bolt", StringComparison.Ordinal)) return "Liên kết vỏ hầm";
             return "Thiết bị và cấu kiện trong hầm";
+        }
+        if (entry.assetId.Contains("-WireL-", StringComparison.Ordinal) ||
+            entry.assetId.Contains("-WireR-", StringComparison.Ordinal))
+        {
+            if (slot == "Contact") return "Dây tiếp xúc";
+            if (slot == "Messenger") return "Dây chịu lực";
+            if (slot.StartsWith("Dropper", StringComparison.Ordinal)) return "Dây treo";
+            if (slot.StartsWith("Clamp", StringComparison.Ordinal)) return "Kẹp dây";
         }
         if (slot.Contains("Wire", StringComparison.Ordinal) || slot.Contains("Cable", StringComparison.Ordinal)) return "Dây và cáp";
         if (slot.Contains("Insulator", StringComparison.Ordinal) || slot.Contains("Ceramic", StringComparison.Ordinal)) return "Cách điện";

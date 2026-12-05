@@ -22,7 +22,7 @@ sealed class RailwayBimTree
         public string ZoneToOpen, Type;
         public int LeafCount, Profiles;
         public float Start, End;
-        public bool HasProfile, HasTemplate;
+        public bool HasProfile;
 
 
         public Node Parent;
@@ -34,6 +34,7 @@ sealed class RailwayBimTree
     sealed class Row
     {
         public Button Button;
+        public Button Expand;
         public TMP_Text Label;
         public TMP_Text Icon;
         public Image Folder;
@@ -53,7 +54,7 @@ sealed class RailwayBimTree
     readonly List<Row> rows = new List<Row>();
     readonly Dictionary<string, Node> groups = new(StringComparer.Ordinal);
     readonly Action<RailwayBimSelectionScope> selectGroup;
-    int filter;
+    bool onlyCompleteProfiles;
     readonly ScrollRect scroll;
     readonly Button template;
     readonly TMP_Text count;
@@ -74,7 +75,7 @@ sealed class RailwayBimTree
         scroll.onValueChanged.AddListener(_ => Render());
     }
 
-    public void Load(RailwayBimStore store, RailwayBimZoneViewer viewer)
+    public void Load(RailwayBimStore store, RailwayBimZoneViewer viewer, IReadOnlyCollection<string> standardizedProfiles)
     {
         if (roots.Count != 0) return;
         var route = Group(null, "route:YTH", "Tuyến Yên Tử – Hạ Long Xanh");
@@ -139,16 +140,13 @@ sealed class RailwayBimTree
                 AddStructurePart(type, entry, RailwayBimZoneViewer.BridgeZone, category, BridgeLabel(entry));
             }
         }
-        var existingProfiles = store.CompleteProfileIds().Concat(BridgeInfrastructureStore.CompleteUserProfileIds(infrastructure))
-            .Concat(BridgeInfrastructureStore.CompleteUserProfileIds(bridge));
-        foreach (string id in existingProfiles)
+        foreach (string id in standardizedProfiles)
             if (assets.TryGetValue(id, out var leaf)) leaf.HasProfile = true;
         foreach (var definition in RailwayBimLogicalLayout.Sections)
         {
             var section = sections[definition.Key];
             if (section.Children.Count == 0) continue;
             AddGroup(section, route);
-            AllocateProfiles(section);
         }
         SetDepth(route, 0);
         CountProfiles(route);
@@ -210,30 +208,6 @@ sealed class RailwayBimTree
             foreach (var leaf in Leaves(child)) yield return leaf;
     }
 
-    static void AllocateProfiles(Node section)
-    {
-        const int maximum = 150;
-        var leaves = Leaves(section).ToArray();
-        int count = 0;
-        foreach (var leaf in leaves.Where(leaf => RailwayBimSampleProfiles.Contains(leaf.Key)))
-        {
-            leaf.HasProfile = true;
-            leaf.HasTemplate = true;
-            count++;
-        }
-        var queues = leaves.Where(leaf => !leaf.HasTemplate).GroupBy(leaf => leaf.Type ?? "")
-            .OrderBy(group => group.Key, StringComparer.Ordinal)
-            .Select(group => new Queue<Node>(group.OrderBy(leaf => leaf.Key, StringComparer.Ordinal))).ToArray();
-        while (count < maximum && queues.Any(queue => queue.Count > 0))
-            foreach (var queue in queues)
-            {
-                if (queue.Count == 0 || count == maximum) continue;
-                var leaf = queue.Dequeue();
-                leaf.HasProfile = leaf.HasTemplate = true;
-                count++;
-            }
-    }
-
     static void CountProfiles(Node node)
     {
         if (node.IsElement)
@@ -254,18 +228,18 @@ sealed class RailwayBimTree
         assets.TryGetValue(id, out node) || groups.TryGetValue(id, out node);
 
     public string ProfileType(string id) =>
-        id != null && assets.TryGetValue(id, out var node) && node.HasTemplate ? node.Type : null;
+        id != null && assets.TryGetValue(id, out var node) && node.HasProfile ? node.Type : null;
 
-    public void CycleFilter()
+    public void ToggleProfileFilter()
     {
-        filter = (filter + 1) % 3;
+        onlyCompleteProfiles = !onlyCompleteProfiles;
         SetTop(0);
         Rebuild();
     }
 
-    public string FilterLabel => filter == 1 ? "Có hồ sơ" : filter == 2 ? "Chưa có hồ sơ" : "Tất cả";
+    public bool OnlyCompleteProfiles => onlyCompleteProfiles;
 
-    bool PassesFilter(Node n) => filter == 0 || (filter == 1 ? n.Profiles > 0 : n.LeafCount > n.Profiles);
+    bool PassesFilter(Node n) => !onlyCompleteProfiles || n.Profiles > 0;
 
     void SelectScope(Node node)
     {
@@ -379,7 +353,9 @@ sealed class RailwayBimTree
             }
         }
         var route = roots.FirstOrDefault();
-        string stats = route == null ? "" : $" · {route.Profiles:N0}/{route.LeafCount:N0} có hồ sơ";
+        string stats = route == null ? "" : onlyCompleteProfiles
+            ? $" · {route.Profiles:N0} cấu kiện đủ hồ sơ"
+            : $" · {route.Profiles:N0}/{route.LeafCount:N0} đủ hồ sơ";
         count.text = query.Length == 0 ? $"{visible.Count:N0} mục đang mở" + stats :
             $"{visible.Count:N0} kết quả" + (visible.Count == SearchLimit ? " · Giới hạn 150" : "") + stats;
         scroll.content.sizeDelta = new Vector2(0, visible.Count * RowHeight);
@@ -390,7 +366,7 @@ sealed class RailwayBimTree
     IEnumerable<Node> SearchResults() => searchableGroups.Concat(orderedAssets);
 
     bool Matches(Node node) => node.SearchText.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0 ||
-        node.HasTemplate && "hồ sơ mẫu ho so mau".IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0;
+        node.HasProfile && "đủ hồ sơ du ho so".IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0;
 
     void Append(Node node)
     {
@@ -405,18 +381,8 @@ sealed class RailwayBimTree
         if (node == null) return;
         if (!node.IsElement)
         {
-            long started = RailwayBimExplorer.BeginMetric();
-            if (!expanded.Add(node.Key)) expanded.Remove(node.Key);
-            if (query.Length > 0)
-            {
-                expanded.Add(node.Key);
-                for (var cursor = node.Parent; cursor != null; cursor = cursor.Parent) expanded.Add(cursor.Key);
-                query = "";
-                CloseSearch?.Invoke();
-            }
             SelectScope(node);
             Rebuild();
-            RailwayBimExplorer.Metric("ExpandOrCollapse", started, VisibleCount, PooledCount);
             return;
         }
         string id = node.Asset.AssetID;
@@ -425,6 +391,22 @@ sealed class RailwayBimTree
         lastClick = id;
         clickTime = now;
         select(id, focus || id.StartsWith("G2-", StringComparison.Ordinal) || id.StartsWith("BRIDGE-", StringComparison.Ordinal));
+    }
+
+    void ToggleBranch(Row row)
+    {
+        var node = row.Node;
+        if (node == null || node.IsElement) return;
+        long started = RailwayBimExplorer.BeginMetric();
+        if (!expanded.Add(node.Key)) expanded.Remove(node.Key);
+        if (query.Length > 0)
+        {
+            for (var cursor = node; cursor != null; cursor = cursor.Parent) expanded.Add(cursor.Key);
+            query = "";
+            CloseSearch?.Invoke();
+        }
+        Rebuild();
+        RailwayBimExplorer.Metric("ExpandOrCollapse", started, VisibleCount, PooledCount);
     }
 
     public event Action CloseSearch;
@@ -456,6 +438,13 @@ sealed class RailwayBimTree
             Tooltip = button.gameObject.AddComponent<RailwayBimTooltip>() };
         row.Tooltip.Target = hint;
         button.onClick.AddListener(() => Click(row));
+        var hit = RailwayBimExplorer.Rect("Mở hoặc thu gọn", button.transform);
+        var image = hit.gameObject.AddComponent<Image>();
+        image.color = Color.clear;
+        row.Expand = hit.gameObject.AddComponent<Button>();
+        row.Expand.targetGraphic = image;
+        row.Expand.transition = Selectable.Transition.None;
+        row.Expand.onClick.AddListener(() => ToggleBranch(row));
         return row;
     }
 
@@ -483,6 +472,8 @@ sealed class RailwayBimTree
             float indent = 7 + Mathf.Min(level, 8) * 19;
             RailwayBimExplorer.Fill(row.Label.rectTransform, indent + 38, 0, 5, 0);
             RailwayBimExplorer.Top(row.Icon.rectTransform, 0, RowHeight - 2, indent, 0, 30);
+            row.Expand.gameObject.SetActive(!node.IsElement);
+            RailwayBimExplorer.Top((RectTransform)row.Expand.transform, 0, RowHeight, indent, 0, 20);
             row.Folder.gameObject.SetActive(!node.IsElement);
             if (!node.IsElement) RailwayBimExplorer.Top(row.Folder.rectTransform, 14, 11, indent + 16, 0, 15);
             row.ElementMark.gameObject.SetActive(node.IsElement);

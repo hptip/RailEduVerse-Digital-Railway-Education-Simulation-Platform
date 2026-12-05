@@ -19,7 +19,20 @@ public sealed partial class RailwayBimController:MonoBehaviour
     public event Action Changed;public event Action<string> Status;
     public string LastStatus{get;private set;}public double LastTransitionMilliseconds{get;private set;}
     public bool Measuring{get;private set;}public float LastMeasurement{get;private set;}
-    public string DatabasePath=>Application.isEditor?Path.Combine(Directory.GetParent(Application.dataPath).FullName,"UserData","QuanLyVongDoiTaiSan.db"):Path.Combine(Application.persistentDataPath,"QuanLyVongDoiTaiSan.db");
+    public string DatabasePath
+    {
+        get
+        {
+            string project = Directory.GetParent(Application.dataPath).FullName;
+#if UNITY_EDITOR
+            string testDatabase = UnityEditor.SessionState.GetString("UTTVR.BimRefinement.TestDatabase", "");
+            if (!string.IsNullOrEmpty(testDatabase))
+                return Path.Combine(project, "Temp", Path.GetFileName(testDatabase));
+#endif
+            return Application.isEditor ? Path.Combine(project, "UserData", "QuanLyVongDoiTaiSan.db") :
+                Path.Combine(Application.persistentDataPath, "QuanLyVongDoiTaiSan.db");
+        }
+    }
     Dictionary<string,RailwayBimCatalog.Block> blocks;Dictionary<string,RailwayBimCatalog.Segment> segments;
     Dictionary<string,BimAssetProxy> overview=new Dictionary<string,BimAssetProxy>(),visible=new Dictionary<string,BimAssetProxy>();
     List<BimAssetProxy> blockPool=new List<BimAssetProxy>(),partPool=new List<BimAssetProxy>();Transform blockRoot,detailRoot;Vector3? measureStart;LineRenderer measureLine;

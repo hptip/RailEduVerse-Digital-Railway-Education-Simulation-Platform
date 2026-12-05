@@ -83,7 +83,7 @@ Backend/venv/
 
 # Cục bộ: rác chờ xoá, backup scene, dữ liệu ray cũ để khôi phục, trigger pipeline
 /_to_delete/
-/Backups/
+/Backups/RayCu_*/
 /Assets/ProjectLopHoc/Generated/QuestRailway/_RayCu_YenTuQuestRails/
 /Assets/ProjectLopHoc/Generated/QuestRailway/_RayCu_YenTuQuestRails.meta
 /RayPipeline.*
