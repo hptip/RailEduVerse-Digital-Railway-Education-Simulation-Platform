@@ -30,7 +30,7 @@ public sealed class UttLoadingScreen : MonoBehaviour
     /// Các scene có màn hình chờ. Hiện chỉ bật cho Quản lý vòng đời tài sản.
     /// Muốn thêm: ghi tên scene vào đây, ví dụ "Classroom", "UTTCampus", "Showroom", "YenTuHaLongXanh", "Login".
     /// </summary>
-    static readonly string[] EnabledScenes = { "QuanLyVongDoiTaiSan" };
+    static readonly string[] EnabledScenes = { "QuanLyVongDoiTaiSan", "ThucHanhBaoTri" };
 
     const float MaxWait = 60f;      // dù thế nào cũng tự ẩn sau 60 giây
     const float ReadyWait = 45f;    // chờ scene sẵn sàng tối đa 45 giây
@@ -163,6 +163,7 @@ public sealed class UttLoadingScreen : MonoBehaviour
         "Showroom" => "Phòng trưng bày",
         "YenTuHaLongXanh" => "Yên Tử – Hạ Long",
         "QuanLyVongDoiTaiSan" => "Quản lý vòng đời tài sản",
+        "ThucHanhBaoTri" => "Thực hành bảo trì đường ray",
         "Login" => "Đăng nhập",
         _ => scene
     };

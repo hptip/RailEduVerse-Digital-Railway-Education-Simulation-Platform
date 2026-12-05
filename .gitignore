@@ -80,3 +80,10 @@ crashlytics-build.properties
 Backend/*.db
 Backend/__pycache__/
 Backend/venv/
+
+# Cục bộ: rác chờ xoá, backup scene, dữ liệu ray cũ để khôi phục, trigger pipeline
+/_to_delete/
+/Backups/
+/Assets/ProjectLopHoc/Generated/QuestRailway/_RayCu_YenTuQuestRails/
+/Assets/ProjectLopHoc/Generated/QuestRailway/_RayCu_YenTuQuestRails.meta
+/RayPipeline.*

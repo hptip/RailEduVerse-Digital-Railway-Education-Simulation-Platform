@@ -50,6 +50,9 @@ public sealed class UttMinimap : MonoBehaviour
                 return new SceneCfg { enabled = true, area = 160f, clipAbove = 6f, zoom = 60f, teleport = true };
             case "UTTCampus":
                 return new SceneCfg { enabled = true, area = 360f, clipAbove = 35f, zoom = 110f, teleport = true };
+            case "ThucHanhBaoTri":
+                // Khu vực thi công nhỏ, có tường giới hạn: không cho dịch chuyển ra ngoài.
+                return new SceneCfg { enabled = true, area = 140f, clipAbove = 8f, zoom = 50f, teleport = false };
             case "YenTuHaLongXanh":
                 // Người chơi ngồi trên tàu đang chạy: không dịch chuyển, vùng chụp rộng để đỡ phải chụp lại.
                 return new SceneCfg { enabled = true, area = 600f, clipAbove = 60f, zoom = 220f, teleport = false };
