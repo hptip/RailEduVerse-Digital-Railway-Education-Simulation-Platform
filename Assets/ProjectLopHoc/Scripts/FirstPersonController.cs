@@ -119,6 +119,9 @@ public class FirstPersonController : NetworkBehaviour, ITunnelingVignetteProvide
     [Networked] public float NetTrainLocalYaw { get; set; }
     /// <summary>Ghế khách đang ngồi: 0 = không ngồi, n = ghế số n-1 (UttTrainSeats).</summary>
     [Networked] public int NetSeat { get; set; }
+    /// <summary>Model nhân vật đang dùng (UttAvatarCatalog: 0 = mặc định, 1 = Chisa, 2 = Master Chief).</summary>
+    [Networked] public int NetAvatar { get; set; }
+    private int _avatarShown = -1;
     private int _passengerSeat = -1;
     private Transform _preSeatCar;      // chỗ đứng ngay trước khi ngồi, tính theo toa (để đứng dậy vẫn ở trong toa)
     private Vector3 _preSeatLocal;
@@ -266,12 +269,20 @@ public class FirstPersonController : NetworkBehaviour, ITunnelingVignetteProvide
             bool isLecturer = UttSession.IsLecturer;
             NetworkPlayerName = myName;
             NetworkPlayerRole = isLecturer ? "Giảng viên" : "Lớp: 74DCTT21";
+            NetAvatar = UttAvatarCatalog.Selected;
         }
     }
 
     private void Update()
     {
         if (!HasStateAuthority) return;
+
+        // Đổi model trong menu E → Cài đặt: gửi cho người khác.
+        if (Object != null && Object.IsValid)
+        {
+            int avatar = UttAvatarCatalog.Selected;
+            if (NetAvatar != avatar) NetAvatar = avatar;
+        }
 
         RefreshXRMode();
 
@@ -1119,15 +1130,43 @@ public class FirstPersonController : NetworkBehaviour, ITunnelingVignetteProvide
     private void UpdateWebAvatar()
     {
         bool show = UttWebPresentation.Active && !isDriving && UttWebView.ThirdPersonActive;
-        if (show && _webAvatar == null && webAvatarPrefab != null)
-            _webAvatar = UttWebAvatar.Create(transform, webAvatarPrefab, webAvatarController, moveSpeed);
+        int avatarIndex = UttAvatarCatalog.Selected;
+        DropAvatarIfChanged(avatarIndex);
+        if (show && _webAvatar == null)
+            CreateAvatar(avatarIndex, false);
         if (_webAvatar != null)
         {
             _webAvatar.SetVisible(show);
             _webAvatar.Seated = _passengerSeat >= 0;
+            _webAvatar.Airborne = IsAirborne();
         }
         // Góc nhìn thứ ba: model người đã hiện thì ẩn khối trắng để không bị chồng 2 model.
         if (UttWebPresentation.Active) SetDefaultBodyVisible(!(show && _webAvatar != null && _webAvatar.IsShowing));
+    }
+
+    /// <summary>Người chơi đổi sang model khác: bỏ model cũ, khung hình sau tạo model mới.</summary>
+    private void DropAvatarIfChanged(int avatarIndex)
+    {
+        if (_webAvatar == null || _avatarShown == avatarIndex) return;
+        Destroy(_webAvatar.gameObject);
+        _webAvatar = null;
+        _avatarShown = -1;
+    }
+
+    private void CreateAvatar(int avatarIndex, bool remote)
+    {
+        var prefab = UttAvatarCatalog.Prefab(avatarIndex, webAvatarPrefab);
+        if (prefab == null) return;
+        _webAvatar = UttWebAvatar.Create(transform, prefab, webAvatarController, moveSpeed, remote);
+        _avatarShown = avatarIndex;
+    }
+
+    /// <summary>Đang nhảy hoặc rơi (không tính lúc ngồi ghế, lái tàu).</summary>
+    private bool IsAirborne()
+    {
+        if (isDriving || _passengerSeat >= 0 || _ncc == null || !_ncc.enabled) return false;
+        if (!HasStateAuthority && NetSeat > 0) return false;
+        return !_ncc.Grounded;
     }
 
     /// <summary>
@@ -1141,12 +1180,15 @@ public class FirstPersonController : NetworkBehaviour, ITunnelingVignetteProvide
         var tier = _lod.tier;
         bool wantAvatar = tier == UttAvatarLod.Tier.Full || tier == UttAvatarLod.Tier.Mid;
 
-        if (wantAvatar && _webAvatar == null && webAvatarPrefab != null)
-            _webAvatar = UttWebAvatar.Create(transform, webAvatarPrefab, webAvatarController, moveSpeed, true);
+        int avatarIndex = UttAvatarCatalog.Clamp(NetAvatar);
+        DropAvatarIfChanged(avatarIndex);
+        if (wantAvatar && _webAvatar == null)
+            CreateAvatar(avatarIndex, true);
         if (_webAvatar != null)
         {
             _webAvatar.SetVisible(wantAvatar);
             _webAvatar.Seated = isDriving || NetSeat > 0;
+            _webAvatar.Airborne = IsAirborne();
             if (wantAvatar) _webAvatar.SetTier(tier);
         }
 

@@ -50,6 +50,9 @@ public sealed class UttMinimap : MonoBehaviour
                 return new SceneCfg { enabled = true, area = 160f, clipAbove = 6f, zoom = 60f, teleport = true };
             case "UTTCampus":
                 return new SceneCfg { enabled = true, area = 360f, clipAbove = 35f, zoom = 110f, teleport = true };
+            case "ThucHanhBaoTri":
+                // Khu vực thi công nhỏ, có tường giới hạn: không cho dịch chuyển ra ngoài.
+                return new SceneCfg { enabled = true, area = 140f, clipAbove = 8f, zoom = 50f, teleport = false };
             case "YenTuHaLongXanh":
                 // Người chơi ngồi trên tàu đang chạy: không dịch chuyển, vùng chụp rộng để đỡ phải chụp lại.
                 return new SceneCfg { enabled = true, area = 600f, clipAbove = 60f, zoom = 220f, teleport = false };
@@ -301,13 +304,15 @@ public sealed class UttMinimap : MonoBehaviour
         var kb = Keyboard.current;
         if (kb == null || IsTyping() || SceneQuickMenu.IsOpen) return;
 
+        // Bài thực hành bảo trì đang mở bảng của nó (nhiệm vụ, sổ tay, ra đề…): không mở chồng bản đồ lên.
+        bool practiceUi = RailPracticeManager.UiOpen;
         if (kb.mKey.wasPressedThisFrame && !UttProfilePanel.IsOpen)
         {
-            if (WorldMapOpen) CloseWorldMap(); else OpenWorldMap();
+            if (WorldMapOpen) CloseWorldMap(); else if (!practiceUi) OpenWorldMap();
         }
         else if (WorldMapOpen && kb.escapeKey.wasPressedThisFrame) CloseWorldMap();
 
-        if (UttProfilePanel.IsOpen || WorldMapOpen) return;
+        if (UttProfilePanel.IsOpen || WorldMapOpen || practiceUi) return;
 
         if (kb.equalsKey.wasPressedThisFrame || kb.numpadPlusKey.wasPressedThisFrame) Zoom(-1f);
         if (kb.minusKey.wasPressedThisFrame || kb.numpadMinusKey.wasPressedThisFrame) Zoom(1f);

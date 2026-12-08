@@ -29,6 +29,7 @@ public sealed class SceneQuickMenu : MonoBehaviour
         ("Showroom", "Phòng trưng bày"),
         ("YenTuHaLongXanh", "Yên Tử – Hạ Long"),
         ("QuanLyVongDoiTaiSan", "Quản lý vòng đời tài sản"),
+        ("ThucHanhBaoTri", "Thực hành bảo trì đường ray"),
     };
 
     private Canvas _canvas;
@@ -308,9 +309,10 @@ public sealed class SceneQuickMenu : MonoBehaviour
         for (int i = 0; i < Destinations.Length; i++)
         {
             int destinationIndex = i;
-            float y = 160f - i * 88f;
+            float step = Destinations.Length > 5 ? 74f : 88f;
+            float y = 160f - i * step;
             Button button = CreateButton(panel, Destinations[i].label,
-                new Vector2(0f, y), new Vector2(650f, 70f),
+                new Vector2(0f, y), new Vector2(650f, step - 16f),
                 () => LoadDestination(destinationIndex));
             _buttons.Add(button);
         }

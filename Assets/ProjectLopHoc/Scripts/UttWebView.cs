@@ -164,7 +164,9 @@ public sealed class UttWebViewRunner : MonoBehaviour
                            (kb.lKey.wasPressedThisFrame || kb.tabKey.wasPressedThisFrame || kb.escapeKey.wasPressedThisFrame);
 
         // Gõ chat không mở khoá chuột (vẫn ở góc nhìn thứ nhất/thứ ba, chỉ khoá di chuyển và xoay).
-        if (RailwayBimDashboard.StandaloneInformationOpen || SceneQuickMenu.IsOpen || UttProfilePanel.IsOpen || UttMinimap.WorldMapOpen || UttClassPanel.IsOpen || UttPresenter.ZoomOpen || UttQuizLive.IsOpen || (typing && !UttChat.IsTyping) || alt || openedPanel)
+        // Bài thực hành bảo trì đang mở bảng (nhiệm vụ, chọn lỗi, kết quả…): hiện chuột để bấm thẳng vào nút.
+        bool practiceUi = RailPracticeManager.UiOpen;
+        if (practiceUi || RailwayBimDashboard.StandaloneInformationOpen || SceneQuickMenu.IsOpen || UttProfilePanel.IsOpen || UttMinimap.WorldMapOpen || UttClassPanel.IsOpen || UttPresenter.ZoomOpen || UttQuizLive.IsOpen || (typing && !UttChat.IsTyping) || alt || openedPanel)
         {
             if (Cursor.lockState == CursorLockMode.Locked) Unlock();
         }
@@ -181,7 +183,7 @@ public sealed class UttWebViewRunner : MonoBehaviour
         }
 
         bool locked = Cursor.lockState == CursorLockMode.Locked;
-        UpdateUi(locked, !locked && !SceneQuickMenu.IsOpen && !UttProfilePanel.IsOpen && !UttMinimap.WorldMapOpen);
+        UpdateUi(locked, !locked && !practiceUi && !SceneQuickMenu.IsOpen && !UttProfilePanel.IsOpen && !UttMinimap.WorldMapOpen);
 #endif
     }
 
@@ -221,14 +223,17 @@ public sealed class UttWebViewRunner : MonoBehaviour
             _player = FindLocalPlayer();
         }
 
-        if (_keysPanel.activeSelf != _keysVisible) _keysPanel.SetActive(_keysVisible);
-        if (_keysTab.activeSelf == _keysVisible) _keysTab.SetActive(!_keysVisible);
-        if (!_keysVisible) return;
+        // Bảng của bài thực hành bảo trì nằm giữa màn hình: tạm ẩn bảng phím để không đè lên.
+        bool show = _keysVisible && !RailPracticeManager.UiOpen;
+        if (_keysPanel.activeSelf != show) _keysPanel.SetActive(show);
+        bool showTab = !_keysVisible && !RailPracticeManager.UiOpen;
+        if (_keysTab.activeSelf != showTab) _keysTab.SetActive(showTab);
+        if (!show) return;
 
         // Chỉ dựng lại chữ khi trạng thái đổi (tránh tạo chuỗi mới mỗi khung hình → giật do dọn rác).
         bool driving = _player != null && _player.isDriving;
         int state = (driving ? 1 : 0) | (UttWebView.MouseLookActive ? 2 : 0) | ((int)UttWebView.Current << 2)
-                    | (_hasDashboard ? 16 : 0) | (_hasSeat ? 32 : 0);
+                    | (_hasDashboard ? 16 : 0) | (_hasSeat ? 32 : 0) | (RailPracticeManager.Instance != null ? 64 : 0);
         if (state == _lastKeyState) return;
         _lastKeyState = state;
         string text = BuildKeyHints();
@@ -269,7 +274,14 @@ public sealed class UttWebViewRunner : MonoBehaviour
             Key(sb, "W A S D", "Di chuyển");
             Key(sb, "Space", "Nhảy");
             Key(sb, locked ? "Di chuột" : "Giữ chuột phải", "Xoay góc nhìn");
-            Key(sb, "Chuột trái", "Tương tác");
+            if (RailPracticeManager.Instance != null)
+            {
+                Key(sb, "Chuột trái", "Kiểm tra chi tiết, hỏi đốc công, bấm nút");
+                Key(sb, "N", "Bảng nhiệm vụ (chọn bài, nộp, sổ tay…)");
+                Key(sb, "Esc", "Đóng bảng");
+                Key(sb, "Enter", "Nút màu cam của bảng");
+            }
+            else Key(sb, "Chuột trái", "Tương tác");
             if (_hasSeat) Key(sb, "F", "Ngồi ghế lái (khi đứng gần)");
         }
 

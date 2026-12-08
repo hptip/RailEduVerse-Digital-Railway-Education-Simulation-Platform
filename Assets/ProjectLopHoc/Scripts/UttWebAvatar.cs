@@ -11,6 +11,7 @@ using UnityEngine.SceneManagement;
 ///  - Tự co giãn model về chiều cao ~1,75 m và đặt chân chạm đất.
 ///  - Animator "Speed" (0 = đứng, 0,5 = đi, 1 = chạy) lấy theo tốc độ di chuyển thực tế.
 ///  - Quay mặt theo hướng di chuyển.
+///  - Nhảy: tư thế co chân, giơ tay tính bằng HumanPoseHandler nên dùng được cho mọi model Humanoid (GV, Chisa, Master Chief…).
 /// </summary>
 [DefaultExecutionOrder(100)] // chạy sau FirstPersonController (đặt vị trí người chơi khác trên tàu) rồi mới tính tốc độ
 public sealed class UttWebAvatar : MonoBehaviour
@@ -39,6 +40,28 @@ public sealed class UttWebAvatar : MonoBehaviour
 
     /// <summary>Đang ngồi ghế lái: đứng yên, quay theo hướng ghế (chưa có animation ngồi).</summary>
     public bool Seated { get; set; }
+
+    /// <summary>Đang ở trên không (nhảy / rơi). FirstPersonController đặt theo NetworkCharacterController.Grounded.</summary>
+    public bool Airborne { get; set; }
+
+    // Tư thế nhảy: trộn vào pose của Animator theo _jumpWeight (0 = đi/đứng bình thường, 1 = tư thế nhảy).
+    HumanPoseHandler _poseHandler;
+    HumanPose _pose;
+    float _jumpWeight;
+    float _airTime;
+    static int[] _jumpMuscles;
+    static float[] _jumpTargets;
+
+    static readonly (string muscle, float value)[] JumpPose =
+    {
+        ("Left Upper Leg Front-Back", 0.55f), ("Right Upper Leg Front-Back", 0.35f),
+        ("Left Lower Leg Stretch", -0.55f), ("Right Lower Leg Stretch", -0.45f),
+        ("Left Foot Up-Down", 0.3f), ("Right Foot Up-Down", 0.3f),
+        ("Left Arm Down-Up", 0.45f), ("Right Arm Down-Up", 0.45f),
+        ("Left Arm Front-Back", 0.3f), ("Right Arm Front-Back", 0.3f),
+        ("Left Forearm Stretch", 0.4f), ("Right Forearm Stretch", 0.4f),
+        ("Spine Front-Back", 0.12f), ("Chest Front-Back", 0.08f),
+    };
 
     /// <summary>Đã co giãn xong và đang được vẽ.</summary>
     public bool IsShowing => _visible && _fitted && gameObject.activeInHierarchy;
@@ -74,6 +97,9 @@ public sealed class UttWebAvatar : MonoBehaviour
         avatar._animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
         avatar._animator.Rebind();
         avatar.ReportAnimatorProblems(prefab.name);
+        var av = avatar._animator.avatar;
+        if (av != null && av.isValid && av.isHuman)
+            avatar._poseHandler = new HumanPoseHandler(av, avatar._animator.transform);
 
         avatar._renderers = model.GetComponentsInChildren<Renderer>(true);
         foreach (var r in avatar._renderers)
@@ -203,6 +229,8 @@ public sealed class UttWebAvatar : MonoBehaviour
             }
         }
 
+        ApplyJumpPose(dt);
+
         if (Seated)
         {
             transform.localRotation = Quaternion.identity; // nhìn theo hướng ghế
@@ -212,6 +240,54 @@ public sealed class UttWebAvatar : MonoBehaviour
             Quaternion want = Quaternion.LookRotation(flat.normalized, _owner.up);
             transform.rotation = Quaternion.Slerp(transform.rotation, want, 1f - Mathf.Exp(-12f * dt));
         }
+    }
+
+    /// <summary>Trộn tư thế nhảy vào pose Animator vừa tính (chạy sau Animator trong LateUpdate).</summary>
+    void ApplyJumpPose(float dt)
+    {
+        // Bỏ qua các lần rời đất rất ngắn (bước qua mép bậc, dốc) để nhân vật không giật tư thế.
+        _airTime = Airborne && !Seated ? _airTime + dt : 0f;
+        float target = _airTime > 0.08f ? 1f : 0f;
+        // Bật lên nhanh, tiếp đất chậm hơn một chút cho mềm.
+        _jumpWeight = Mathf.MoveTowards(_jumpWeight, target, dt * (target > _jumpWeight ? 9f : 6f));
+        if (_jumpWeight <= 0.001f || _poseHandler == null || !_fitted) return;
+        // Mức Mid: Animator chỉ tính 3 khung hình một lần, trộn mỗi khung hình sẽ bị cộng dồn, nên bỏ qua (người ở xa).
+        if (_tier != UttAvatarLod.Tier.Full || _animator == null || !_animator.enabled) return;
+
+        if (_jumpMuscles == null)
+        {
+            var names = HumanTrait.MuscleName;
+            var idx = new System.Collections.Generic.List<int>();
+            var val = new System.Collections.Generic.List<float>();
+            foreach (var (muscle, value) in JumpPose)
+            {
+                int i = System.Array.IndexOf(names, muscle);
+                if (i >= 0) { idx.Add(i); val.Add(value); }
+            }
+            _jumpMuscles = idx.ToArray();
+            _jumpTargets = val.ToArray();
+        }
+
+        // Giữ nguyên vị trí và hướng thân; chỉ đổi góc các khớp.
+        _poseHandler.GetHumanPose(ref _pose);
+        if (_pose.muscles == null) return;
+        Vector3 bodyPos = _pose.bodyPosition;
+        Quaternion bodyRot = _pose.bodyRotation;
+        float w = Mathf.SmoothStep(0f, 1f, _jumpWeight);
+        for (int k = 0; k < _jumpMuscles.Length; k++)
+        {
+            int i = _jumpMuscles[k];
+            _pose.muscles[i] = Mathf.Lerp(_pose.muscles[i], _jumpTargets[k], w);
+        }
+        _pose.bodyPosition = bodyPos;
+        _pose.bodyRotation = bodyRot;
+        _poseHandler.SetHumanPose(ref _pose);
+    }
+
+    void OnDestroy()
+    {
+        _poseHandler?.Dispose();
+        _poseHandler = null;
     }
 
     static float HeightRatio()

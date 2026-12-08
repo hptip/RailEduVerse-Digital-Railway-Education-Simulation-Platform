@@ -75,8 +75,8 @@ public sealed class UttProfilePanel : MonoBehaviour
     TextMeshProUGUI _pInitials, _pName, _pRole, _pClass, _rAccount, _rRole, _rClass, _rArea, _rPlayers, _rOnline;
     Image _pRoleBg;
     // areas
-    readonly GameObject[] _here = new GameObject[5];
-    readonly Image[] _areaRing = new Image[5];
+    readonly GameObject[] _here = new GameObject[6];
+    readonly Image[] _areaRing = new Image[6];
     // settings
     readonly Image[] _modeBg = new Image[3];
     readonly TextMeshProUGUI[] _modeText = new TextMeshProUGUI[3];
@@ -84,6 +84,8 @@ public sealed class UttProfilePanel : MonoBehaviour
     TextMeshProUGUI _mouseValue;
     readonly Image[] _qBg = new Image[3];
     readonly TextMeshProUGUI[] _qText = new TextMeshProUGUI[3];
+    readonly Image[] _avBg = new Image[3];
+    readonly TextMeshProUGUI[] _avText = new TextMeshProUGUI[3];
     TextMeshProUGUI _qNote, _fpsBtnText;
     Image _fpsBtnBg;
 
@@ -109,8 +111,9 @@ public sealed class UttProfilePanel : MonoBehaviour
         ("Phòng trưng bày", "Tàu, sa bàn tuyến đường", new Color32(0x5A, 0x6E, 0x8C, 0xFF), new Color32(0x25, 0x2F, 0x45, 0xFF)),
         ("Yên Tử – Hạ Long", "Lái tàu trên tuyến", new Color32(0x9C, 0xC3, 0xE8, 0xFF), new Color32(0x3F, 0x6B, 0x4E, 0xFF)),
         ("Quản lý vòng đời tài sản", "", Color.clear, Color.clear),
+        ("Thực hành bảo trì đường ray", "", Color.clear, Color.clear),
     };
-    static readonly string[] AreaScenes = { "UTTCampus", "Classroom", "Showroom", "YenTuHaLongXanh", "QuanLyVongDoiTaiSan" };
+    static readonly string[] AreaScenes = { "UTTCampus", "Classroom", "Showroom", "YenTuHaLongXanh", "QuanLyVongDoiTaiSan", "ThucHanhBaoTri" };
 
     // =========================================================
     void Awake()
@@ -160,6 +163,7 @@ public sealed class UttProfilePanel : MonoBehaviour
                 else if (kb.digit3Key.wasPressedThisFrame) GoTo(2);
                 else if (kb.digit4Key.wasPressedThisFrame) GoTo(3);
                 else if (kb.digit5Key.wasPressedThisFrame) GoTo(4);
+                else if (kb.digit6Key.wasPressedThisFrame) GoTo(5);
             }
         }
 #endif
@@ -340,7 +344,7 @@ public sealed class UttProfilePanel : MonoBehaviour
                 break;
             }
             case Tab.Areas:
-                for (int i = 0; i < 5; i++)
+                for (int i = 0; i < AreaScenes.Length; i++)
                 {
                     bool here = string.Equals(scene, AreaScenes[i], System.StringComparison.OrdinalIgnoreCase);
                     if (_here[i] != null) _here[i].SetActive(here);
@@ -374,6 +378,15 @@ public sealed class UttProfilePanel : MonoBehaviour
                     1 => "Bóng đổ ngắn hơn, độ phân giải 85%. Cân bằng giữa đẹp và mượt.",
                     _ => "Giữ nguyên hình ảnh gốc của dự án."
                 };
+                int av = UttAvatarCatalog.Selected;
+                for (int i = 0; i < _avBg.Length; i++)
+                {
+                    if (_avBg[i] == null) continue;
+                    bool on = i == av;
+                    _avBg[i].color = on ? Color.white : new Color(1f, 1f, 1f, 0f);
+                    _avText[i].color = on ? Navy : new Color(1f, 1f, 1f, 0.86f);
+                    _avText[i].fontStyle = on ? FontStyles.Bold : FontStyles.Normal;
+                }
                 bool fps = _fpsCanvas.enabled;
                 _fpsBtnText.text = fps ? "Đang bật" : "Đang tắt";
                 _fpsBtnBg.color = fps ? new Color(Green.r, Green.g, Green.b, 0.28f) : new Color(1f, 1f, 1f, 0.10f);
@@ -529,15 +542,20 @@ public sealed class UttProfilePanel : MonoBehaviour
             Text(card, Areas[i].sub, 13, Muted, TextAlignmentOptions.TopLeft, FontStyles.Normal, 16f, -192f, cw - 90f, 20f);
             KeyChip(card, (i + 1).ToString(), cw - 50f, -176f);
         }
-        // Quản lý vòng đời: hàng ngang
-        var row = Rect(page, 0f, -2f * (ch + 18f), CW, 60f);
-        var rbg = Img(row, _r16, CardFill); rbg.raycastTarget = true;
-        _areaRing[4] = Img(row, _ring16, CardRing);
-        var rb = row.gameObject.AddComponent<UnityEngine.UI.Button>();
-        rb.targetGraphic = rbg; rb.transition = Selectable.Transition.None;
-        rb.onClick.AddListener(() => GoTo(4));
-        Text(row, Areas[4].name, 16, Color.white, TextAlignmentOptions.MidlineLeft, FontStyles.Normal, 18f, 0f, CW - 68f, 60f);
-        KeyChip(row, "5", CW - 50f, -15f);
+        // Quản lý vòng đời và Thực hành bảo trì: hai ô ngang ở hàng dưới
+        float rw = (CW - 20f) / 2f;
+        for (int k = 4; k < 6; k++)
+        {
+            int idx = k;
+            var row = Rect(page, (k - 4) * (rw + 20f), -2f * (ch + 18f), rw, 60f);
+            var rbg = Img(row, _r16, CardFill); rbg.raycastTarget = true;
+            _areaRing[k] = Img(row, _ring16, CardRing);
+            var rb = row.gameObject.AddComponent<UnityEngine.UI.Button>();
+            rb.targetGraphic = rbg; rb.transition = Selectable.Transition.None;
+            rb.onClick.AddListener(() => GoTo(idx));
+            Text(row, Areas[k].name, 16, Color.white, TextAlignmentOptions.MidlineLeft, FontStyles.Normal, 18f, 0f, rw - 80f, 60f);
+            KeyChip(row, (k + 1).ToString(), rw - 50f, -15f);
+        }
     }
 
     void BuildProfile(RectTransform page)
@@ -647,8 +665,13 @@ public sealed class UttProfilePanel : MonoBehaviour
         });
         _fpsBtnText = Text(fpsBtn, "", 15, Color.white, TextAlignmentOptions.Center, FontStyles.Bold);
 
-        Text(page, "Bảng phím ở viền phải màn hình: bấm <color=#FFD77A><b>H</b></color> để ẩn hoặc hiện.", 15, Muted,
-            TextAlignmentOptions.TopLeft, FontStyles.Normal, 0f, -470f, 700f, 24f);
+        // Model nhân vật (người khác cũng thấy model này). Phím H đã có trong tab Phím tắt.
+        Text(page, "Nhân vật", 16, Muted, TextAlignmentOptions.TopLeft, FontStyles.Normal, 0f, -452f, 400f, 24f);
+        Segmented(page, -486f, UttAvatarCatalog.Names, _avBg, _avText, i =>
+        {
+            UttAvatarCatalog.Selected = i;
+            Refresh();
+        });
     }
 
     void Segmented(RectTransform page, float y, string[] names, Image[] bgs, TextMeshProUGUI[] texts, System.Action<int> onPick)
