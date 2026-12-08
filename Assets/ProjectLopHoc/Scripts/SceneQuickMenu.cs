@@ -131,8 +131,8 @@ public sealed class SceneQuickMenu : MonoBehaviour
         }
     }
 
-    private static bool OpenAutomaticallyInEditor(string sceneName) =>
-        Application.isEditor && (sceneName != "QuanLyVongDoiTaiSan" || UnityEngine.XR.XRSettings.isDeviceActive);
+    // Không tự mở menu khi vào scene (che kín màn hình, nhất là trong Editor); mở bằng F1 / E → Khu vực / nút Y tay trái.
+    private static bool OpenAutomaticallyInEditor(string sceneName) => false;
 
     private void Update()
     {
@@ -199,7 +199,7 @@ public sealed class SceneQuickMenu : MonoBehaviour
 #endif
     }
 
-#if UNITY_EDITOR
+#if UNITY_EDITOR && UTT_SCENE_MENU_IMGUI // bản IMGUI trùng với menu chính – chỉ bật khi cần gỡ lỗi
     private void OnGUI()
     {
         // A screen-space Editor fallback keeps the selector discoverable and

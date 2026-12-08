@@ -22,7 +22,14 @@ using UnityEngine.XR;
 /// </summary>
 public sealed class UttVrRig : MonoBehaviour
 {
-    public static bool Active => !UttWebPresentation.Active && XRSettings.isDeviceActive;
+    public static bool Active => !UttWebPresentation.Active && (XRSettings.isDeviceActive || EditorVrPreview);
+
+    // Chỉ trong Editor: công cụ chụp ảnh UI (UttUiShots) giả lập đang đeo kính để xem trước bảng nổi.
+#if UNITY_EDITOR
+    static bool EditorVrPreview => UnityEditor.SessionState.GetBool("UttUiShots.vr", false);
+#else
+    const bool EditorVrPreview = false;
+#endif
     static UttVrRig _instance;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -82,22 +89,85 @@ public sealed class UttVrRig : MonoBehaviour
             _lastSent = keys.Count > 0; // luôn gửi thêm 1 trạng thái trống sau khi nhả
         }
 
+        EnsureSharedPanels();
         ConvertCanvases();
         if (_menu != null && _menu.activeSelf) KeepMenuInView();
     }
 
     void OnDestroy() { if (_vk != null) InputSystem.RemoveDevice(_vk); }
 
+    // ------------------------------------------------------------ các bảng dùng chung với bản Web
+    GameObject _panels;
+
+    /// <summary>
+    /// Bản Web tạo các bảng dùng chung trong UttWebView.Init (chỉ WebGL). Khi đeo kính, tạo đúng các bảng đó
+    /// (menu E: cá nhân / khu vực / cài đặt, bản đồ M, chat T, bảng lớp học L, trình chiếu, quiz trực tiếp) –
+    /// cùng một mã, cùng dữ liệu; ConvertCanvases biến chúng thành bảng nổi, phím mở bảng bấm từ menu ☰.
+    /// </summary>
+    void EnsureSharedPanels()
+    {
+        if (_panels != null || UttWebPresentation.Active) return;
+        _panels = new GameObject("UTT VR Panels (dùng chung bản Web)");
+        DontDestroyOnLoad(_panels);
+        _panels.AddComponent<UttProfilePanel>();
+        _panels.AddComponent<UttMinimap>();
+        _panels.AddComponent<UttChat>();
+        _panels.AddComponent<UttPresenter>();
+        _panels.AddComponent<UttClassPanel>();
+        _panels.AddComponent<UttQuizLive>();
+    }
+
     // ------------------------------------------------------------ giao diện Web → bảng nổi
     float _nextScan;
+
+    // ------------------------------------------------------------ giao diện luôn nằm trên cảnh 3D
+    readonly List<Canvas> _converted = new List<Canvas>();
+    readonly Dictionary<Material, Material> _onTop = new Dictionary<Material, Material>();
+    readonly HashSet<int> _done = new HashSet<int>();
+    static readonly int ZTestId = Shader.PropertyToID("unity_GUIZTestMode");
+
+    Material OnTop(Material m)
+    {
+        if (m == null) return null;
+        if (_onTop.TryGetValue(m, out var o)) return o;
+        if (!m.HasProperty(ZTestId)) { _onTop[m] = m; return m; }
+        o = new Material(m) { name = m.name + " (VR trên cùng)" };
+        o.SetInt(ZTestId, (int)UnityEngine.Rendering.CompareFunction.Always);
+        _onTop[m] = o; _onTop[o] = o;
+        return o;
+    }
+
+    /// <summary>Bảng nổi không bị người, cột, tường… ở gần che: vẽ giao diện với ZTest Always.</summary>
+    void KeepOnTop(GameObject root)
+    {
+        foreach (var g in root.GetComponentsInChildren<Graphic>(true))
+        {
+            if (!_done.Add(g.GetInstanceID())) continue;
+            if (g is TMP_Text t)
+            {
+                var m = OnTop(t.fontSharedMaterial);
+                if (m != null && m != t.fontSharedMaterial) t.fontSharedMaterial = m;
+            }
+            else
+            {
+                var m = OnTop(g.material != null ? g.material : Graphic.defaultGraphicMaterial);
+                if (m != null && m != g.material) g.material = m;
+            }
+        }
+    }
 
     void ConvertCanvases()
     {
         if (Time.unscaledTime < _nextScan) return;
         _nextScan = Time.unscaledTime + 0.5f;
+        _converted.RemoveAll(x => x == null);
+        foreach (var cv in _converted) KeepOnTop(cv.gameObject);   // bảng dựng thêm phần tử sau khi mở cũng được xử lý
+        if (_menu != null) KeepOnTop(_menu);
         if (FindFirstObjectByType<XROrigin>() == null) return;
         foreach (var c in FindObjectsByType<Canvas>(FindObjectsSortMode.None))
         {
+            // menu chuyển khu vực (nút Y) vốn là bảng nổi: cũng cho nằm trên cùng
+            if (c.name == "Scene Selector Canvas" && !_converted.Contains(c)) { _converted.Add(c); continue; }
             if (!c.isRootCanvas || c.renderMode != RenderMode.ScreenSpaceOverlay) continue;
             if (c.GetComponent<XRWorldSpaceCanvas>() != null) continue;
             var rt = (RectTransform)c.transform;
@@ -108,7 +178,8 @@ public sealed class UttVrRig : MonoBehaviour
             rt.sizeDelta = size;
             rt.pivot = new Vector2(0.5f, 0.5f);
             var ws = c.gameObject.AddComponent<XRWorldSpaceCanvas>();
-            ws.WorldScale = Mathf.Min(0.00085f, 1.7f / Mathf.Max(1f, size.x)); // bảng rộng (BIM…) thu lại để rộng tối đa ~1,7 m // 1920 px ≈ 1,6 m ở 1,5 m trước mắt; các bảng chồng nhau xếp theo sortingOrder
+ws.WorldScale = Mathf.Min(0.0012f, 2.3f / Mathf.Max(1f, size.x)); // to hơn ~40%: 1920 px ≈ 2,3 m ở 1,5 m (chữ 18 px ≈ 2 cm); bảng rộng hơn thu lại
+            _converted.Add(c);
         }
     }
 
@@ -152,7 +223,8 @@ public sealed class UttVrRig : MonoBehaviour
                 break;
         }
         list.Add(new Item("Bản đồ", () => Pulse(Key.M)));
-        list.Add(new Item("Hồ sơ cá nhân, cài đặt", () => Pulse(Key.E)));
+        list.Add(new Item("Chat", () => Pulse(Key.T)));
+        list.Add(new Item("Menu: cá nhân, khu vực, cài đặt", () => Pulse(Key.E)));
         list.Add(new Item("Đồ hoạ: " + UttRenderProfile.LevelName + " (bấm để đổi)", () => UttRenderProfile.Cycle()));
         return list;
     }
@@ -161,7 +233,7 @@ public sealed class UttVrRig : MonoBehaviour
     {
         if (_menu == null) BuildMenu();
         bool show = !_menu.activeSelf;
-        if (show) { FillMenu(); PlaceMenu(); }
+        if (show) { FillMenu(); PlaceMenu(); KeepOnTop(_menu); }
         _menu.SetActive(show);
     }
 
@@ -170,7 +242,7 @@ public sealed class UttVrRig : MonoBehaviour
         _menu = new GameObject("VR Menu Noi", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler));
         DontDestroyOnLoad(_menu);
         var c = _menu.GetComponent<Canvas>(); c.renderMode = RenderMode.WorldSpace; c.sortingOrder = 6000;
-        var rt = (RectTransform)_menu.transform; rt.sizeDelta = new Vector2(640f, 820f); rt.localScale = Vector3.one * 0.0009f;
+        var rt = (RectTransform)_menu.transform; rt.sizeDelta = new Vector2(640f, 820f); rt.localScale = Vector3.one * 0.0011f;
         _menu.AddComponent<UnityEngine.XR.Interaction.Toolkit.UI.TrackedDeviceGraphicRaycaster>();
         var bg = new GameObject("Nen", typeof(RectTransform), typeof(Image));
         bg.transform.SetParent(rt, false);

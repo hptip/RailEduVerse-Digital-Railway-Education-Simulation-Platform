@@ -68,6 +68,8 @@ namespace ProjectLopHoc.Features.Authentication.Views
 
             if (loginButton != null)
                 loginButton.onClick.AddListener(OnLoginButtonClicked);
+
+            UttLoginStyle.Apply(this); // giao diện Liquid Glass chung, chọn một vai trò / một chuyên ngành
         }
 
         private void OnStudentToggleChanged(bool isOn)

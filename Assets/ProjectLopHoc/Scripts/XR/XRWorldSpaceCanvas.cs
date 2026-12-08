@@ -43,6 +43,11 @@ public sealed class XRWorldSpaceCanvas : MonoBehaviour
 
         XROrigin origin = FindFirstObjectByType<XROrigin>();
         Camera xrCamera = origin != null ? origin.Camera : null;
+#if UNITY_EDITOR
+        // Xem trước VR trong Editor (UttUiShots, không đeo kính): bảng bám theo camera đang vẽ hình
+        if (UnityEditor.SessionState.GetBool("UttUiShots.vr", false) && !UnityEngine.XR.XRSettings.isDeviceActive && Camera.main != null)
+            xrCamera = Camera.main;
+#endif
         if (_canvas == null || xrCamera == null)
             return;
 

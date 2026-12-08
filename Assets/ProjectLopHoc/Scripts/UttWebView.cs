@@ -291,7 +291,7 @@ public sealed class UttWebViewRunner : MonoBehaviour
             _ => "chuột tự do"
         };
         Key(sb, "V", "Góc nhìn (đang: " + mode + ")" + (locked ? " · Alt hiện chuột" : ""));
-        Key(sb, "E", "Menu: cá nhân, khu vực, cài đặt");
+        Key(sb, "E", "Menu: cá nhân, khu vực");
         Key(sb, "M · T", "Bản đồ · chat");
         if (_hasDashboard) Key(sb, "L", "Bảng bài giảng");
         Key(sb, "F9 · H", "Đồ hoạ " + UttRenderProfile.LevelName + " · ẩn bảng này");

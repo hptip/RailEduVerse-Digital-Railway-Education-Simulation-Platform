@@ -8,7 +8,24 @@ using Unity.XR.CoreUtils;
 
 public static class UttWebPresentation
 {
-    public static bool Active => Application.platform == RuntimePlatform.WebGLPlayer;
+    public static bool Active => Application.platform == RuntimePlatform.WebGLPlayer || EditorWebPreview;
+
+    // Chỉ trong Editor: công cụ chụp ảnh UI (UttUiShots) bật chế độ xem trước giao diện Web để rà soát UI/UX.
+#if UNITY_EDITOR
+    static int _preview = -1;
+    static bool EditorWebPreview
+    {
+        get
+        {
+            if (_preview < 0) _preview = UnityEditor.SessionState.GetBool("UttUiShots.web", false) ? 1 : 0;
+            return _preview == 1;
+        }
+    }
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetPreview() => _preview = -1;
+#else
+    const bool EditorWebPreview = false;
+#endif
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void Initialize()
