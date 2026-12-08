@@ -1,0 +1,52 @@
+﻿TypeKey,AssetTypeKey,Label,Unit,Adopted,Category,Reference,EvidenceLocation,Basis
+BRG/Facility,TYPE-bab73069de7d85af,Sơ đồ hệ chịu lực mô phỏng,,Nhịp dầm trên hệ trụ và móng theo catalog SO 201,DESIGN_ASSUMPTION,RB-CIVIL,mục cấu tạo công trình trên cao,Dùng để phân nhóm kiểm tra; chưa đánh giá sức chịu tải cầu.
+BRG/IfcBeam,TYPE-bff7cb9b085afdec,Điều kiện theo dõi dầm,,"Ghi mốc gối, ảnh vết nứt và trạng thái tải tại lần đo",DESIGN_ASSUMPTION,RB-CIVIL,mục biến dạng và dao động,Áp cho mẫu dầm nhịp; chi tiết viền được đánh giá theo vai trò của occurrence.
+BRG/IfcPile,TYPE-7e8e221f1a565d8d,Giao diện đầu cọc,,Đầu cọc truyền tải vào đài; theo dõi bằng hồ sơ công đoạn,DESIGN_ASSUMPTION,RB-CIVIL,mục tải và giải pháp kết cấu,Không suy chiều sâu cọc hoặc địa chất ngoài phần model.
+OCL/Contact,TYPE-2411a4e6d390a8e0,Vật liệu danh nghĩa đào tạo,,Dây tiếp xúc hợp kim đồng; quy cách chung trong hệ treo,DESIGN_ASSUMPTION,RB-OCL,mục catenary system components,Điện áp và tiết diện cần lựa chọn gói thiết kế đồng bộ.
+OCL/Contact,TYPE-9bf3b3b7b8cd9702,Vật liệu danh nghĩa đào tạo,,Dây tiếp xúc hợp kim đồng; quy cách chung trong hệ treo,DESIGN_ASSUMPTION,RB-OCL,mục catenary system components,Điện áp và tiết diện cần lựa chọn gói thiết kế đồng bộ.
+OCL/Contact,TYPE-b33a56e5917ebcea,Vật liệu danh nghĩa đào tạo,,Dây tiếp xúc hợp kim đồng; quy cách chung trong hệ treo,DESIGN_ASSUMPTION,RB-OCL,mục catenary system components,Điện áp và tiết diện cần lựa chọn gói thiết kế đồng bộ.
+OCL/Contact,TYPE-f1eb3ac99720a433,Vật liệu danh nghĩa đào tạo,,Dây tiếp xúc hợp kim đồng; quy cách chung trong hệ treo,DESIGN_ASSUMPTION,RB-OCL,mục catenary system components,Điện áp và tiết diện cần lựa chọn gói thiết kế đồng bộ.
+OCL/Dropper,TYPE-356759e8c6124edd,Giao diện hai đầu,,"Một đầu nối dây chịu lực, đầu còn lại nối dây tiếp xúc",DESIGN_ASSUMPTION,RB-OCL,mục catenary system components,Gắn công tác kiểm tra với nhịp và nhóm kẹp.
+OCL/Dropper,TYPE-7f1ac07daa97708a,Giao diện hai đầu,,"Một đầu nối dây chịu lực, đầu còn lại nối dây tiếp xúc",DESIGN_ASSUMPTION,RB-OCL,mục catenary system components,Gắn công tác kiểm tra với nhịp và nhóm kẹp.
+OCL/Dropper,TYPE-b5cd81c789306fa0,Giao diện hai đầu,,"Một đầu nối dây chịu lực, đầu còn lại nối dây tiếp xúc",DESIGN_ASSUMPTION,RB-OCL,mục catenary system components,Gắn công tác kiểm tra với nhịp và nhóm kẹp.
+OCL/Dropper,TYPE-f946d17101de49a7,Giao diện hai đầu,,"Một đầu nối dây chịu lực, đầu còn lại nối dây tiếp xúc",DESIGN_ASSUMPTION,RB-OCL,mục catenary system components,Gắn công tác kiểm tra với nhịp và nhóm kẹp.
+OCL/Insulator,TYPE-126e28fc4ef65954,Giao diện cách điện,,"Tách dây mang điện khỏi cấu kiện đỡ, kiểm đầu nối cùng cụm",DESIGN_ASSUMPTION,RB-OCL,mục 4.11,Mục đích đào tạo; chưa gán chiều dài đường rò.
+OCL/Insulator,TYPE-a224fe9881cd49e8,Giao diện cách điện,,"Tách dây mang điện khỏi cấu kiện đỡ, kiểm đầu nối cùng cụm",DESIGN_ASSUMPTION,RB-OCL,mục 4.11,Mục đích đào tạo; chưa gán chiều dài đường rò.
+OCL/Insulator,TYPE-e35fd16acbd2c10d,Giao diện cách điện,,"Tách dây mang điện khỏi cấu kiện đỡ, kiểm đầu nối cùng cụm",DESIGN_ASSUMPTION,RB-OCL,mục 4.11,Mục đích đào tạo; chưa gán chiều dài đường rò.
+OCL/Insulator,TYPE-ebdcd1c8913ac58a,Giao diện cách điện,,"Tách dây mang điện khỏi cấu kiện đỡ, kiểm đầu nối cùng cụm",DESIGN_ASSUMPTION,RB-OCL,mục 4.11,Mục đích đào tạo; chưa gán chiều dài đường rò.
+OCL/System,TYPE-188703ae45807517,Cấu hình treo của hệ,,"Dây tiếp xúc và dây chịu lực nối bằng dây treo, cách điện tại điểm đỡ",DESIGN_ASSUMPTION,RB-OCL,mục 3 và 4,Chọn hệ treo dây kép đi cùng kịch bản cấp điện 2×25 kV AC.
+OCL/System,TYPE-188703ae45807517,Tần số danh định giả lập,Hz,50.0,DESIGN_ASSUMPTION,RB-TPS,tr. 11; mục 3.1,Cùng bộ giả định với cấp điện 2×25 kV AC.
+OCL/System,TYPE-188703ae45807517,Điện áp danh định được duyệt,kV,25.0,DESIGN_ASSUMPTION,RB-TPS,tr. 11; mục 3.1,"Điện áp dây tiếp xúc so với ray hồi của bài tập 2×25 kV, không gán hệ thống thật."
+OCL/System,TYPE-382d61a542e11437,Cấu hình treo của hệ,,"Dây tiếp xúc và dây chịu lực nối bằng dây treo, cách điện tại điểm đỡ",DESIGN_ASSUMPTION,RB-OCL,mục 3 và 4,Chọn hệ treo dây kép đi cùng kịch bản cấp điện 2×25 kV AC.
+OCL/System,TYPE-382d61a542e11437,Tần số danh định giả lập,Hz,50.0,DESIGN_ASSUMPTION,RB-TPS,tr. 11; mục 3.1,Cùng bộ giả định với cấp điện 2×25 kV AC.
+OCL/System,TYPE-382d61a542e11437,Điện áp danh định được duyệt,kV,25.0,DESIGN_ASSUMPTION,RB-TPS,tr. 11; mục 3.1,"Điện áp dây tiếp xúc so với ray hồi của bài tập 2×25 kV, không gán hệ thống thật."
+OCL/System,TYPE-58b1acef7c93268d,Cấu hình treo của hệ,,"Dây tiếp xúc và dây chịu lực nối bằng dây treo, cách điện tại điểm đỡ",DESIGN_ASSUMPTION,RB-OCL,mục 3 và 4,Chọn hệ treo dây kép đi cùng kịch bản cấp điện 2×25 kV AC.
+OCL/System,TYPE-58b1acef7c93268d,Tần số danh định giả lập,Hz,50.0,DESIGN_ASSUMPTION,RB-TPS,tr. 11; mục 3.1,Cùng bộ giả định với cấp điện 2×25 kV AC.
+OCL/System,TYPE-58b1acef7c93268d,Điện áp danh định được duyệt,kV,25.0,DESIGN_ASSUMPTION,RB-TPS,tr. 11; mục 3.1,"Điện áp dây tiếp xúc so với ray hồi của bài tập 2×25 kV, không gán hệ thống thật."
+OCL/System,TYPE-7d073e1678b78396,Cấu hình treo của hệ,,"Dây tiếp xúc và dây chịu lực nối bằng dây treo, cách điện tại điểm đỡ",DESIGN_ASSUMPTION,RB-OCL,mục 3 và 4,Chọn hệ treo dây kép đi cùng kịch bản cấp điện 2×25 kV AC.
+OCL/System,TYPE-7d073e1678b78396,Tần số danh định giả lập,Hz,50.0,DESIGN_ASSUMPTION,RB-TPS,tr. 11; mục 3.1,Cùng bộ giả định với cấp điện 2×25 kV AC.
+OCL/System,TYPE-7d073e1678b78396,Điện áp danh định được duyệt,kV,25.0,DESIGN_ASSUMPTION,RB-TPS,tr. 11; mục 3.1,"Điện áp dây tiếp xúc so với ray hồi của bài tập 2×25 kV, không gán hệ thống thật."
+OCL/System,TYPE-8eb1cefb4f0e32f3,Cấu hình treo của hệ,,"Dây tiếp xúc và dây chịu lực nối bằng dây treo, cách điện tại điểm đỡ",DESIGN_ASSUMPTION,RB-OCL,mục 3 và 4,Chọn hệ treo dây kép đi cùng kịch bản cấp điện 2×25 kV AC.
+OCL/System,TYPE-8eb1cefb4f0e32f3,Tần số danh định giả lập,Hz,50.0,DESIGN_ASSUMPTION,RB-TPS,tr. 11; mục 3.1,Cùng bộ giả định với cấp điện 2×25 kV AC.
+OCL/System,TYPE-8eb1cefb4f0e32f3,Điện áp danh định được duyệt,kV,25.0,DESIGN_ASSUMPTION,RB-TPS,tr. 11; mục 3.1,"Điện áp dây tiếp xúc so với ray hồi của bài tập 2×25 kV, không gán hệ thống thật."
+SBG/Drain,TYPE-b9887fa0de6d278d,Nguyên tắc bố trí điểm theo dõi,,"Cửa thu, đoạn dòng chảy và vị trí xả được kiểm riêng",DESIGN_ASSUMPTION,NR-DRAIN,mục Drainage maintenance,Mô phỏng thao tác kiểm vật cản và tình trạng thoát.
+SBG/SubgradeLayer,TYPE-5cd487b9f4c8f0d9,Cấu tạo quản lý lớp nền,,Quản lý cấp phối và kết quả đầm chặt theo từng lớp,DESIGN_ASSUMPTION,RB-DESIGN,RBDG-MAN-015,Thông số độ chặt cần phương pháp và loại vật liệu tương ứng.
+STA/Station,TYPE-98f0a2485d57a101,Phạm vi khai thác giả lập,,"Ga đón trả khách với hồ sơ công trình, lối tiếp cận và bàn giao",DESIGN_ASSUMPTION,RB-DESIGN,RBDG-MAN-026,Không tạo chi tiết bên trong khi chưa có binding.
+STA/Station,TYPE-d97696a227dc4dad,Phạm vi khai thác giả lập,,"Ga đón trả khách với hồ sơ công trình, lối tiếp cận và bàn giao",DESIGN_ASSUMPTION,RB-DESIGN,RBDG-MAN-026,Không tạo chi tiết bên trong khi chưa có binding.
+TRK/Assembly,TYPE-49b183148a1ad3c9,Giao diện ray của cụm,,Chân ray 49E1; kẹp đàn hồi trên đệm tải; gối đỡ cố định,DESIGN_ASSUMPTION,AM-RAIL,tr. 6; kích thước chân ray,Mô tả giao diện đào tạo; chưa xác minh tải siết và catalogue lắp ghép.
+TRK/Fastener,TYPE-9630df9340230b30,Giao diện bộ kẹp,,Cụm đàn hồi dùng với chân ray danh nghĩa 125 mm,DESIGN_ASSUMPTION,AM-RAIL,tr. 6; 49E1,Khóa giả định chung với mẫu ray và bộ đệm.
+TRK/Pad,TYPE-02ebdd97d34e4c32,Điều kiện chọn đệm,,"Chọn theo ghế ray 49E1, kiểm vị trí tỳ và gá giữ",DESIGN_ASSUMPTION,RB-TRACK,mục về thượng tầng và bộ liên kết,Không gán độ cứng nếu chưa có mẫu sản phẩm cụ thể.
+TRK/Rail,TYPE-b755cb3a66338b3a,Bề rộng chân ray danh nghĩa,mm,125.0,DESIGN_ASSUMPTION,AM-RAIL,tr. 6; 49E1,Dùng làm kích thước tham chiếu khi chọn bộ liên kết mẫu.
+TRK/Rail,TYPE-b755cb3a66338b3a,Bề rộng đầu ray danh nghĩa,mm,67.0,DESIGN_ASSUMPTION,AM-RAIL,tr. 6; 49E1,Tham chiếu cho bài thực hành so biên dạng.
+TRK/Rail,TYPE-b755cb3a66338b3a,Chiều cao tiết diện danh nghĩa,mm,149.0,DESIGN_ASSUMPTION,AM-RAIL,tr. 6; 49E1,Dữ liệu danh nghĩa tra catalogue.
+TRK/Rail,TYPE-b755cb3a66338b3a,Khối lượng danh nghĩa theo mét,kg/m,49.39,DESIGN_ASSUMPTION,AM-RAIL,tr. 6; 49E1,Dữ liệu catalogue của profile được chọn; không tính từ mesh.
+TRK/Rail,TYPE-b755cb3a66338b3a,Mác thép ray được duyệt,,R260,DESIGN_ASSUMPTION,AM-RAIL,tr. 9; Mechanical properties,Chọn mác thép của nhóm EN 13674-1 trong kịch bản.
+TRK/Rail,TYPE-b755cb3a66338b3a,Tiết diện ray thiết kế,,49E1 (S49),DESIGN_ASSUMPTION,AM-RAIL,tr. 6; Flat Bottom Rails,Chọn profile gần kích thước bao nhất cho thiết kế đào tạo.
+TRK/Slab,TYPE-b140c2f5dd51a6d8,Chức năng bản đỡ trong cụm,,Bản cốt thép đỡ liên kết ray và truyền tải vào nền,DESIGN_ASSUMPTION,RB-TRACK,mục thượng tầng trên kết cấu đỡ,Không chọn tải trọng hoặc bề dày thiết kế theo mesh.
+TRK/Sleeper,TYPE-bf22824ae819c324,Loại tà vẹt trong kịch bản,,Bê tông đúc sẵn với hai vị trí gối ray,DESIGN_ASSUMPTION,RB-TRACK,mục thượng tầng,Mô phỏng loại cấu tạo; bước bố trí thiết kế cần bản vẽ riêng.
+TUN/Facility,TYPE-1d59f9263b94a62e,Giải pháp quản lý chống thấm,,"Phân biệt cửa hầm, mạch nối vỏ và thoát nước đáy",DESIGN_ASSUMPTION,RB-CIVIL,mục waterproofing,Forest_01/02 khảo sát riêng theo cùng bộ nguyên tắc.
+TUN/Facility,TYPE-85b6f9d86bf217c8,Giải pháp quản lý chống thấm,,"Phân biệt cửa hầm, mạch nối vỏ và thoát nước đáy",DESIGN_ASSUMPTION,RB-CIVIL,mục waterproofing,Forest_01/02 khảo sát riêng theo cùng bộ nguyên tắc.
+TUN/Invert,TYPE-3ecd36c736e0e74d,Chức năng mặt đáy,,"Dẫn thu nước từ vỏ vào hệ thoát, quản lý theo mốc vòng",DESIGN_ASSUMPTION,RB-CIVIL,mục tunnel and cut and cover,Tách hư hỏng nước đọng khỏi biến dạng kết cấu.
+TUN/Invert,TYPE-49264506a14c194b,Chức năng mặt đáy,,"Dẫn thu nước từ vỏ vào hệ thoát, quản lý theo mốc vòng",DESIGN_ASSUMPTION,RB-CIVIL,mục tunnel and cut and cover,Tách hư hỏng nước đọng khỏi biến dạng kết cấu.
+TUN/Lining,TYPE-9fb412b281ad056e,Vật liệu và giao diện mạch nối,,"Vỏ bê tông cốt thép giả định, mạch nối có chi tiết kín nước",DESIGN_ASSUMPTION,RB-CIVIL,mục waterproofing,"Chưa chốt cấp bê tông, gioăng hay bề dày thiết kế."
+TUN/Lining,TYPE-ff270e9122d291c2,Vật liệu và giao diện mạch nối,,"Vỏ bê tông cốt thép giả định, mạch nối có chi tiết kín nước",DESIGN_ASSUMPTION,RB-CIVIL,mục waterproofing,"Chưa chốt cấp bê tông, gioăng hay bề dày thiết kế."

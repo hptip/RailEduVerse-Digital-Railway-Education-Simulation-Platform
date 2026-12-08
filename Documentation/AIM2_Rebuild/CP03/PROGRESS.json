@@ -1,0 +1,17 @@
+{
+  "task": "RailEduVerse AIM 2.0",
+  "checkpoint": 3,
+  "cutover": false,
+  "assets": 49208,
+  "database": "AIM2_BusinessShadow_v3.sqlite",
+  "registry": "3c86e8690a59eabb2ad5512f4d15007e2c7e304ea976b5885f19c64f840f489e",
+  "CP03A": "PASS_TESTED_REGRESSIONS",
+  "CP03B": "PARTIAL",
+  "CP03C": "PARTIAL",
+  "CP03D": "PASS_TESTED_COVERAGE",
+  "CP03E": "PASS_EDITOR_PLAY_MODE",
+  "CP03F": "PARTIAL",
+  "CP03G": "PARTIAL_OFFLINE_EXCEL_AND_UNITY_CDE",
+  "CP03H": "PARTIAL_NO_PLAYER_BUILDS",
+  "report": "CP03/RELEASE_READINESS.md"
+}

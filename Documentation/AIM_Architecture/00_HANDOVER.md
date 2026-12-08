@@ -1,0 +1,6 @@
+# RailEduVerse AIM · Hồ sơ duyệt thiết kế
+**Mở Wireframes/index.html để duyệt 25 màn hình.** Chọn phạm vi và một cấu kiện, tra AssetID, đi qua preview/xung đột và quay về danh mục. Excel_Samples có 11 workbook và EXPECTED.json mô tả kết quả kỳ vọng của từng ca; dùng sandbox có seed tương ứng. Các file thiết kế không mang snapshot đang có hiệu lực trong ứng dụng.
+
+Sol đọc 01_CURRENT_SYSTEM và Evidence/baseline.json trước; 02 và 03 cho WP01, 04–05 cho WP02/05, 07 cùng prototype cho WP03–07/09, 06 và fixture cho WP08. Dùng 08 cho DTO/transaction, 09/TASKS.json cho trình tự, 10 cho bằng chứng, 11 cho quyết định đã chốt. Giữ registry, alias, canonical geometry, binding, visual/detailed, zone, login và XR. Dùng clone cho mọi migration và phép ghi thử. Runtime/Scene/DB production chưa thuộc thay đổi ở lần bàn giao này.
+
+Phê duyệt bố cục, ma trận và bốn chế độ Excel trước khi Sol lập trình. Đích nghiệm thu là mở quản lý khi chưa nạp 3D, dùng cùng AssetKey qua hai phân hệ, đọc đúng bảy nhóm, ghi có revision, xuất/nhập thật trên PC và Web, so protected hashes. Kiểm thử trực tiếp Windows/Web, quota/indexedDB, S100K/S1M và mapping COBie theo hợp đồng nhận còn mở. Các số đo hiện có chỉ thuộc DB candidate cục bộ.

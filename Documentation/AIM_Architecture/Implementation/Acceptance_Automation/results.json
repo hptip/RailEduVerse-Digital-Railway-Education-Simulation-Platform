@@ -1,0 +1,65 @@
+[
+  {
+    "ID": "AIM-INTEGRITY",
+    "Result": "PASS",
+    "Scope": "Windows native C# / SQLite clone",
+    "Seconds": 0,
+    "Detail": "SQLite v4, quick_check, FK and protected-table baseline"
+  },
+  {
+    "ID": "AIM-TECH",
+    "Result": "PASS",
+    "Scope": "Windows native C# / SQLite clone",
+    "Seconds": 4.799,
+    "Detail": "AIM-TECH/test.log; protected tables match"
+  },
+  {
+    "ID": "AIM-INSPECTION",
+    "Result": "PASS",
+    "Scope": "Windows native C# / SQLite clone",
+    "Seconds": 3.312,
+    "Detail": "AIM-INSPECTION/test.log; protected tables match"
+  },
+  {
+    "ID": "AIM-MAINTENANCE",
+    "Result": "PASS",
+    "Scope": "Windows native C# / SQLite clone",
+    "Seconds": 3.577,
+    "Detail": "AIM-MAINTENANCE/test.log; protected tables match"
+  },
+  {
+    "ID": "AIM-SOURCE",
+    "Result": "PASS",
+    "Scope": "Windows native C# / SQLite clone",
+    "Seconds": 0,
+    "Detail": "Read-only source still matches"
+  },
+  {
+    "ID": "AIM-EDITOR-POINTER",
+    "Result": "NOT_RUN",
+    "Scope": "Unity Editor",
+    "Seconds": 0,
+    "Detail": "Separate platform/GUI run required"
+  },
+  {
+    "ID": "AIM-WINDOWS-PLAYER",
+    "Result": "NOT_RUN",
+    "Scope": "Windows Player",
+    "Seconds": 0,
+    "Detail": "Separate platform/GUI run required"
+  },
+  {
+    "ID": "AIM-WEB",
+    "Result": "NOT_RUN",
+    "Scope": "WebGL",
+    "Seconds": 0,
+    "Detail": "Separate platform/GUI run required"
+  },
+  {
+    "ID": "AIM-QUEST",
+    "Result": "NOT_RUN",
+    "Scope": "Quest",
+    "Seconds": 0,
+    "Detail": "Separate platform/GUI run required"
+  }
+]

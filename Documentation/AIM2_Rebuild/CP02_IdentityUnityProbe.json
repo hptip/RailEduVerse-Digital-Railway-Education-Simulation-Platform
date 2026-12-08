@@ -1,0 +1,24 @@
+{
+  "output": null,
+  "diagnostics": [],
+  "success": true,
+  "result": {
+    "p": "F:\\GITHUB\\UTTVR\\Temp\\AIM2_CP02_UnityProbe.sqlite",
+    "ver": "3.50.1",
+    "integrity": "ok",
+    "foreignErrors": 0,
+    "assets": 49208,
+    "meshes": 143298,
+    "bindings": 49208,
+    "examples": [
+      "YTHL-D01-SBG-00-CDT-000001",
+      "YTHL-D02-OCL-00-CLP-000001",
+      "YTHL-D03-OCL-00-CLP-000001",
+      "YTHL-D04-OCL-00-CLP-000001",
+      "YTHL-D05-BRG-00-BCV-000001",
+      "YTHL-D06-TRK-TL-ANC-000001",
+      "YTHL-D00-STA-BE-STA-000001,YTHL-D00-STA-EN-STA-000001"
+    ],
+    "reopened": 26
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "assets": 49208,
+  "physical": 47766,
+  "byCatalog": {
+    "infra": 14504,
+    "bridge": 196,
+    "rail": 33066
+  },
+  "classes": 57,
+  "leafClasses": 41,
+  "bySection": {
+    "D01": 856,
+    "D02": 5756,
+    "D03": 5698,
+    "D04": 1048,
+    "D05": 1342,
+    "D06": 33066
+  },
+  "railBlocks": 334,
+  "partsPerBlock": 99,
+  "zones": [
+    "Zone_010",
+    "Zone_011",
+    "Zone_012",
+    "Zone_013",
+    "Zone_014",
+    "Zone_015",
+    "Zone_016",
+    "Zone_017",
+    "Zone_018",
+    "Zone_019",
+    "Zone_020",
+    "Zone_021",
+    "Zone_022",
+    "Zone_023",
+    "Zone_024",
+    "Zone_025",
+    "Zone_026"
+  ],
+  "registryHash": "3c86e8690a59eabb2ad5512f4d15007e2c7e304ea976b5885f19c64f840f489e"
+}

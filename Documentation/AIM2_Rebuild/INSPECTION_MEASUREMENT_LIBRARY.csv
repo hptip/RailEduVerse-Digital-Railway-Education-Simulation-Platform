@@ -1,0 +1,43 @@
+﻿Id,TypeKey,Subject,ValueType,Unit,Technique,Reference
+BRG/IfcBeam,BRG/IfcBeam,Chênh cao tại điểm quan sát,Number,mm,So sánh mốc cao độ cùng điều kiện tải trong kịch bản,RB-CIVIL
+BRG/IfcColumn,BRG/IfcColumn,Dấu hiệu nứt nhìn thấy,Boolean,,Quan sát mặt trụ theo mốc ảnh,NR-BRIDGE
+BRG/IfcCovering,BRG/IfcCovering,Bong lớp phủ quan sát được,Boolean,,Chụp và đánh dấu rìa vùng bong,RB-CIVIL
+BRG/IfcEarthworksFill,BRG/IfcEarthworksFill,Xói tại mặt phần đắp,Boolean,,Quan sát phần đắp lộ và các đường dòng,RB-CIVIL
+BRG/IfcFooting,BRG/IfcFooting,Bất thường tại mốc theo dõi móng,Boolean,,Đọc mốc theo dõi được gắn cho móng trong bài tập,RB-CIVIL
+BRG/IfcPavement,BRG/IfcPavement,Bong bề mặt đường công trình,Boolean,,Quan sát đường công trình theo dải kiểm,NR-BRIDGE
+BRG/IfcPile,BRG/IfcPile,Mốc theo dõi cọc bất thường,Boolean,,Kiểm hồ sơ theo dõi cọc và mốc đo tương ứng,RB-CIVIL
+BRG/IfcPipeSegment,BRG/IfcPipeSegment,Dấu hiệu ống bị cản dòng,Boolean,,Quan sát đầu ống thuộc phạm vi hồ sơ,NR-DRAIN
+BRG/IfcSlab,BRG/IfcSlab,Dấu hiệu thấm mặt bản,Boolean,,Quan sát mặt bản và đường rò theo mốc,RB-CIVIL
+BRG/IfcWall,BRG/IfcWall,Vệt thấm bề mặt tường,Boolean,,Quan sát vệt nước và khe nối tường,RB-CIVIL
+OCL/Clamp,OCL/Clamp,Vết trượt tại kẹp,Boolean,,So dấu mốc kẹp trong hồ sơ kiểm tra,RB-DESIGN
+OCL/Contact,OCL/Contact,Sai lệch cao độ dây tại mốc,Number,mm,So với mốc kịch bản tại vị trí kiểm,RB-DESIGN
+OCL/Dropper,OCL/Dropper,Dây treo võng bất thường,Boolean,,Quan sát hình tuyến dây treo trong cùng nhịp,RB-DESIGN
+OCL/Foundation,OCL/Foundation,Xói cạnh bệ móng cột,Boolean,,Quan sát vùng đất tiếp giáp bệ,RB-DESIGN
+OCL/Insulator,OCL/Insulator,Dấu hiệu nứt bề mặt,Boolean,,Kiểm tra ảnh bề mặt theo cụm treo,RB-DESIGN
+OCL/Mast,OCL/Mast,Dấu hiệu dịch chân cột,Boolean,,Quan sát chân cột và các dấu mốc lắp đặt,RB-DESIGN
+OCL/Messenger,OCL/Messenger,Tao dây có dấu hiệu hỏng,Boolean,,Kiểm ảnh dây chịu lực theo đoạn quan sát,RB-DESIGN
+OCL/OclAccessory,OCL/OclAccessory,Phụ kiện lệch vị trí theo cụm,Boolean,,Đối chiếu phụ kiện và cụm treo từ danh mục,RB-DESIGN
+SBG/CableDuct,SBG/CableDuct,Vết hư hỏng phần rãnh cáp,Boolean,,Quan sát phần rãnh cáp có thể tiếp cận,RB-DESIGN
+SBG/Drain,SBG/Drain,Rãnh có tắc nghẽn,Boolean,,Quan sát lòng rãnh và vật cản tại mốc,NR-DRAIN
+SBG/FormationAccessory,SBG/FormationAccessory,Chi tiết nền lệch theo mặt cắt,Boolean,,Đối chiếu chi tiết với mặt cắt tại phạm vi nền,RB-DESIGN
+SBG/Slope,SBG/Slope,Dấu vết xói bề mặt,Boolean,,Kiểm tra dấu xói theo mặt cắt mái,NR-DRAIN
+SBG/SubgradeLayer,SBG/SubgradeLayer,Dấu hiệu lún theo mốc lớp nền,Boolean,,Đọc mốc được khai báo cho lớp nền,RB-DESIGN
+SBG/Wall,SBG/Wall,Dấu hiệu nghiêng tường chắn,Boolean,,Quan sát mốc và mặt tường chắn,RB-CIVIL
+STA/Station,STA/Station,Tuyến tiếp cận thông thoáng,Boolean,,Quan sát tuyến tiếp cận của phạm vi nhà ga,RB-DESIGN
+TRK/Anchor,TRK/Anchor,Dấu hiệu nhấc neo,Boolean,,Quan sát chỗ tiếp giáp neo và vật đỡ,NR-TRACK
+TRK/BasePlate,TRK/BasePlate,Bản đế xê dịch,Boolean,,So dấu mốc bản đế và gối,RB-TRACK
+TRK/Bolt,TRK/Bolt,Dấu hiệu xoay bu lông,Boolean,,Quan sát dấu làm chuẩn giữa bu lông và đế,RB-TRACK
+TRK/Fastener,TRK/Fastener,Lỏng hoặc thiếu chi tiết,Boolean,,Quan sát cụm liên kết và đối chiếu bản vẽ lắp,NR-TRACK
+TRK/GuidePlate,TRK/GuidePlate,Mòn mặt dẫn nhìn thấy,Boolean,,Quan sát mặt dẫn tiếp giáp chân ray,RB-TRACK
+TRK/Pad,TRK/Pad,Tấm đệm lệch khỏi gối,Boolean,,Quan sát biên tấm đệm tại gối,RB-TRACK
+TRK/Rail,TRK/Rail,Hao mòn đứng đầu ray,Number,mm,Đo so sánh mặt cắt tại mốc bằng dưỡng biên dạng,NR-TRACK
+TRK/Slab,TRK/Slab,Dấu hiệu nứt mặt bản,Boolean,,Quan sát mặt bản theo sơ đồ vị trí,RB-TRACK
+TRK/Sleeper,TRK/Sleeper,Bề rộng nứt vùng gối,Number,mm,Đo vết nứt tại vùng gối có ảnh theo mốc,RB-TRACK
+TRK/SteelDetail,TRK/SteelDetail,Ăn mòn bề mặt chi tiết,Boolean,,Đối chiếu chi tiết theo bản vẽ trước khi quan sát,RB-TRACK
+TRK/Support,TRK/Support,Khe bất thường tại mặt đỡ,Boolean,,Quan sát mặt đỡ theo trục gối,RB-TRACK
+TRK/Washer,TRK/Washer,Vòng đệm biến dạng thấy được,Boolean,,Quan sát vòng đệm và vùng kẹp,RB-TRACK
+TUN/Invert,TUN/Invert,Đọng nước tại mặt quan sát,Boolean,,Quan sát mặt đáy và hướng thoát nước,RB-CIVIL
+TUN/Lining,TUN/Lining,Vùng thấm quan sát được,Boolean,,Quan sát vòng hầm và ghi vị trí tương đối với mạch nối,RB-CIVIL
+TUN/Portal,TUN/Portal,Nứt hoặc bong tại cửa hầm,Boolean,,Quan sát các mặt tiếp cận được của cửa hầm,RB-CIVIL
+TUN/TunnelAccessory,TUN/TunnelAccessory,Chi tiết không còn đúng vị trí catalog,Boolean,,So vị trí quan sát với cụm và bản vẽ lắp,RB-CIVIL
+TUN/TunnelBolt,TUN/TunnelBolt,Liên kết nhìn thấy bị lỏng,Boolean,,Quan sát đầu liên kết và dấu chuẩn tại vòng hầm,RB-CIVIL

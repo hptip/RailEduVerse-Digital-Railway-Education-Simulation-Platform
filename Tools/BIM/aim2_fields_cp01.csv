@@ -1,0 +1,59 @@
+TypeKey,Stage,Field,Type,Unit,Scope,Provenance,Source,Status
+TRK/Rail,Design,Tiết diện ray được duyệt,Text,,Mẫu,UNKNOWN,RB-TRACK,DRAFT
+TRK/Rail,Operation,Hao mòn đứng đầu ray,Number,mm,Phép đo,UNKNOWN,NR-TRACK,DRAFT
+TRK/Sleeper,Operation,Bề rộng vết nứt tại gối ray,Number,mm,Phép đo,UNKNOWN,RB-TRACK,DRAFT
+TRK/Assembly,Construction,Biên bản lắp đặt bộ liên kết,Text,,Cụm,UNKNOWN,RB-TRACK,DRAFT
+TRK/Fastener,Design,Mã bộ liên kết tương thích,Text,,Mẫu,UNKNOWN,RB-TRACK,DRAFT
+BRG/IfcBeam,Operation,Độ võng tại mốc và trạng thái tải ghi nhận,Number,mm,Phép đo,UNKNOWN,RB-CIVIL,DRAFT
+BRG/IfcColumn,Operation,Vị trí quan sát vết nứt thân trụ,Text,,Kiểm tra,UNKNOWN,NR-BRIDGE,DRAFT
+BRG/Facility,Maintenance,Hồ sơ kiểm định sau sửa chữa,Text,,Công trình,UNKNOWN,NR-BRIDGE,DRAFT
+TUN/Lining,Operation,Vị trí nước thấm tại mạch nối,Text,,Kiểm tra,UNKNOWN,RB-CIVIL,DRAFT
+TUN/Portal,Operation,Dấu hiệu hư hại quanh cửa hầm,Text,,Kiểm tra,UNKNOWN,RB-CIVIL,DRAFT
+OCL/Contact,Operation,Cao độ dây tiếp xúc so với mặt ray tại mốc,Number,mm,Phép đo,UNKNOWN,RB-DESIGN,DRAFT
+OCL/Mast,Operation,Độ nghiêng cột tại mốc,Number,deg,Phép đo,UNKNOWN,RB-DESIGN,DRAFT
+SBG/Drain,Maintenance,Tắc nghẽn quan sát trong lòng rãnh,Boolean,,Kiểm tra,UNKNOWN,NR-DRAIN,DRAFT
+SBG/Slope,Operation,Vị trí xói mái sau mưa,Text,,Kiểm tra,UNKNOWN,NR-DRAIN,DRAFT
+STA/Station,Planning,Phạm vi phục vụ nhà ga,Text,,Công trình,UNKNOWN,RB-DESIGN,DRAFT
+GEN/Route,Planning,Mục tiêu khai thác tuyến,Text,,Tuyến,UNKNOWN,ISO1,DRAFT
+GEN/Section,Planning,Căn cứ phân đoạn quản lý,Text,,Đoạn,UNKNOWN,ISO1,DRAFT
+TRK/System,Design,Khổ ray danh định,Number,mm,Hệ thống,UNKNOWN,RB-TRACK,DRAFT
+TRK/TrackSegment,Operation,Vị trí đo sai lệch hình học đường,Text,,Kiểm tra,UNKNOWN,NR-TRACK,DRAFT
+TRK/Anchor,Construction,Chiều sâu neo kiểm chứng,Number,mm,Phép đo,UNKNOWN,RB-TRACK,DRAFT
+TRK/BasePlate,Operation,Dấu hiệu dịch chuyển bản đế,Boolean,,Kiểm tra,UNKNOWN,NR-TRACK,DRAFT
+TRK/Bolt,Design,Mã quy cách bu lông được phê duyệt,Text,,Mẫu,UNKNOWN,RB-TRACK,DRAFT
+TRK/GuidePlate,Operation,Mòn mặt dẫn tại vị trí tiếp xúc,Number,mm,Phép đo,UNKNOWN,NR-TRACK,DRAFT
+TRK/Pad,Design,Độ cứng tĩnh danh định tấm đệm,Number,kN/mm,Mẫu,UNKNOWN,RB-TRACK,DRAFT
+TRK/Slab,Operation,Mốc theo dõi chuyển vị bản đường,Text,,Kiểm tra,UNKNOWN,NR-TRACK,DRAFT
+TRK/SteelDetail,Design,Vai trò chi tiết theo bản vẽ lắp,Text,,Mẫu,UNKNOWN,RB-TRACK,DRAFT
+TRK/Support,Operation,Dấu hiệu mất tiếp xúc tại vị trí đỡ,Boolean,,Kiểm tra,UNKNOWN,NR-TRACK,DRAFT
+TRK/Washer,Operation,Tình trạng biến dạng vòng đệm,Text,,Kiểm tra,UNKNOWN,NR-TRACK,DRAFT
+BRG/Assembly,Construction,Mã gói lắp kết cấu nhịp hoặc cụm đỡ,Text,,Cụm,UNKNOWN,RB-CIVIL,DRAFT
+BRG/IfcCovering,Operation,Vùng bong tách lớp phủ bề mặt,Text,,Kiểm tra,UNKNOWN,RB-CIVIL,DRAFT
+BRG/IfcEarthworksFill,Construction,Mã lớp đắp trong hồ sơ hoàn công,Text,,Cấu kiện,UNKNOWN,RB-CIVIL,DRAFT
+BRG/IfcFooting,Operation,Cao độ mốc theo dõi lún móng,Number,mm,Phép đo,UNKNOWN,RB-CIVIL,DRAFT
+BRG/IfcPavement,Maintenance,Vị trí sửa bề mặt đường công trình,Text,,Kết quả bảo trì,UNKNOWN,NR-BRIDGE,DRAFT
+BRG/IfcPile,Construction,Mã nhật ký thi công cọc,Text,,Cấu kiện,UNKNOWN,RB-CIVIL,DRAFT
+BRG/IfcPipeSegment,Maintenance,Tắc nghẽn đường ống quan sát được,Boolean,,Kiểm tra,UNKNOWN,NR-DRAIN,DRAFT
+BRG/IfcSlab,Operation,Vị trí vết nứt mặt bản,Text,,Kiểm tra,UNKNOWN,NR-BRIDGE,DRAFT
+BRG/IfcWall,Operation,Dấu hiệu nghiêng lệch tường,Text,,Kiểm tra,UNKNOWN,RB-CIVIL,DRAFT
+TUN/Assembly,Construction,Mã vòng lắp đặt ghi trong hoàn công,Text,,Cụm,UNKNOWN,RB-CIVIL,DRAFT
+TUN/Facility,Planning,Giới hạn quản lý công trình hầm,Text,,Công trình,UNKNOWN,RB-CIVIL,DRAFT
+TUN/System,Design,Tham chiếu bản vẽ giải pháp hệ hầm,Text,,Hệ thống,UNKNOWN,RB-CIVIL,DRAFT
+TUN/Invert,Operation,Vị trí xuất hiện đọng nước phần đáy hầm,Text,,Kiểm tra,UNKNOWN,RB-CIVIL,DRAFT
+TUN/TunnelAccessory,Design,Công dụng chi tiết theo bản vẽ hầm,Text,,Mẫu,UNKNOWN,RB-CIVIL,DRAFT
+TUN/TunnelBolt,Operation,Mất hoặc lỏng liên kết vỏ hầm,Boolean,,Kiểm tra,UNKNOWN,RB-CIVIL,DRAFT
+OCL/System,Design,Điện áp danh định được xác nhận trong hồ sơ,Number,kV,Hệ thống,UNKNOWN,RB-DESIGN,DRAFT
+OCL/Assembly,Construction,Mã bản ghi lắp đặt cụm treo,Text,,Cụm,UNKNOWN,RB-DESIGN,DRAFT
+OCL/Clamp,Operation,Dấu hiệu trượt vị trí kẹp,Boolean,,Kiểm tra,UNKNOWN,RB-DESIGN,DRAFT
+OCL/Dropper,Operation,Tình trạng dây treo tại điểm kẹp,Text,,Kiểm tra,UNKNOWN,RB-DESIGN,DRAFT
+OCL/Foundation,Operation,Dấu hiệu lún quanh đế cột,Text,,Kiểm tra,UNKNOWN,RB-DESIGN,DRAFT
+OCL/Insulator,Operation,Dấu hiệu nứt bề mặt cách điện,Boolean,,Kiểm tra,UNKNOWN,RB-DESIGN,DRAFT
+OCL/Messenger,Operation,Dấu hiệu đứt tao dây chịu lực,Boolean,,Kiểm tra,UNKNOWN,RB-DESIGN,DRAFT
+OCL/OclAccessory,Design,Chức năng phụ kiện theo bản vẽ cụm treo,Text,,Mẫu,UNKNOWN,RB-DESIGN,DRAFT
+SBG/System,Design,Tham chiếu mặt cắt điển hình nền,Text,,Hệ thống,UNKNOWN,RB-DESIGN,DRAFT
+SBG/Assembly,Construction,Mã đoạn thi công nền được nghiệm thu,Text,,Cụm,UNKNOWN,RB-DESIGN,DRAFT
+SBG/CableDuct,Operation,Vị trí hư hỏng tuyến rãnh hoặc ống cáp,Text,,Kiểm tra,UNKNOWN,RB-DESIGN,DRAFT
+SBG/FormationAccessory,Design,Công dụng chi tiết theo mặt cắt nền,Text,,Mẫu,UNKNOWN,RB-DESIGN,DRAFT
+SBG/SubgradeLayer,Construction,Mã kết quả kiểm tra độ đầm chặt,Text,,Lớp nền,UNKNOWN,RB-DESIGN,DRAFT
+SBG/Wall,Operation,Điểm quan sát chuyển vị tường chắn,Text,,Kiểm tra,UNKNOWN,RB-CIVIL,DRAFT
+RDW/System,Planning,Phạm vi đường phụ trợ phục vụ tiếp cận,Text,,Hệ thống,UNKNOWN,RB-DESIGN,DRAFT

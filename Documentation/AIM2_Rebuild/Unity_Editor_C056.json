@@ -1,0 +1,24 @@
+{
+  "output": null,
+  "diagnostics": [],
+  "success": true,
+  "result": {
+    "matches": [
+      {
+        "zone": "016",
+        "name": "Tunnel_C056_Pilot · Lining joint",
+        "guid": "e1919452e65ea024cafcbf9afd9d5379",
+        "fileId": 6094149815152969524,
+        "position": "(0.000000, 0.000000, 0.000000)"
+      },
+      {
+        "zone": "016",
+        "name": "Tunnel_C056_Pilot · Portal face concrete",
+        "guid": "e1919452e65ea024cafcbf9afd9d5379",
+        "fileId": 6306753036893543694,
+        "position": "(0.000000, 0.000000, 0.000000)"
+      }
+    ],
+    "viewerSceneMeshes": []
+  }
+}

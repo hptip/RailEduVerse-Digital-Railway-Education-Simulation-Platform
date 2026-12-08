@@ -29,9 +29,10 @@ public sealed class InfrastructureDetailedLoader : MonoBehaviour
     public int LoadedCount => loaded.Count;
     public string IsolatedAssetId { get; private set; }
     internal bool ShowingVisual { get; private set; }
+    internal Func<string, UttBimAsset> ResolveBusinessAsset { get; set; }
 
     readonly List<(Transform node, MeshFilter filter, MeshRenderer renderer, MeshCollider collider,
-        Mesh original, Vector3 position)> loaded = new();
+        Mesh original, Vector3 position, string legacyId)> loaded = new();
     readonly List<Mesh> sectionMeshes = new();
     readonly List<Renderer> suppressed = new();
     GameObject activeGroup;
@@ -101,8 +102,10 @@ public sealed class InfrastructureDetailedLoader : MonoBehaviour
             renderer.shadowCastingMode = ShadowCastingMode.Off;
             var collider = node.AddComponent<MeshCollider>();
             collider.sharedMesh = item.mesh;
-            node.AddComponent<BridgeBimIdentity>().Configure(item.assetId,new Renderer[]{renderer});
-            loaded.Add((node.transform,filter,renderer,collider,item.mesh,node.transform.localPosition));
+            var identity = node.AddComponent<BridgeBimIdentity>();
+            identity.Configure(item.assetId,new Renderer[]{renderer});
+            identity.BindBusinessIdentity(ResolveBusinessAsset?.Invoke(item.assetId));
+            loaded.Add((node.transform,filter,renderer,collider,item.mesh,node.transform.localPosition,item.assetId));
         }
         ActiveAdapter = adapter;
         var batchNames = entries.Where(item => !string.IsNullOrEmpty(item.visualBatch) &&
@@ -146,7 +149,7 @@ public sealed class InfrastructureDetailedLoader : MonoBehaviour
         ResetView();
         IsolatedAssetId=assetId;
         foreach(var item in loaded)
-            item.renderer.enabled=item.collider.enabled=item.node.name==assetId;
+            item.renderer.enabled=item.collider.enabled=item.legacyId==assetId;
     }
 
     public void Section(Plane worldPlane)

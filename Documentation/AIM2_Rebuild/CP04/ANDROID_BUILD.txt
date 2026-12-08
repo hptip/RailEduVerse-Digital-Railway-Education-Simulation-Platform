@@ -1,0 +1,4 @@
+START Android
+Succeeded | errors 1 | 00:16:56.4521525 | 5361095597 bytes
+NullReferenceException: Object reference not set to an instance of an object
+OUTPUT F:\GITHUB\UTTVR\Builds\AIM2_CP04\Android\AIM2.apk

@@ -1,0 +1,21 @@
+{
+  "task": "RailEduVerse AIM 2.0",
+  "checkpoint": 4,
+  "cutover": false,
+  "database": "AIM2_BusinessShadow_v4.sqlite",
+  "assets": 49208,
+  "CP04A": "PARTIAL_ASSUMPTIONS_VALIDATED",
+  "CP04B": "PASS_TESTED_DATABASE",
+  "CP04C": "PARTIAL_RUNTIME_UI",
+  "CP04D": "PARTIAL_RUNTIME_XLSX",
+  "CP04E": "PARTIAL_VERSIONED_CDE",
+  "CP04F": "PARTIAL_PLATFORM",
+  "CP04G": "PARTIAL_TESTS",
+  "CP04H": "PARTIAL_RC",
+  "report": "CP04/RELEASE_READINESS.md",
+  "platformEvidence": {
+    "Windows": "PC_BUILD.json",
+    "WebGL": "WEB_BUILD.json",
+    "Android": "ANDROID_PACKAGE.json"
+  }
+}

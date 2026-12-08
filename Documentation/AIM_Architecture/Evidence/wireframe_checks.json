@@ -1,0 +1,308 @@
+{
+  "environment": "Chrome headless · offline prototype",
+  "pages": [
+    {
+      "width": 1366,
+      "height": 768,
+      "id": "01",
+      "label": "Cổng vào"
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "id": "02",
+      "label": "Khám phá BIM"
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "id": "03",
+      "label": "Tổng quan thông tin"
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "id": "04",
+      "label": "Danh mục tài sản"
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "id": "05",
+      "label": "Thông số kỹ thuật"
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "id": "06",
+      "label": "Hồ sơ tài sản"
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "id": "07",
+      "label": "Mẫu cấu kiện"
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "id": "08",
+      "label": "Quy hoạch"
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "id": "09",
+      "label": "Thiết kế"
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "id": "10",
+      "label": "Thi công"
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "id": "11",
+      "label": "Vận hành"
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "id": "12",
+      "label": "Bảo trì"
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "id": "13",
+      "label": "Nâng cấp"
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "id": "14",
+      "label": "Nhật ký kiểm tra"
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "id": "15",
+      "label": "Kết quả kiểm tra"
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "id": "16",
+      "label": "Công việc bảo trì"
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "id": "17",
+      "label": "Từ điển và giải mã"
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "id": "18",
+      "label": "Định nghĩa thuộc tính"
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "id": "19",
+      "label": "Ma trận thuộc tính"
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "id": "20",
+      "label": "Sửa hàng loạt"
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "id": "21",
+      "label": "Cấu hình xuất Excel"
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "id": "22",
+      "label": "Nhập và ánh xạ"
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "id": "23",
+      "label": "Xem trước thay đổi"
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "id": "24",
+      "label": "Xử lý xung đột"
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "id": "25",
+      "label": "Kết quả và hoàn tác"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "id": "01",
+      "label": "Cổng vào"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "id": "02",
+      "label": "Khám phá BIM"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "id": "03",
+      "label": "Tổng quan thông tin"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "id": "04",
+      "label": "Danh mục tài sản"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "id": "05",
+      "label": "Thông số kỹ thuật"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "id": "06",
+      "label": "Hồ sơ tài sản"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "id": "07",
+      "label": "Mẫu cấu kiện"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "id": "08",
+      "label": "Quy hoạch"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "id": "09",
+      "label": "Thiết kế"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "id": "10",
+      "label": "Thi công"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "id": "11",
+      "label": "Vận hành"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "id": "12",
+      "label": "Bảo trì"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "id": "13",
+      "label": "Nâng cấp"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "id": "14",
+      "label": "Nhật ký kiểm tra"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "id": "15",
+      "label": "Kết quả kiểm tra"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "id": "16",
+      "label": "Công việc bảo trì"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "id": "17",
+      "label": "Từ điển và giải mã"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "id": "18",
+      "label": "Định nghĩa thuộc tính"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "id": "19",
+      "label": "Ma trận thuộc tính"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "id": "20",
+      "label": "Sửa hàng loạt"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "id": "21",
+      "label": "Cấu hình xuất Excel"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "id": "22",
+      "label": "Nhập và ánh xạ"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "id": "23",
+      "label": "Xem trước thay đổi"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "id": "24",
+      "label": "Xử lý xung đột"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "id": "25",
+      "label": "Kết quả và hoàn tác"
+    }
+  ],
+  "errors": [],
+  "unknownToken": true,
+  "conflictNavigation": true
+}

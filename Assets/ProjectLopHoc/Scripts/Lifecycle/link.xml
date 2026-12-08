@@ -8,5 +8,12 @@
     <type fullname="BimHistory" preserve="all" />
     <type fullname="BimStage" preserve="all" />
     <type fullname="BimStageField" preserve="all" />
+    <type fullname="UttBimAsset" preserve="all" />
+    <type fullname="UttBimDefinition" preserve="all" />
+    <type fullname="UttBimStoredValue" preserve="all" />
+    <type fullname="UttBimHistory" preserve="all" />
+    <type fullname="UttBimBinding" preserve="all" />
+    <type fullname="UttUnifiedBimStore/ApplicabilityRow" preserve="all" />
+    <type fullname="UttUnifiedBimWorkbook/SnapshotCell" preserve="all" />
   </assembly>
 </linker>

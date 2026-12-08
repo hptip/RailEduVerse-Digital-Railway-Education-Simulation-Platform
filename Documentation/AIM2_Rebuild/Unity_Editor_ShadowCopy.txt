@@ -1,0 +1,6 @@
+Error: Pipeline server returned 400 Bad Request: Runtime Error. UnauthorizedAccessException: Access to the path 'F:\GITHUB\UTTVR\Backups\AIM2_Local\AIM2_IdentityShadow_v1.sqlite' is denied.
+  at System.IO.FileSystem.CopyFile (System.String sourceFullPath, System.String destFullPath, System.Boolean overwrite) [0x0005f] in <1eb9db207454431c84a47bcd81e79c37>:0  
+  at System.IO.File.Copy (System.String sourceFileName, System.String destFileName, System.Boolean overwrite) [0x00062] in <1eb9db207454431c84a47bcd81e79c37>:0  
+  at System.IO.File.Copy (System.String sourceFileName, System.String destFileName) [0x00000] in <1eb9db207454431c84a47bcd81e79c37>:0  
+  at Script+<<Initialize>>d__0.MoveNext () [0x00081] in eval.cs:8  
+  at Unity.Pipeline.Compilation.EvalCodeCompiler.Run (Unity.Pipeline.Compilation.CompilationResult compilation, System.Boolean dryRun, System.Diagnostics.Stopwatch stopwatch, Unity.Pipeline.Telemetry.EvalAnalyticsDetails details) [0x00117] in .\Library\PackageCache\com.unity.pipeline@303cb578aa66\Runtime\Compilation\EvalCodeCompiler.cs:129 

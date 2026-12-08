@@ -29,6 +29,8 @@ public sealed partial class RailwayBimController:MonoBehaviour
             if (!string.IsNullOrEmpty(testDatabase))
                 return Path.Combine(project, "Temp", Path.GetFileName(testDatabase));
 #endif
+            if(!Application.isEditor&&WantsAim2Player())
+                return Path.Combine(Application.persistentDataPath,"AIM2_ViewerGeometry.sqlite");
             return Application.isEditor ? Path.Combine(project, "UserData", "QuanLyVongDoiTaiSan.db") :
                 Path.Combine(Application.persistentDataPath, "QuanLyVongDoiTaiSan.db");
         }
@@ -100,6 +102,11 @@ public sealed partial class RailwayBimController:MonoBehaviour
     public bool Ready=>Store!=null;public int ActiveDetailedParts=>detailRoot!=null&&detailRoot.gameObject.activeSelf?partPool.Count:0;
     void Awake()
     {
+        if(InformationOnly)
+        {
+            InitializeAim2Candidate();
+            return;
+        }
         outline.Configure(cameraController.GetComponent<Camera>(), GetComponent<RailwayBimVrPresentation>());
         StartCoroutine(PrepareDatabase());
     }
@@ -162,7 +169,8 @@ public sealed partial class RailwayBimController:MonoBehaviour
         {
             if(!UttWebPresentation.Active&&!File.Exists(DatabasePath)&&!File.Exists(seed))throw new FileNotFoundException("Thiếu dữ liệu ban đầu",seed);
             Store=new RailwayBimStore(DatabasePath,seed);blocks=catalog.BlockIndex();segments=catalog.segments.ToDictionary(s=>s.id);
-            foreach(var proxy in overviewRoot.GetComponentsInChildren<BimAssetProxy>(true)){overview.Add(proxy.assetID,proxy);EnsureRayTarget(proxy);}
+            InitializeUnifiedPreview();
+            foreach(var proxy in overviewRoot.GetComponentsInChildren<BimAssetProxy>(true)){overview.Add(proxy.assetID,proxy);proxy.Bind(proxy.assetID,Registered(proxy.assetID));EnsureRayTarget(proxy);}
             blockRoot=new GameObject("PooledBlockLayer").transform;blockRoot.SetParent(transform,false);detailRoot=new GameObject("PooledPhysicalLayer").transform;detailRoot.SetParent(transform,false);
             int capacity=catalog.blocks.GroupBy(b=>b.segmentID).Max(g=>g.Count());for(int i=0;i<capacity;i++)blockPool.Add(NewProxy(blockRoot,"BlockSlot_"+i));
             detailRoot.gameObject.SetActive(false);
@@ -201,7 +209,7 @@ public sealed partial class RailwayBimController:MonoBehaviour
         var asset=Store.Assets[id];suppressFocus=true;
         try
         {
-            if (UttWebPresentation.Active && asset.AssetType == "Component" && Level == 2 && BlockID == asset.BlockID) Select(id);
+            if (cameraController.ExplorerControls && asset.AssetType == "Component" && Level == 2 && BlockID == asset.BlockID) Select(id);
             else if(asset.AssetType=="Segment"){SetOverview();Select(id);}else{SetOverview();Select(asset.SegmentID);EnterDetails();if(asset.AssetType=="Block")Select(id);else{Select(asset.BlockID);EnterDetails();Select(id);}}
         }
         finally{suppressFocus=false;}if(focus)FocusSelected();
@@ -224,13 +232,17 @@ public sealed partial class RailwayBimController:MonoBehaviour
         if(Level==0)
         {
             SegmentID=SelectedID;Level=1;foreach(var proxy in overview.Values)proxy.gameObject.SetActive(proxy.assetID!=SegmentID);visible.Clear();
-            var bs=catalog.blocks.Where(b=>b.segmentID==SegmentID).ToArray();for(int i=0;i<blockPool.Count;i++){var p=blockPool[i];p.gameObject.SetActive(i<bs.Length);if(i>=bs.Length)continue;var b=bs[i];p.assetID=b.id;p.transform.SetPositionAndRotation(b.position,b.rotation);Assign(p,b.overview,b.materials);visible.Add(b.id,p);}
+            var bs=catalog.blocks.Where(b=>b.segmentID==SegmentID).ToArray();for(int i=0;i<blockPool.Count;i++){var p=blockPool[i];p.gameObject.SetActive(i<bs.Length);if(i>=bs.Length)continue;var b=bs[i];p.Bind(b.id,Registered(b.id));p.transform.SetPositionAndRotation(b.position,b.rotation);Assign(p,b.overview,b.materials);visible.Add(b.id,p);}
             cameraController.Focus(segments[SegmentID].bounds,1);
         }
         else
         {
             BlockID=SelectedID;Level=2;var b=blocks[BlockID];visible[BlockID].gameObject.SetActive(false);detailRoot.SetPositionAndRotation(b.position+Vector3.up*catalog.detailedVerticalOffset,b.rotation);EnsureParts();detailRoot.gameObject.SetActive(true);
-            for(int i=0;i<partPool.Count;i++)partPool[i].assetID=BlockID+"-"+catalog.parts[i].key;
+            for(int i=0;i<partPool.Count;i++)
+            {
+                string id=BlockID+"-"+catalog.parts[i].key;
+                partPool[i].Bind(id,Registered(id));
+            }
             cameraController.Focus(b.bounds,2);
         }
         SelectedID=null;LastTransitionMilliseconds=(Time.realtimeSinceStartupAsDouble-started)*1000;Changed?.Invoke();
@@ -247,7 +259,7 @@ public sealed partial class RailwayBimController:MonoBehaviour
     {if(overview.TryGetValue(id,out var proxy)&&Level==0)return proxy;if(visible.TryGetValue(id,out proxy)&&Level==1)return proxy;if(Level==2)return partPool.FirstOrDefault(p=>p.assetID==id);return null;}
     void RefreshOutline()
     {
-        if (UttWebPresentation.Active) { RefreshScopeView(); return; }
+        if (cameraController.ExplorerControls) { RefreshScopeView(); return; }
         cameraController.SetClippingContext(CandidateRenderers());
         if (SelectedBridge != null)
         {
@@ -308,9 +320,9 @@ public sealed partial class RailwayBimController:MonoBehaviour
     }
     void Update()
     {
-        if(!Ready)return;if(Keyboard.current!=null&&Keyboard.current.fKey.wasPressedThisFrame&&(!UttWebPresentation.Active||!SceneQuickMenu.IsOpen&&!UttProfilePanel.IsOpen)&&!(EventSystem.current?.currentSelectedGameObject?.GetComponent<TMPro.TMP_InputField>()!=null))FocusSelected();
+        if(!Ready)return;if(Keyboard.current!=null&&Keyboard.current.fKey.wasPressedThisFrame&&(!cameraController.ExplorerControls||!SceneQuickMenu.IsOpen&&!UttProfilePanel.IsOpen)&&!(EventSystem.current?.currentSelectedGameObject?.GetComponent<TMPro.TMP_InputField>()!=null))FocusSelected();
         if(cameraController.xrPresentation)return;
-        if(UttWebPresentation.Active){UpdateWebPointer();return;}
+        if(cameraController.ExplorerControls){UpdateExplorerPointer();return;}
         if(Mouse.current==null||EventSystem.current!=null&&EventSystem.current.IsPointerOverGameObject())return;
         if(Mouse.current.leftButton.wasPressedThisFrame)
         {
@@ -319,7 +331,7 @@ public sealed partial class RailwayBimController:MonoBehaviour
             bool alt=Keyboard.current!=null&&(Keyboard.current.leftAltKey.isPressed||Keyboard.current.rightAltKey.isPressed);Pick(ray,alt);
         }
     }
-    void UpdateWebPointer()
+    void UpdateExplorerPointer()
     {
         var keyboard = Keyboard.current;
         var typing = EventSystem.current?.currentSelectedGameObject?.GetComponent<TMPro.TMP_InputField>()?.isFocused == true;
@@ -394,5 +406,5 @@ public sealed partial class RailwayBimController:MonoBehaviour
     void EnsureLine(){if(measureLine!=null)return;var g=new GameObject("Measurement");g.transform.SetParent(transform);measureLine=g.AddComponent<LineRenderer>();measureLine.sharedMaterial=outline.outlineMaterial;measureLine.positionCount=2;measureLine.startWidth=measureLine.endWidth=.015f;}
     public void Measure(){Measuring=!Measuring;measureStart=null;Message(Measuring?"Chọn hai điểm 3D để đo":"Đã tắt công cụ đo");}
     public void Message(string text){LastStatus=text;Status?.Invoke(text);}
-    void OnDestroy(){ViewModes.Reset();interiors.Reset();infrastructureStore?.Dispose();bridgeStore?.Dispose();Store?.Dispose();Store=null;}
+    void OnDestroy(){ViewModes.Reset();interiors.Reset();infrastructureStore?.Dispose();bridgeStore?.Dispose();Unified?.Dispose();Unified=null;Aim2Candidate?.Dispose();Aim2Candidate=null;Store?.Dispose();Store=null;}
 }

@@ -536,7 +536,7 @@ public sealed class UttProfilePanel : MonoBehaviour
         var rb = row.gameObject.AddComponent<UnityEngine.UI.Button>();
         rb.targetGraphic = rbg; rb.transition = Selectable.Transition.None;
         rb.onClick.AddListener(() => GoTo(4));
-        Text(row, Areas[4].name, 16, Color.white, TextAlignmentOptions.MidlineLeft, FontStyles.Normal, 18f, 0f, 500f, 60f);
+        Text(row, Areas[4].name, 16, Color.white, TextAlignmentOptions.MidlineLeft, FontStyles.Normal, 18f, 0f, CW - 68f, 60f);
         KeyChip(row, "5", CW - 50f, -15f);
     }
 

@@ -1,0 +1,219 @@
+{
+  "01_Catalog": {
+    "mode": "View",
+    "key": "AssetID",
+    "baseline": null,
+    "expected": "READ_ONLY, 0 writes",
+    "rows": 8
+  },
+  "02_ThanhRay": {
+    "mode": "View",
+    "key": "AssetID+FieldKey",
+    "baseline": null,
+    "expected": "Inherited values preserved, 0 writes",
+    "rows": 12
+  },
+  "03_Cau": {
+    "mode": "View",
+    "key": "AssetID+FieldKey",
+    "baseline": null,
+    "expected": "Inherited values preserved, 0 writes",
+    "rows": 12
+  },
+  "04_NhieuGiaiDoan": {
+    "mode": "View",
+    "key": "Phạm vi+Giai đoạn+Trường+Giá trị",
+    "baseline": null,
+    "expected": "Training scenario records read-only, 0 writes",
+    "rows": 14
+  },
+  "05_KiemTra": {
+    "mode": "Bulk",
+    "key": "EventID",
+    "baseline": [
+      [
+        "PLAN:2f8ab9cbc4613061c6009eaa5bd71022:2026-08-12",
+        "YTHL-D00-STA-EN-STA-000001",
+        "2026-08-12",
+        "Normal"
+      ],
+      [
+        "PLAN:d018985a8e18003d018704ffa5bf9382:2026-08-12",
+        "YTHL-D00-STA-BE-STA-000001",
+        "2026-08-12",
+        "Normal"
+      ],
+      [
+        "PLAN:5efbc7cf08b7efb71d1130cd8fc60d9c:2026-08-12",
+        "YTHL-D01-SBG-00-CDT-000055",
+        "2026-08-12",
+        "Normal"
+      ]
+    ],
+    "expected": "Replay existing events = 0 inserts",
+    "rows": 3
+  },
+  "06_BaoTri": {
+    "mode": "Bulk",
+    "key": "Mã công việc",
+    "baseline": [
+      [
+        "PLAN:1d2cdcb5949a7b04cd8d40709291c8bb:2026-08-12",
+        "2026-08-16",
+        "Dọn vật cản và kiểm hướng thoát nước"
+      ],
+      [
+        "PLAN:c7708a95a591091a1d0a37919463f557:2026-08-12",
+        "2026-08-16",
+        "Kiểm và dọn dòng thoát nước trên mái · Quan sát lại sau một đợt kiểm tra"
+      ],
+      [
+        "PLAN:e65726a648449d07aeb24ef7b36fd7c9:2026-08-12",
+        "2026-08-16",
+        "Kiểm định vị kẹp theo cụm treo"
+      ]
+    ],
+    "expected": "Replay existing events = 0 inserts",
+    "rows": 3
+  },
+  "07_Ma": {
+    "mode": "Master",
+    "key": "Nhóm+Namespace+Mã",
+    "baseline": [
+      [
+        "Loại cấu kiện",
+        "TRK",
+        "RAI",
+        "Thanh ray",
+        2
+      ]
+    ],
+    "expected": "No changes on replay",
+    "rows": 1
+  },
+  "08_MaTran": {
+    "mode": "Master",
+    "key": "Loại+FieldKey",
+    "baseline": [
+      [
+        "BRG/Assembly",
+        "P-00ab612491af864c3ddf",
+        "Technical",
+        "Text",
+        "Sơ đồ gối đỡ theo hồ sơ"
+      ],
+      [
+        "BRG/Assembly",
+        "P-1ce789ff01f565beead9",
+        "Construction",
+        "Text",
+        "Mã gói lắp kết cấu nhịp hoặc cụm đỡ"
+      ],
+      [
+        "BRG/Assembly",
+        "P-6ec33c4772c1289a2111",
+        "Technical",
+        "Text",
+        "Cấu tạo áp dụng"
+      ],
+      [
+        "BRG/Assembly",
+        "P-7402f4505cd11d776c3e",
+        "Technical",
+        "Text",
+        "Ghi chú đối chiếu hiện trạng"
+      ],
+      [
+        "BRG/Assembly",
+        "P-7de2d99b8f19c7e0ed6c",
+        "Technical",
+        "Text",
+        "Phân nhóm mẫu theo catalog"
+      ],
+      [
+        "BRG/Assembly",
+        "P-a47c348d38c9ec1cdcb1",
+        "Technical",
+        "Text",
+        "Công dụng trong kịch bản"
+      ],
+      [
+        "BRG/Assembly",
+        "P-bc94d469173f046ad708",
+        "Construction",
+        "Text",
+        "Lô vật tư theo hạng mục"
+      ],
+      [
+        "BRG/Facility",
+        "P-09bb8be7fd892a602b3f",
+        "Technical",
+        "Text",
+        "Ghi chú đối chiếu hiện trạng"
+      ],
+      [
+        "BRG/Facility",
+        "P-09ff9deb667fdcb88067",
+        "Maintenance",
+        "Text",
+        "Hồ sơ kiểm định sau sửa chữa"
+      ],
+      [
+        "BRG/Facility",
+        "P-13a0c22da5248bff5831",
+        "Design",
+        "Text",
+        "Hồ sơ bản vẽ theo gói"
+      ],
+      [
+        "BRG/Facility",
+        "P-2f0c52ff78015dde54f9",
+        "Technical",
+        "Text",
+        "Tải trọng thiết kế theo hồ sơ"
+      ],
+      [
+        "BRG/Facility",
+        "P-85904bff88bea3f1cb30",
+        "Technical",
+        "Text",
+        "Công dụng trong kịch bản"
+      ]
+    ],
+    "expected": "Existing pairs preserved",
+    "rows": 12
+  },
+  "09_ThemThuocTinh": {
+    "mode": "Master",
+    "key": "client column UUID in preview",
+    "baseline": [],
+    "expected": "After explicit mapping create 1 definition and 1 class rule; replay 0",
+    "rows": 1
+  },
+  "10_Conflict": {
+    "mode": "Bulk",
+    "key": "AssetID+QA.Clearance",
+    "baseline": {
+      "setup": "Synthetic sandbox only. Create numeric field QA.Clearance, unit mm, applicable to TRK/Rail.",
+      "asset": "YTHL-D06-TRK-TL-RAI-000001",
+      "snapshot": 10,
+      "current": 12,
+      "incoming": 13
+    },
+    "expected": "B=10 C=12 I=13: default skip leaves 12; choose proposed writes 13, undo restores 12",
+    "rows": 1
+  },
+  "11_Loi": {
+    "mode": "Bulk",
+    "key": "AssetID+QA.Clearance",
+    "baseline": {
+      "setup": "Synthetic sandbox only. Create numeric field QA.Clearance, unit mm, applicable to TRK/Rail.",
+      "asset": "YTHL-D06-TRK-TL-RAI-000001",
+      "snapshot": 10,
+      "current": 12,
+      "incoming": "mười ba"
+    },
+    "expected": "INVALID_NUMBER; zero writes even when confirmed",
+    "rows": 1
+  }
+}

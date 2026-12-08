@@ -1,0 +1,64 @@
+{
+  "output": null,
+  "diagnostics": [],
+  "success": true,
+  "result": {
+    "result": [
+      {
+        "path": "Assets/ProjectLopHoc/Scenes/YenTuHaLongXanh.unity",
+        "guid": "ca9f7fdd6908ff345be33656e2257afd",
+        "type": "SceneAsset",
+        "dependencies": []
+      },
+      {
+        "path": "Assets/ProjectLopHoc/Scenes/QuanLyVongDoiTaiSan.unity",
+        "guid": "2950a9b28f339264996bbfead5f4d4ea",
+        "type": "SceneAsset",
+        "dependencies": [
+          "Assets/ExternalBIM/SO201Extended/Finalization/Placed/SO201_SevenSpan_Catalog.asset",
+          "Assets/ProjectLopHoc/Generated/RailwayLifecycleBim/Catalog.asset",
+          "Assets/ProjectLopHoc/Generated/InfrastructureProduction/InfrastructureCatalog.asset"
+        ]
+      },
+      {
+        "path": "Assets/ProjectLopHoc/Generated/RailwayLifecycleBim/Catalog.asset",
+        "guid": "2a3ab6b1561f1f846bd42592b4dea766",
+        "type": "RailwayBimCatalog",
+        "dependencies": [
+          "Assets/ProjectLopHoc/Scripts/Lifecycle/RailwayBimCatalog.cs"
+        ]
+      },
+      {
+        "path": "Assets/ProjectLopHoc/Generated/InfrastructureProduction/InfrastructureCatalog.asset",
+        "guid": "89e03248c4eef0240b1742a575dd5283",
+        "type": "BridgeBimCatalog",
+        "dependencies": [
+          "Assets/ExternalBIM/BridgeDemo/BridgeBimCatalog.cs"
+        ]
+      },
+      {
+        "path": "Assets/ExternalBIM/SO201Extended/Finalization/Placed/SO201_SevenSpan_Catalog.asset",
+        "guid": "be578c3de15ead2468a721d827b33d3d",
+        "type": "BridgeBimCatalog",
+        "dependencies": [
+          "Assets/ExternalBIM/BridgeDemo/BridgeBimCatalog.cs",
+          "Assets/ExternalBIM/SO201Extended/Finalization/Placed/SO201_SevenSpan_Catalog.asset"
+        ]
+      }
+    ],
+    "stations": [
+      {
+        "path": "Assets/ProjectLopHoc/Generated/RuntimeZones/Zone_010.unity",
+        "name": "Station_Start_TrainRide",
+        "resolved": true,
+        "nested": 1
+      },
+      {
+        "path": "Assets/ProjectLopHoc/Generated/RuntimeZones/Zone_026.unity",
+        "name": "Station_End_TrainRide",
+        "resolved": true,
+        "nested": 1
+      }
+    ]
+  }
+}

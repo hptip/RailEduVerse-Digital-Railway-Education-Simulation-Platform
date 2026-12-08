@@ -1,0 +1,30 @@
+FunctionID,Name,Description,Role,Precondition,Actions,Expected,Evidence,Platform,Status
+NT01,Registry,binding và hình học,Đọc,SQLite v4,Mở validator và đối chiếu manifest,49.208 khóa và bảng identity khớp v3,V4_BASELINE_MANIFEST.json,Python,PASS
+NT02,Thông số ray,Đọc profile 49E1 và số đo model,Đọc,Chọn ray D06,Mở Thông số,Giá trị danh nghĩa tách bao mesh,TECHNICAL_ASSUMPTION_REGISTER.csv,Unity Editor,NOT TESTED
+NT03,Hao mòn ngang,Ghi theo phương pháp ngang riêng,Vận hành,Thanh ray có hai phương pháp,Tạo kế hoạch ngang và nhập đo,Giá trị ngang không ghi đè đứng,V4_TEST_RUN.txt,Python,PASS
+NT04,Lịch thi công,So kế hoạch với tiến độ thực,Đọc,Có WorkPlanBaseline,Đối chiếu mốc kế hoạch và lắp đặt,Thấy gói trễ tiến độ,DATA_QUALITY_REPORT.md,SQLite,PASS
+NT05,Kiểm tra lại chất lượng,Lượt kiểm trước nghiệm thu,Đọc,Có QualityFollowups,Đối chiếu thứ tự lần kiểm,Rework đứng trước AcceptedForTraining,DATA_QUALITY_REPORT.md,SQLite,PASS
+NT06,Điều hành bảo trì,Ghi kết quả có nội dung theo ca,Vận hành,Phiếu đang thực hiện,Nhập ghi chú rồi gửi xác nhận,Kết quả được lưu đúng phiếu,KNOWN_ISSUES.md,Unity Editor,NOT TESTED
+NT07,Tạo revision,Tạo thân văn bản bất biến,Thiết kế,Tài liệu đủ trạng thái,Mở phiên bản mới và lưu,Đọc lại được nội dung từng revision,UNITY_FULL_WORKBOOK.json; V4_TEST_RUN.txt,Unity Editor / Python,PASS
+NT08,Excel theo loại,Xuất phạm vi D06-TRK, Vận hành,Chọn rail D06,Xuất Excel rồi chọn Theo loại,668 mã và hai cột nhập có sẵn,UNITY_EXPORT.json,Unity Editor,PASS
+NT08.1,Theo mẫu,Giới hạn đúng AssetType,Vận hành,Chọn mẫu của rail,Xuất rồi chọn Theo mẫu,Chỉ tài sản cùng mẫu,EXCEL_TEST_REPORT.md,Unity Editor,NOT TESTED
+NT08.2,Nhập Excel B/C/I,Chọn thay đổi trong preview,Vận hành,Workbook từ bản thử,Sửa hai ô và bỏ chọn một,Chỉ một thay đổi được lưu,UNITY_ROUNDTRIP.json,Unity Editor,PASS
+NT08.3,Hoàn tác Excel,Đảo thay đổi sau import,Vận hành,Vừa nhập một thay đổi,Xuất Excel rồi Hoàn tác lần nhập,Giá trị trước nhập trở lại,UNITY_ROUNDTRIP.json,Unity Editor,PASS
+NT08.4,Excel toàn tuyến,Xuất danh mục chỉ đọc,Đọc,SQLite v4,Chọn Danh mục toàn tuyến,49.208 ID duy nhất,UNITY_FULL_WORKBOOK.json,Unity Editor,PASS
+NT09,Chọn model,Resolve v4 từ model ray,Đọc,Viewer v4,Chọn ray và xem hồ sơ,Highlight đúng renderer,UNITY_EXPORT.json,Unity Editor,PASS
+NT09.1,Cây và model cùng khóa,Lặp chọn từ hai đường vào,Đọc,Viewer v4,Chọn cùng mã từ cây rồi model,AssetKey trùng nhau,UNITY_TEST_REPORT.md,Unity Editor,NOT TESTED
+NT10,Web bootstrap,Khởi tạo IndexedDB từ seed,Đọc,Web candidate có query,Chạy Chrome và tải lại,Đọc v4 và giữ thay đổi,WEB_TEST_REPORT.md,WebGL,BLOCKED
+PLAYER.PC.1,Khởi động Windows Player,Nạp scene Viewer,Đọc,Windows build candidate,Chạy AIM2.exe với -aim2-candidate -batchmode -nographics,Log RailwayBim Ready,PC_STARTUP.log,Windows,PASS
+PLAYER.PC.2,Lưu kho trên Windows,Khởi tạo v4 và mở lại,Đọc,Windows build candidate,Đọc schema và chạy lại sau một thay đổi,Giá trị lưu độc lập và giữ nguyên khi mở lại,PC_PLAYER_TEST_REPORT.md,Windows,NOT TESTED
+PLAYER.ANDROID.1,Kiểm tra gói APK,Chữ ký và thư viện ARM64,Đọc,Build candidate,Kiểm chữ ký và nội dung file,Xác minh seed v4 và thư viện SQLite,ANDROID_PACKAGE.json,Android,PASS
+PLAYER.QUEST.1,Chạy trên kính,Nạp BIM và thao tác XR,Đọc,Kính qua ADB,Cài và mở APK candidate,Đọc v4 và dùng điều khiển,QUEST_TEST_REPORT.md,Quest,NOT TESTED
+NT11,Đổi seed không ghi đè,Khởi tạo lại khi đã có working DB,Đọc,Đã từng mở v4,Tạo lại seed và chạy lại,Giữ dữ liệu cũ,BACKUP_RESTORE_GUIDE.md,Player,NOT TESTED
+NT12,Hồi quy ngoài AIM,Các game mode và model trực quan,Đọc,Player ứng viên,Thử Xray section nổ cấu kiện chạy tàu,Lớp model và điều khiển vẫn hoạt động,KNOWN_ISSUES.md,Player,NOT TESTED
+UI.C.1,Thêm trường,Định nghĩa không cần FieldKey,Phát hành,Chọn loại,Mở Thêm cho loại và chọn kiểu,Trường mới xuất đúng phạm vi,KNOWN_ISSUES.md,Unity Editor,NOT TESTED
+UI.C.2,Sửa giá trị,Sửa kiểu và revision,Vận hành,Chọn trường cho phép,Mở Sửa giá trị và lưu,Đúng giá trị và audit,KNOWN_ISSUES.md,Unity Editor,NOT TESTED
+UI.C.3,Ngừng / khôi phục,Đổi trạng thái mà giữ lịch sử,Phát hành,Trường có thể sửa,Mở quản lý trường rồi đổi trạng thái,Không xóa giá trị,KNOWN_ISSUES.md,Unity Editor,NOT TESTED
+UI.C.4,Đổi phạm vi,Chuyển class đã có dữ liệu,Phát hành,Có quyết định chuyển dữ liệu,Chọn phạm vi mới và xem ảnh hưởng,Có phương án đối chiếu,KNOWN_ISSUES.md,Unity Editor,NOT TESTED
+UI.G.1,Tạo kế hoạch,Thêm phương pháp ngang cho ray,Vận hành,Chọn ray và vai trò,Tạo kế hoạch và nhập ngày,Kế hoạch lưu đúng asset và phương pháp,UNITY_FULL_WORKBOOK.json,Unity Editor,PASS
+UI.G.2,Sửa / hủy phép đo,Tính lại projection,Kiểm tra,Có kết quả,Chỉnh hoặc void với lý do,Giữ lịch sử và chiếu giá trị đã chấp nhận,V4_TEST_RUN.txt,Python,PASS
+UI.K.1,Tạo tài liệu,Tạo WIP có nội dung,Thiết kế,Có phạm vi,Nhập tên và thân rồi lưu,Có bản nội dung revision 1,UNITY_FULL_WORKBOOK.json,Unity Editor,PASS
+UI.K.2,Phân quyền CDE,Tách tác giả người duyệt người phát hành,Đào tạo,Có WIP,Thử tự duyệt và kiêm phát hành,Bị chặn service,V4_TEST_RUN.txt,Python,PASS

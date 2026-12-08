@@ -1,0 +1,12 @@
+{
+  "output": null,
+  "diagnostics": [],
+  "success": true,
+  "result": {
+    "ms": 383,
+    "managedDelta": 11452416,
+    "bytes": 1167609,
+    "newPlan": 1,
+    "draft": 1
+  }
+}

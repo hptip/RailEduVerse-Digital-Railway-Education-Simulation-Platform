@@ -1,0 +1,20 @@
+{
+  "stage": "Candidate handoff",
+  "candidate": "BIM_Lifecycle_Candidate.sqlite",
+  "pending": [
+    "Confirm catalog variants across sections and review depth of all lifecycle profiles",
+    "Run latest UI at both requested resolutions",
+    "Verify backup on WebGL and run representative VR scenarios",
+    "Extend stage-specific visualizations"
+  ],
+  "status": "IN_PROGRESS",
+  "verified": [
+    "G0 baseline",
+    "G1 verified cleanup",
+    "G2 registry-bound representative inventory",
+    "G3 SQLite integrity and protected fingerprints",
+    "G4 initial Unity tree and focus",
+    "G6 Windows C# workbook round-trip and initial Unity Excel workflow",
+    "G10 integration notes"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "output": null,
+  "diagnostics": [],
+  "success": true,
+  "result": {
+    "scopeLookups": 3,
+    "unchangedZone": "Zone_021",
+    "playCases": 6
+  }
+}

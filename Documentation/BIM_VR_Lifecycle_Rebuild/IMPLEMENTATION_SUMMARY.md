@@ -1,0 +1,10 @@
+# Bản ứng viên BIM–VR Yên Tử – Hạ Long Xanh
+
+Ứng viên dựa trên registry AIM v4 có sẵn. Sáu fingerprint xác nhận tài sản, alias, vùng phủ, liên kết mô hình, đo hình học và gán mẫu giữ nguyên. Registry vẫn có 49.208 khóa nhận diện. 72 hồ sơ đại diện thuộc 42 lớp được chọn từ binding chi tiết trong catalog và hai tham chiếu ga. Có 432 hồ sơ mô phỏng thuộc sáu giai đoạn. Số hồ sơ hiện phản ánh mẫu trong catalog, còn biến thể cần rà soát theo hình học và công năng.
+
+- Lưu thông số chung theo mẫu. Cấu kiện chưa có hồ sơ riêng vẫn đọc thông số mẫu và vị trí của chính nó, có thể mở hồ sơ đại diện. Các phép đo bao của model chỉ đọc.
+- Trong Unity 6000.3.0f1, mở Scene QuanLyVongDoiTaiSan. Dùng **Tools → UTT → BIM → AIM 2.0 · Bật bản thử**, trỏ đến BIM_Lifecycle_Candidate.sqlite để Unity tạo bản làm việc riêng. Nhấn Play. Chọn **Theo cấu kiện** hoặc **Theo vị trí** trong Viewer. Menu phiên hiện hành không đổi nếu chưa bật ứng viên.
+- **Xuất Excel** tạo BIM_Data.xlsx với chín sheet, metadata ẩn, ngày/số có kiểu và bộ lọc. Sửa ô cho phép, chọn **Nhập Excel**, xem trước rồi xác nhận. Ô trống giữ nguyên giá trị. Workbook cũ cần xuất lại. Bản sao SQLite trước thao tác ghi nằm cạnh bản đang thử, đuôi .before.sqlite.
+- Để thêm dòng, có thể bỏ bảo vệ sheet của bản sao Excel. Giữ nguyên tiêu đề và các khóa hiện có. Trong 02_ThongSo dùng nhóm **Chung mới** với mã mẫu, hoặc **Riêng mới** với mã tài sản đại diện. Bỏ trống mã thuộc tính và điền tên, kiểu Text/Number/Boolean/Date, giá trị, đơn vị nếu có. Trong sheet vòng đời, điền AssetID đại diện, ngày, trạng thái **MỚI** và giá trị, để trống mã hồ sơ. Ngày phải phù hợp với thứ tự giai đoạn.
+- Mã nguồn hỗ trợ tiếp nhận bản ứng viên đóng gói riêng trong Player bằng Aim2CandidateBuild.QueueTraining. Seed nén tương ứng nằm tại Temp/BIM_Lifecycle_Training.sqlite.gz trên máy triển khai. Dữ liệu Player của bản thử dùng tên SQLite riêng.
+- File BIM_Data_Edited.xlsx là ví dụ đã kiểm chứng trên bản sao. Tệp minh chứng Unity trong Screenshots là của lượt thử đầu tiên. TEST_RESULTS.csv ghi rõ mức kiểm thử của bản mã cuối.

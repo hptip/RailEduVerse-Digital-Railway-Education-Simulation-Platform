@@ -1,0 +1,20 @@
+{
+  "id": "YTHL-TRAINING-CP02",
+  "seed": 19650,
+  "rulesVersion": "2.0.0",
+  "planning": "2023-12-15",
+  "design": "2024-10-18",
+  "supply": "2025-03-03",
+  "constructionStart": "2025-03-17",
+  "installed": "2025-08-22",
+  "constructionEnd": "2025-09-12",
+  "quality": "2025-09-19",
+  "acceptance": "2025-10-10",
+  "handover": "2025-11-21",
+  "commissioned": "2026-01-12",
+  "inspection": "2026-08-12",
+  "asOf": "2026-12-01",
+  "upgrade": "2027-09-15",
+  "watchPercent": 18,
+  "defectPercent": 12
+}

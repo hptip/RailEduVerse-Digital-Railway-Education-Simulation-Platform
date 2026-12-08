@@ -1,0 +1,14 @@
+[
+  {
+    "source": "UserData/QuanLyVongDoiTaiSan.db",
+    "backup": "Backups/AIM2_Local/QuanLyVongDoiTaiSan.db",
+    "bytes": 376983552,
+    "sha256": "9430fd6ddd7d83b41d6950a8063d3e1b9dff4fdc1a927107cc7688184ca608d9"
+  },
+  {
+    "source": "UserData/QuanLyVongDoiTaiSan.Unified.db",
+    "backup": "Backups/AIM2_Local/QuanLyVongDoiTaiSan.Unified.db",
+    "bytes": 119459840,
+    "sha256": "16be4becdd9c8e99d0928f109268217fbbec0238caf0fb3b9a3c0264dc39ecdb"
+  }
+]

@@ -1,0 +1,18 @@
+﻿TestID,Result,Scope
+AT001.1,PASS,"SQLite clone revision 1, same protected fingerprints, integrity, isolated part keys and reopen"
+AT002.1,PASS,Unity callbacks page forward and back
+AT003.1,PASS,Unity callbacks opened legacy page and filter found reference
+AT004.1,PASS,"Unity callbacks opened matrix, policy-derived required/optional displayed"
+AT015.1,PASS,"Editor exported registry, reloaded XLSX and all ordered AssetIDs matched SQLite"
+AT005.1,PARTIAL,"Classroom menu callback opened runtime AIM Canvas; zero BIM Viewer and railway streaming instances; screenshot inspected at 1366x768"
+AT007.1,PARTIAL,"System filter returns BRG assets in Unity; model filter included in shared query; column controls and select-all pending"
+AT015.2,PASS,"Native C# exporter, actual SQLite clone: TRK 668 rows; BRG 62; TUN 2250; SBG 144; OCL 4"
+AT016.1,PASS,"Native C# integration only: 24 edits across five actual asset classes; preview, apply, reopen SQLite connection, undo and compare"
+AT007.2,PARTIAL,"Play Mode callbacks on Classroom AIM entry verified AssetID descending sort, tree collapse/expand and return from Excel screen"
+AT007.3,PARTIAL,"Unity callbacks selected all 49,208 and excluded one; XLSX 49,207 ordered IDs matched SQLite; physical GUI clicks remain"
+AT017.1,PARTIAL,"Play Mode callbacks verified Classroom to BIM Viewer and back to the same selected ray; Windows/Web and GUI mouse pending"
+AT007.4,PARTIAL,"Play Mode callbacks changed visibility, column order and width. XLSX headers match, 49208 rows. Saved views and physical click pending."
+AT015.3,PARTIAL,"Play Mode exported 1799 inspections and 39 maintenance orders; SQLite comparison verified. Reports only."
+AT007.5,PARTIAL,"Unity callback saves and reopens local column settings; standalone restart and Web reload pending."
+AT013.1,PARTIAL,"Unity applied two inspection input rows on SQLite clone, reopened and rejected reapply; wrong units, permission and conflict checked via native repository; physical GUI and Web pending."
+AT014.1,PARTIAL,"Unity callback export (10 assigned orders), apply (2 orders), replay. Native protected stale/unauthorized input and rollback. Physical GUI and Web pending."

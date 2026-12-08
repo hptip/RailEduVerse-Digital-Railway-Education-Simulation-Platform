@@ -1,0 +1,12 @@
+{
+  "schema": 2,
+  "registry": "3c86e8690a59eabb2ad5512f4d15007e2c7e304ea976b5885f19c64f840f489e",
+  "scenario": "YTHL-TRAINING-CP02",
+  "seed": 19650,
+  "database": "AIM2_BusinessShadow_v2.sqlite",
+  "sha256": "f3f12f03924deadaf3c34d43cebc5d971e05f19697191639f7f4dc55022a0747",
+  "generatedUtc": "2026-12-03T11:28:47.037666+00:00",
+  "bytes": 81412096,
+  "pilotAssets": 341,
+  "fullAssets": 49208
+}

@@ -16,6 +16,8 @@ sealed class RailwayBimTree
     sealed class Node
     {
         public BimAsset Asset;
+        public UttBimAsset Registered;
+        public string[] Coverage;
         public string Key;
         public string Label;
         public string SearchText;
@@ -64,6 +66,46 @@ sealed class RailwayBimTree
     float clickTime = float.NegativeInfinity;
     int renderedStart = -1, renderedCount = -1;
 
+    bool trainingTree;
+
+    internal void UseTrainingTree(Aim2CandidateRepository candidate,bool byComponent)
+    {
+        if(trainingTree==byComponent)return;
+        trainingTree=byComponent;
+        assets.Clear();
+        orderedAssets.Clear();
+        searchableGroups.Clear();
+        groups.Clear();
+        roots.Clear();
+        expanded.Clear();
+        onlyCompleteProfiles=false;
+        if(!byComponent)return;
+
+        var route=Group(null,"training:YTH","Tuyến Yên Tử – Hạ Long Xanh");
+        roots.Add(route);
+        expanded.Add(route.Key);
+        var systemNames=candidate.RegistryCodes().Where(code=>code.GroupName=="Hệ thống"&&!string.IsNullOrEmpty(code.Label))
+            .ToDictionary(code=>code.Code,code=>code.Label,StringComparer.Ordinal);
+        foreach(var record in candidate.TrainingRepresentatives())
+        {
+            var system=Group(route,record.System,systemNames.TryGetValue(record.System,out var name)?name:record.System);
+            var category=Group(system,record.TypeKey,RailwayBimVietnamese.Text(record.TypeKey.Split('/').Last()));
+            var model=Group(category,record.TypeId,"Mẫu · "+record.TypeName);
+            var node=new Node {
+                Key=record.ViewerKey, Label=record.DisplayName+" · "+record.AssetId,
+                SearchText=string.Join("\n",record.DisplayName,record.AssetId,record.ViewerKey,record.Section,record.TypeId),
+                ZoneToOpen=record.Zone, Start=(float)(record.StartM??0), End=(float)(record.EndM??0), HasProfile=true,
+                Asset=new BimAsset {AssetID=record.ViewerKey,AssetType="Component",DisplayName=record.DisplayName}
+            };
+            Attach(model,node);
+            assets.Add(node.Key,node);
+            orderedAssets.Add(node);
+        }
+        SetDepth(route,0);
+        CountProfiles(route);
+        Rebuild();
+    }
+
     public RailwayBimTree(ScrollRect scroll, Button template, TMP_Text count, TMP_Text hint, Action<string, bool> select, Action<RailwayBimSelectionScope> selectGroup = null)
     {
         this.scroll = scroll;
@@ -75,9 +117,15 @@ sealed class RailwayBimTree
         scroll.onValueChanged.AddListener(_ => Render());
     }
 
-    public void Load(RailwayBimStore store, RailwayBimZoneViewer viewer, IReadOnlyCollection<string> standardizedProfiles)
+    public void Load(RailwayBimStore store, RailwayBimZoneViewer viewer, IReadOnlyCollection<string> standardizedProfiles,
+        UttUnifiedBimStore unified = null)
     {
         if (roots.Count != 0) return;
+        if (unified != null)
+        {
+            LoadRegistered(store, unified);
+            return;
+        }
         var route = Group(null, "route:YTH", "Tuyến Yên Tử – Hạ Long Xanh");
         roots.Add(route);
         expanded.Add(route.Key);
@@ -151,6 +199,54 @@ sealed class RailwayBimTree
         SetDepth(route, 0);
         CountProfiles(route);
         Rebuild();
+    }
+
+    void LoadRegistered(RailwayBimStore legacy, UttUnifiedBimStore store)
+    {
+        var nodes = new Dictionary<string, Node>(StringComparer.Ordinal);
+        foreach (var asset in store.Assets)
+        {
+            var zone = store.Coverage[asset.AssetKey].ToArray();
+            var node = new Node
+            {
+                Registered = asset, Key = asset.ViewerKey, Coverage = zone, ZoneToOpen = zone.FirstOrDefault(),
+                Start = (float)(asset.StartM ?? 0), End = (float)(asset.EndM ?? 0), HasProfile = true,
+                Type = asset.TypeKey
+            };
+            if (asset.Level == "Physical")
+            {
+                node.Asset = new BimAsset { AssetID = asset.ViewerKey, AssetType = "Component", DisplayName = asset.DisplayName };
+                assets.Add(node.Key,node);
+                orderedAssets.Add(node);
+            }
+            else
+            {
+                groups.Add(node.Key,node);
+                searchableGroups.Add(node);
+            }
+            NameRegistered(node,legacy);
+            nodes.Add(asset.AssetKey,node);
+        }
+        foreach (var asset in store.Assets)
+        {
+            var child=nodes[asset.AssetKey];
+            if (asset.ParentKey == null) { roots.Add(child); expanded.Add(child.Key); }
+            else Attach(nodes[asset.ParentKey],child);
+        }
+        foreach(var root in roots){SetDepth(root,0);CountProfiles(root);}
+        Rebuild();
+    }
+
+    static void NameRegistered(Node node, RailwayBimStore legacy)
+    {
+        var item=node.Registered;
+        string name=item.DisplayName;
+        if (item.LegacyId != null && legacy.Assets.TryGetValue(item.LegacyId,out var previous) && previous.DisplayName==name)
+            name=RailwayBimVietnamese.Name(previous);
+        if (item.Level=="Section" && item.Section.StartsWith("D",StringComparison.Ordinal))
+            name=item.Section.Substring(1)+" · "+name;
+        node.Label=name+" · "+item.AssetId;
+        node.SearchText=string.Join("\n",name,item.AssetId,item.LegacyId,item.TypeKey);
     }
 
     Node Group(Node parent, string suffix, string text)
@@ -241,9 +337,25 @@ sealed class RailwayBimTree
 
     bool PassesFilter(Node n) => !onlyCompleteProfiles || n.Profiles > 0;
 
+    internal bool TrySelectGroup(string key)
+    {
+        if (!groups.TryGetValue(key, out var node)) return false;
+        SelectScope(node);
+        return true;
+    }
+
     void SelectScope(Node node)
     {
         var leaves = Leaves(node).ToArray();
+        if (node.Registered != null)
+        {
+            var zones=node.Coverage.Length>0 ? node.Coverage :
+                leaves.SelectMany(leaf=>leaf.Coverage).Distinct(StringComparer.Ordinal).ToArray();
+            bool wholeRoute=node.Parent==null || node.Registered.InternalKey.StartsWith("system:route:",StringComparison.Ordinal);
+            selectGroup?.Invoke(new RailwayBimSelectionScope(node.Key,node.Label,leaves.Select(leaf=>leaf.Key),zones,
+                node.Profiles,node.Start,node.End,wholeRoute));
+            return;
+        }
         if (leaves.Length == 0) return;
         selectGroup?.Invoke(new RailwayBimSelectionScope(node.Key, node.Label, leaves.Select(leaf => leaf.Key),
             leaves.Select(leaf => leaf.ZoneToOpen).Where(zone => zone != null), node.Profiles,
@@ -264,6 +376,14 @@ sealed class RailwayBimTree
 
     public void RefreshNames(RailwayBimStore store, string id = null)
     {
+        if (roots.FirstOrDefault()?.Registered != null)
+        {
+            if (id==null)
+                foreach(var node in groups.Values.Concat(assets.Values)) NameRegistered(node,store);
+            else if (TryGetAsset(id,out var node)) NameRegistered(node,store);
+            Rebuild();
+            return;
+        }
         if (id != null)
         {
             if (assets.TryGetValue(id, out var node) && store.Assets.TryGetValue(id, out var record))

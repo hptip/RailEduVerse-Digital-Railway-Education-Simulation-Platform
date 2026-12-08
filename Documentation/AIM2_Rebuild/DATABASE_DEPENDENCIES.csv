@@ -1,0 +1,7 @@
+Component,Store,Use,AIM2Disposition
+RailwayBimController và RailwayBimStore,QuanLyVongDoiTaiSan.db,Kho Viewer hiện hành,Giữ fallback tới cutover
+RailwayBimController.Unified và UttUnifiedBimStore,QuanLyVongDoiTaiSan.Unified.db,Luồng preview và identity,Đọc identity từ checkpoint
+UttUnifiedBimSeed,Assets/Resources/UttUnifiedBimSeed.bytes,Seed nén,Giữ seed hiện hành
+UttUnifiedBimWorkbook,Unified store,Snapshot và giao dịch workbook,Tái sử dụng quy tắc đối chiếu
+UttWebLinker và UttWorkbook.jslib,SQLite WASM VFS và IndexedDB,Persistence cùng origin,Giữ cơ chế và kiểm tải workbook
+Classroom backend,Backend/classroom.db,Tài khoản lớp học và điểm số,Ngoài phạm vi

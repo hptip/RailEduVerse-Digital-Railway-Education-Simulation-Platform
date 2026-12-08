@@ -32,17 +32,29 @@ public sealed partial class RailwayBimDashboard:MonoBehaviour
     readonly List<Row> rows=new List<Row>();int usedRows;
     string listedContext;
     RailwayBimExplorer explorer;
+    internal RectTransform ExplorerPanel => explorer?.Panel;
     bool applyingTreeSelection;
     List<RailwayBimWorkbook.Sheet> pendingInfrastructureImport;
     string pendingInfrastructureId;
     public IReadOnlyDictionary<string,Button> NavigationButtons=>byID;
     void Start()
     {
-        bool desktop = UttWebPresentation.Active;
+        if(informationCanvas!=null)
+        {
+            controller.Changed+=ShowStandaloneInformation;
+            ShowStandaloneInformation();
+            return;
+        }
+        var presentation = GetComponent<RailwayBimVrPresentation>();
+        bool desktop = !presentation.WantsHeadset();
 #if UNITY_EDITOR
         desktop |= UnityEditor.SessionState.GetBool("UTTVR.BimRefinement.TestDesktop", false);
 #endif
-        if (desktop) explorer = new RailwayBimExplorer(this, SelectInExplorer);
+        if (desktop)
+        {
+            controller.cameraController.UseExplorerLayout = true;
+            explorer = new RailwayBimExplorer(this, SelectInExplorer);
+        }
         controller.Changed+=Refresh;controller.Status+=SetStatus;
         if (explorer == null)
         {
@@ -60,12 +72,25 @@ public sealed partial class RailwayBimDashboard:MonoBehaviour
             BindMode(resetButton, RailwayBimViewMode.Xray);
         }
         saveButton.onClick.AddListener(()=>Run(Save));addInspectionButton.onClick.AddListener(()=>Run(AddInspection));addMaintenanceButton.onClick.AddListener(()=>Run(AddMaintenance));
-        exportButton.onClick.AddListener(()=>Run(()=>{if (UttWebPresentation.Active) { ExportSelectedForWeb(); return; } string path=FilePath(false);if(!string.IsNullOrEmpty(path))Export(path);}));importButton.onClick.AddListener(()=>Run(()=>{if (UttWebPresentation.Active) { UttBrowserWorkbook.Pick(this, path => Run(() => Preview(path)), SetStatus); return; } string path=FilePath(true);if(!string.IsNullOrEmpty(path))Preview(path);}));applyButton.onClick.AddListener(()=>Run(Apply));
+        exportButton.onClick.AddListener(()=>Run(()=>{if(TryAim2Excel(false))return;if (UttWebPresentation.Active) { ExportSelectedForWeb(); return; } string path=FilePath(false);if(!string.IsNullOrEmpty(path))Export(path);}));
+        importButton.onClick.AddListener(()=>Run(()=>{
+            if(TryAim2Excel(true))return;
+            if (UttWebPresentation.Active)
+            {
+                if (UnifiedStore != null && !unifiedWorkbookBusy)
+                    UttBrowserWorkbook.PickLarge(this,path=>Run(()=>BeginBrowserUnifiedPreview(path)),SetStatus);
+                else if (UnifiedStore != null) return;
+                else UttBrowserWorkbook.Pick(this,path=>Run(()=>Preview(path)),SetStatus);
+                return;
+            }
+            string path=FilePath(true);if(!string.IsNullOrEmpty(path))Preview(path);
+        }));
+        applyButton.onClick.AddListener(()=>Run(Apply));
         string[] names={"General","Technical","Lifecycle"};for(int i=0;i<Math.Min(tabs.Length,3);i++){string tab=names[i];tabs[i].onClick.AddListener(()=>ShowTab(tab));}
         for(int i=0;i<stageButtons.Length;i++){string stage=RailwayBimStages.All[i].key;stageButtons[i].onClick.AddListener(()=>ShowStage(stage));}
         if(stageProfileButton!=null)stageProfileButton.onClick.AddListener(()=>ShowStageView("Profile"));if(stageRecordsButton!=null)stageRecordsButton.onClick.AddListener(()=>ShowStageView("Records"));if(stageHistoryButton!=null)stageHistoryButton.onClick.AddListener(()=>ShowStageView("History"));
         if(historyPreviousButton!=null)historyPreviousButton.onClick.AddListener(()=>{historyOffset=Mathf.Max(0,historyOffset-HistoryPageSize);RefreshInfo();});if(historyNextButton!=null)historyNextButton.onClick.AddListener(()=>{historyOffset+=HistoryPageSize;RefreshInfo();});
-        var presentation=GetComponent<RailwayBimVrPresentation>();if(toggleUiButton!=null)toggleUiButton.onClick.AddListener(()=>presentation.SetPanelVisible(false));if(recenterUiButton!=null)recenterUiButton.onClick.AddListener(presentation.PlacePanel);
+        if(toggleUiButton!=null)toggleUiButton.onClick.AddListener(()=>presentation.SetPanelVisible(false));if(recenterUiButton!=null)recenterUiButton.onClick.AddListener(presentation.PlacePanel);
         if(collapseNavButton!=null)collapseNavButton.onClick.AddListener(()=>presentation.ToggleSidebar(false));if(collapseAssetButton!=null)collapseAssetButton.onClick.AddListener(()=>presentation.ToggleSidebar(true));
         if (explorer == null) search.onValueChanged.AddListener(_=>RefreshList());
         Refresh();
@@ -162,7 +187,7 @@ public sealed partial class RailwayBimDashboard:MonoBehaviour
     {
         if (applyingTreeSelection) return;
         if(!controller.Ready){SetStatus(controller.LastStatus??"Đang chuẩn bị cơ sở dữ liệu…");return;}
-        string currentId = controller.SelectedBridge?.assetId ?? controller.SelectedID;
+        string currentId = UnifiedAsset?.ViewerKey ?? controller.SelectedBridge?.assetId ?? controller.SelectedID;
         if(DisplayedID!=currentId)historyOffset=0;DisplayedID=currentId;breadcrumb.text="Khu vực 021"+(controller.SegmentID!=null?" > "+controller.SegmentID:"")+(controller.BlockID!=null?" > "+controller.BlockID:"")+(DisplayedID!=null?" > "+DisplayedID:"");
         bool infrastructure=controller.ActiveInfrastructure!=null&&controller.SelectedBridge!=null;
         backButton.interactable=infrastructure||controller.Level>0;
@@ -188,6 +213,7 @@ public sealed partial class RailwayBimDashboard:MonoBehaviour
             explorer.Refresh(SelectedElement);
         }
         RefreshInfo();
+        ApplyPendingInformationFocus();
     }
     void ShowMode(Button button, RailwayBimViewMode mode)
     {
@@ -260,7 +286,7 @@ public sealed partial class RailwayBimDashboard:MonoBehaviour
             inputRect.anchorMin = new Vector2(.43f, .06f);
             inputRect.anchorMax = new Vector2(.99f, .94f);
             inputRect.offsetMin = inputRect.offsetMax = Vector2.zero;
-            if (UttWebPresentation.Active && input.textViewport == null)
+            if (explorer != null && input.textViewport == null)
                 input.textViewport = input.textComponent.rectTransform.parent as RectTransform ?? inputRect;
             input.textComponent.fontSize = 23;
             input.textComponent.color = new Color(.94f, .97f, 1);
@@ -288,21 +314,25 @@ public sealed partial class RailwayBimDashboard:MonoBehaviour
     }
     void RefreshInfo()
     {
+        if(informationCanvas!=null)return;
         string[] tabNames={"General","Technical","Lifecycle"};for(int i=0;i<Math.Min(tabs.Length,3);i++)SetButtonColor(tabs[i],ActiveTab==tabNames[i]);
         for(int i=0;i<stageButtons.Length;i++)SetButtonColor(stageButtons[i],ActiveStage==RailwayBimStages.All[i].key);
         bool web = explorer != null;
         var bridgeEntry = controller.SelectedBridge;
-        if (bridgeEntry != null && ActiveTab == "Lifecycle") StageView = "Profile";
-        string selectedId = web ? SelectedElement : bridgeEntry?.assetId ?? controller.SelectedID;
+        if (UnifiedStore == null && bridgeEntry != null && ActiveTab == "Lifecycle") StageView = "Profile";
+        string selectedId = UnifiedAsset?.ViewerKey ?? (web ? SelectedElement : bridgeEntry?.assetId ?? controller.SelectedID);
         if (!web && bridgeEntry != null && ActiveTab == "General") ActiveTab = "Technical";
         if (web) explorer.Show(ActiveTab, selectedId);
-        if (attributeDialog != null && attributeDialogContext != EditingContext)
+        if (!unifiedWorkbookBusy && unifiedImport == null && attributeDialog != null && attributeDialogContext != EditingContext)
         {
             CloseAttributeDialog();
             pendingAttributes = null;
+            unifiedImport = null;
             applyButton.interactable = false;
         }
         BeginRows();bool selected=selectedId!=null,life=ActiveTab=="Lifecycle";
+        if (RenderAim2Candidate()) return;
+        if (RenderUnified()) return;
         if (web && ActiveTab == "General") return;
         if (web && controller.GroupSelection is { } scope)
         {
@@ -617,6 +647,7 @@ public sealed partial class RailwayBimDashboard:MonoBehaviour
     }
     public void Save()
     {
+        if (UnifiedStore != null) { if(!unifiedWorkbookBusy)SaveUnified(); return; }
         if (SaveManagedAttributes()) return;
         var bridge = controller.SelectedBridge;
         if (bridge != null)
@@ -670,6 +701,11 @@ public sealed partial class RailwayBimDashboard:MonoBehaviour
     public void AddMaintenance(){controller.Store.AddMaintenance(new BimMaintenance{AssetID=controller.SelectedID,MaintenanceDate=Inputs["MaintenanceDate"].text,MaintenanceType=Inputs["MaintenanceType"].text,Description=Inputs["Description"].text,Cost=double.Parse(Inputs["Cost"].text,CultureInfo.InvariantCulture),Result=Inputs["Result"].text});Refresh();SetStatus("Đã lưu bảo trì cho đúng mã tài sản");}
     private void ExportSelectedForWeb()
     {
+        if (UnifiedStore != null)
+        {
+            BeginBrowserUnifiedExport();
+            return;
+        }
         if (controller.Ready && AttributeStore.Contains(DisplayedID))
         {
             UttBrowserWorkbook.Download("TaiSanBIM.xlsx", path => RailwayBimWorkbook.Write(path, ExportAttributes()));
@@ -697,6 +733,12 @@ public sealed partial class RailwayBimDashboard:MonoBehaviour
 
     public void Export(string path)
     {
+        if (UnifiedStore != null)
+        {
+            UttUnifiedBimWorkbook.Export(UnifiedStore,path);
+            SetStatus("Đã xuất workbook toàn tuyến.");
+            return;
+        }
         if (controller.Ready && AttributeStore.Contains(DisplayedID))
         {
             RailwayBimWorkbook.Write(path, ExportAttributes());
@@ -710,6 +752,7 @@ public sealed partial class RailwayBimDashboard:MonoBehaviour
     }
     public void Preview(string path)
     {
+        if (UnifiedStore != null) { PreviewUnified(path); return; }
         PendingImport=null;pendingInfrastructureImport=null;pendingInfrastructureId=null;pendingAttributes=null;applyButton.interactable=false;
         CloseAttributeDialog();
         if (controller.Ready)
@@ -733,6 +776,24 @@ public sealed partial class RailwayBimDashboard:MonoBehaviour
     }
     public void Apply()
     {
+        if (UnifiedStore != null)
+        {
+            if (unifiedWorkbookBusy||unifiedImport==null) return;
+            bool renamed=unifiedImport.Rows.Any(row=>row.Included&&row.Edit?.FieldKey==UttUnifiedBimStore.TitleField);
+            unifiedImport.Apply(UnifiedStore);
+            unifiedImport=null;
+            ClearUnifiedDraft();
+            CloseAttributeDialog();
+            applyButton.interactable=false;
+            if(renamed)
+            {
+                explorer?.NamesChanged();
+                Refresh();
+            }
+            else if (ActiveTab!="General") RefreshInfo();
+            FinishUnifiedWrite("Đã nhập thay đổi BIM.");
+            return;
+        }
         if (pendingAttributes is { } attributes)
         {
             AttributeStore.Commit(attributes.Changes, attributes.Revision, attributes.Legacy == null ? null :
@@ -782,8 +843,12 @@ public sealed partial class RailwayBimDashboard:MonoBehaviour
     static extern void UttPersistInfrastructure(string path, string receiver, string message);
 
     [UnityEngine.Scripting.Preserve]
-    public void ReceiveInfrastructurePersistence(string message) => SetStatus(message);
+    public void ReceiveInfrastructurePersistence(string message)
+    {
+        if (UnifiedStore != null) RailwayBimExplorer.Audit("UnifiedPersistence,"+message);
+        SetStatus(message);
+    }
 #endif
-    void OnDestroy(){explorer?.Dispose();if(controller!=null){controller.Changed-=Refresh;controller.Status-=SetStatus;}}
+    void OnDestroy(){if(trainingMediaTexture!=null)Destroy(trainingMediaTexture);if(informationCanvas!=null)StandaloneInformationOpen=false;StopUnifiedWorkbook();explorer?.Dispose();if(controller!=null){controller.Changed-=Refresh;controller.Changed-=ShowStandaloneInformation;controller.Status-=SetStatus;}}
 }
 

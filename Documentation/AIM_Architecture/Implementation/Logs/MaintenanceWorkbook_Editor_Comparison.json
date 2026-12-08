@@ -1,0 +1,36 @@
+{
+  "changes": [
+    [
+      "PLAN:1d23bd97675ee60c0d1667b1f27a12aa:2026-08-12",
+      "InProgress",
+      "AwaitingReview",
+      1,
+      2,
+      "Đã kiểm tra và vệ sinh cụm thứ nhất",
+      "2026-11-29",
+      null
+    ],
+    [
+      "PLAN:3a2caad535719107b2b423781be65baa:2026-08-12",
+      "InProgress",
+      "AwaitingReview",
+      1,
+      2,
+      "Đã siết liên kết cụm thứ hai",
+      "2026-11-29",
+      null
+    ]
+  ],
+  "protectedTablesMatch": true,
+  "foreignKeyErrors": 0,
+  "fields": [
+    "workId",
+    "oldStatus",
+    "newStatus",
+    "oldRevision",
+    "newRevision",
+    "notes",
+    "date",
+    "reviewer"
+  ]
+}

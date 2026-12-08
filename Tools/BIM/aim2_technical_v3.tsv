@@ -1,0 +1,58 @@
+TypeKey	Function	Construction	NominalLabel	NominalValue	NominalUnit	MaterialAssumption	Source
+TRK/Rail	Dẫn hướng và đỡ bánh xe	Tiết diện có đầu, bụng và chân	Khối lượng danh nghĩa theo mét				RB-RAIL
+TRK/Sleeper	Giữ vị trí hai thanh ray và truyền lực xuống lớp đỡ	Thân ngang có hai vùng gối	Mô đun bố trí tà vẹt theo hồ sơ			Bê tông đúc sẵn (giả định loại vật liệu)	RB-TRACK
+TRK/Anchor	Liên kết bộ ray với nền đỡ	Neo có thân và vùng truyền lực	Chiều sâu neo danh nghĩa			Thép cho nhóm chi tiết liên kết	RB-TRACK
+TRK/BasePlate	Phân bố lực từ chân ray vào cụm đỡ	Bản có vùng tựa và lỗ lắp ghép	Chiều dày bản đế danh nghĩa			Thép cho nhóm bản đỡ	RB-TRACK
+TRK/Bolt	Kẹp giữ các chi tiết của cụm liên kết	Thân ren, vùng chịu siết và đầu lắp	Đường kính ren danh nghĩa			Thép cho nhóm bu lông	RB-TRACK
+TRK/Fastener	Giữ ray trên gối mà vẫn cho phép đàn hồi	Cơ cấu kẹp tương thích bộ liên kết	Lực giữ danh nghĩa			Thép đàn hồi (giả định)	RB-TRACK
+TRK/GuidePlate	Dẫn hướng và giới hạn dịch ngang tại gối	Bề mặt dẫn tiếp xúc chân ray	Bề rộng làm việc danh nghĩa				RB-TRACK
+TRK/Pad	Tạo lớp đàn hồi tại mặt tựa giữa ray và gối	Tấm đệm có mặt tỳ đàn hồi	Độ cứng tĩnh danh nghĩa			Elastomer; chưa xác minh thành phần	RB-TRACK
+TRK/Slab	Chuyển tải từ cụm đỡ xuống hạ tầng	Bản đỡ có vùng lắp cụm ray	Chiều dày bản danh nghĩa			Bê tông cốt thép (giả định)	RB-TRACK
+TRK/SteelDetail	Bổ sung liên kết và hoàn thiện cụm ray	Chi tiết kim loại theo bản vẽ lắp	Mã quy cách chi tiết			Thép cho nhóm chi tiết kim loại	RB-TRACK
+TRK/Support	Đỡ hoặc định vị bộ liên kết tại cao độ thiết kế	Cụm mặt tựa ngay vùng gối	Cao độ tựa danh nghĩa				RB-TRACK
+TRK/Washer	Phân bố lực siết tại bề mặt chứa lỗ neo	Vòng đệm tiếp xúc với đầu kẹp	Đường kính lỗ danh nghĩa			Thép cho nhóm vòng đệm	RB-TRACK
+TRK/Assembly	Quản lý bố trí và tương thích bộ phận theo cụm	Mô-đun chứa ray, gối và chi tiết liên kết	Chuẩn lắp ghép cụm				RB-TRACK
+TRK/System	Quản lý hình học đường và giao tiếp với đoàn tàu	Hệ ray đôi theo phạm vi thiết kế	Khổ ray danh nghĩa	1435	mm		RB-RAIL
+TRK/TrackSegment	Quản lý lý trình và hình học của đoạn ray	Tập hợp các block nối theo tim đường	Bán kính đường cong thiết kế				RB-TRACK
+BRG/Assembly	Quản lý biện pháp lắp từng nhịp hoặc cụm đỡ	Tập hợp thành phần theo catalog và cấu kiện chịu lực	Sơ đồ gối đỡ theo hồ sơ				RB-CIVIL
+BRG/Facility	Đưa tuyến qua chướng ngại và duy trì liên tục	Hệ nhịp và công trình đỡ theo catalog SO 201	Tải trọng thiết kế theo hồ sơ				RB-CIVIL
+BRG/IfcBeam	Truyền tải từ mặt cầu tới vị trí đỡ	Dầm có thân và vùng gối	Chiều dài nhịp tính toán				RB-CIVIL
+BRG/IfcColumn	Truyền lực nhịp xuống hệ móng	Thân trụ và vùng liên kết đỡ	Chiều cao thiết kế thân trụ			Bê tông cốt thép (giả định)	RB-CIVIL
+BRG/IfcCovering	Bảo vệ bề mặt hoặc hoàn thiện vị trí tương ứng	Lớp bề mặt gắn với phần kết cấu	Chiều dày lớp phủ thiết kế				RB-CIVIL
+BRG/IfcEarthworksFill	Đỡ và ổn định khu vực đường dẫn hoặc mố	Vùng vật liệu đắp theo lớp	Độ đầm chặt yêu cầu theo hồ sơ				RB-CIVIL
+BRG/IfcFooting	Truyền tải xuống nền hoặc cụm cọc	Khối móng liên kết phần kết cấu đứng	Cao độ đáy móng thiết kế			Bê tông cốt thép (giả định)	RB-CIVIL
+BRG/IfcPavement	Tạo bề mặt sử dụng của khu vực công trình	Lớp bề mặt theo phạm vi catalog	Chiều dày mặt đường thiết kế				RB-CIVIL
+BRG/IfcPile	Dẫn tải móng xuống tầng đất đỡ	Thân cọc và đầu liên kết với đài	Chiều sâu cọc thiết kế				RB-CIVIL
+BRG/IfcPipeSegment	Hướng thoát dòng trong công trình	Đoạn ống khai báo ở phạm vi cầu	Đường kính trong danh nghĩa				NR-DRAIN
+BRG/IfcSlab	Tạo mặt đỡ và phân phối tải theo nhịp	Bản với các bề mặt đỡ theo hình học nguồn	Chiều dày bản mặt cầu thiết kế			Bê tông cốt thép (giả định)	RB-CIVIL
+BRG/IfcWall	Giữ biên công trình hoặc đất phía sau	Tấm hoặc thân tường theo vị trí catalog	Điều kiện thoát nước sau tường				RB-CIVIL
+TUN/Lining	Bao lòng hầm và tạo mặt trong bảo vệ	Kết cấu vỏ theo nhóm vòng, phân biệt mạch nối	Bề dày vỏ danh nghĩa			Bê tông cốt thép (giả định)	RB-CIVIL
+TUN/Portal	Chuyển tiếp giữa taluy và lòng hầm	Mặt cửa, vùng bảo vệ và tiếp giáp mái	Hình thức kết cấu cửa theo hồ sơ			Bê tông cốt thép (giả định)	RB-CIVIL
+TUN/Invert	Đỡ và hoàn thiện vùng đáy hầm	Phần đáy tiếp giáp nền và hướng thoát nước	Độ dốc thoát đáy thiết kế				RB-CIVIL
+TUN/TunnelAccessory	Bổ sung chức năng của cụm hầm tùy vị trí	Chi tiết phụ theo vai trò trên catalog	Quy cách chi tiết theo chức năng				RB-CIVIL
+TUN/TunnelBolt	Liên kết các phần của vỏ hoặc phụ kiện	Chi tiết ren và vùng neo trong cụm	Đường kính thân danh nghĩa			Thép cho nhóm liên kết (giả định)	RB-CIVIL
+TUN/Assembly	Quản lý nhóm vòng hầm và liên kết	Các phần vỏ, nối hoặc cửa thuộc cụm	Bước vòng hầm theo bản vẽ				RB-CIVIL
+TUN/Facility	Duy trì hành lang chạy tàu qua khối địa hình	Cửa, vỏ và vùng đáy theo công trình Forest	Phạm vi chống thấm thiết kế				RB-CIVIL
+TUN/System	Quản lý giải pháp chung của kết cấu hầm	Phạm vi đồng bộ các cụm vòng và cửa	Phương thức theo dõi thấm				RB-CIVIL
+OCL/Contact	Tạo bề mặt tiếp xúc cấp điện giả lập	Dây dưới trong cụm treo dọc tuyến	Tiết diện dây tiếp xúc danh nghĩa			Hợp kim đồng dẫn điện (giả định)	RB-OCL
+OCL/Messenger	Đỡ dây tiếp xúc qua hệ dây treo	Dây chịu lực theo nhịp	Lực căng danh nghĩa theo thiết kế				RB-OCL
+OCL/Dropper	Truyền lực giữa dây treo và dây tiếp xúc	Đoạn treo có hai đầu liên kết	Chiều dài treo chế tạo				RB-OCL
+OCL/Mast	Đỡ cụm treo và phân cách với tuyến	Thân cột, chân đỡ và điểm liên kết	Chiều cao điểm treo thiết kế			Thép kết cấu (giả định)	RB-OCL
+OCL/Foundation	Truyền tải từ cột xuống nền	Bệ và vùng neo chân cột	Mác bê tông thiết kế			Bê tông cốt thép (giả định)	RB-OCL
+OCL/Insulator	Cách điện giữa phần dẫn và kết cấu đỡ	Thân cách điện với liên kết đầu mút	Chiều dài đường rò danh nghĩa				RB-OCL
+OCL/Clamp	Giữ vị trí phần tử tại điểm liên kết	Thân kẹp và bề mặt truyền lực	Mã tương thích dây				RB-OCL
+OCL/OclAccessory	Bổ sung chức năng đỡ, nối hoặc định vị	Phụ kiện cần đọc theo bản vẽ cụm	Vai trò phụ kiện đã duyệt				RB-OCL
+OCL/Assembly	Quản lý cụm lắp hệ tiếp xúc	Cột, xà hoặc treo tùy nhóm catalog	Cấu hình treo của cụm				RB-OCL
+OCL/System	Quản lý vùng và sự liên tục của điện tiếp xúc	Cụm treo và đường dây theo phạm vi	Điện áp danh định được duyệt				RB-OCL
+SBG/SubgradeLayer	Phân bố tải và tạo mặt đỡ cho tuyến	Lớp vật liệu nền theo mặt cắt	Chỉ tiêu đầm chặt theo hồ sơ			Vật liệu đắp phù hợp cấp phối thiết kế	RB-DESIGN
+SBG/Slope	Ổn định biên địa hình của nền đường	Mặt taluy kết hợp hướng thoát nước	Độ dốc mái thiết kế				RB-DESIGN
+SBG/Wall	Hạn chế dịch chuyển đất ở biên nền	Thân tường và liên kết với nền	Loại giải pháp giữ đất				RB-CIVIL
+SBG/Drain	Thu và dẫn dòng nước ra khỏi nền	Lòng rãnh và đầu nối dòng	Độ dốc đáy rãnh thiết kế				NR-DRAIN
+SBG/CableDuct	Bảo vệ tuyến cáp trong hành lang nền	Ống hoặc rãnh có vùng tiếp cận	Tiết diện hữu dụng danh nghĩa				RB-DESIGN
+SBG/FormationAccessory	Hoàn thiện chi tiết phụ của nền đường	Chi tiết gắn với mặt cắt tương ứng	Quy cách chi tiết theo mặt cắt				RB-DESIGN
+SBG/Assembly	Quản lý đoạn thi công nền theo mặt cắt	Các lớp nền, mái hoặc rãnh thuộc phạm vi	Bản vẽ mặt cắt áp dụng				RB-DESIGN
+SBG/System	Quản lý nền và mặt tiếp giáp ray	Phạm vi nền đắp, taluy và thoát nước	Tải thiết kế trên mặt nền				RB-DESIGN
+STA/Station	Phục vụ tiếp cận và dừng tàu ở cấp công trình	Khối ga theo binding tổng thể, chưa phân rã nội thất	Sức chứa thiết kế				RB-DESIGN
+RDW/System	Hỗ trợ tiếp cận để kiểm và bảo trì tuyến	Đường phụ trợ nhận dạng cấp hệ	Bề rộng đường phục vụ theo hồ sơ				RB-DESIGN
+GEN/Route	Quản lý phạm vi chung của tuyến mô phỏng	Các công trình, hệ thống và đoạn ở cấp tuyến	Chế độ khai thác thiết kế				ISO1
+GEN/Section	Định phạm vi trách nhiệm và quản lý hồ sơ	Phần tuyến có ranh và nhóm nghiệp vụ tương ứng	Mốc biên nghiệp vụ theo hồ sơ				ISO1

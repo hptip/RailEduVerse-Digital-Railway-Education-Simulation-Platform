@@ -1,0 +1,710 @@
+﻿TypeKey,PropertyKey,Label,Stage,ValueType,Unit,Reference,ManagementLevel,RequiredFor
+BRG/Assembly,P-bc94d469173f046ad708,Lô vật tư theo hạng mục,Construction,Text,,DELIVERY,Lô / gói,
+BRG/Assembly,P-1ce789ff01f565beead9,Mã gói lắp kết cấu nhịp hoặc cụm đỡ,Construction,Text,,RB-CIVIL,Cụm,
+BRG/Assembly,P-a47c348d38c9ec1cdcb1,Công dụng trong kịch bản,Technical,Text,,RB-CIVIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+BRG/Assembly,P-6ec33c4772c1289a2111,Cấu tạo áp dụng,Technical,Text,,RB-CIVIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+BRG/Assembly,P-7de2d99b8f19c7e0ed6c,Phân nhóm mẫu theo catalog,Technical,Text,,SCOPE,Mẫu,
+BRG/Assembly,P-00ab612491af864c3ddf,Sơ đồ gối đỡ theo hồ sơ,Technical,Text,,RB-CIVIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+BRG/Facility,P-13a0c22da5248bff5831,Hồ sơ bản vẽ theo gói,Design,Text,,DELIVERY,Gói thiết kế,
+BRG/Facility,P-09ff9deb667fdcb88067,Hồ sơ kiểm định sau sửa chữa,Maintenance,Text,,NR-BRIDGE,Công trình,
+BRG/Facility,P-f3b34eef25a6443a9720,Phạm vi hồ sơ theo đoạn / hệ,Planning,Text,,DELIVERY,Đoạn / hệ,
+BRG/Facility,P-85904bff88bea3f1cb30,Công dụng trong kịch bản,Technical,Text,,RB-CIVIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+BRG/Facility,P-94effbd3f60632ec6650,Cấu tạo áp dụng,Technical,Text,,RB-CIVIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+BRG/Facility,P-e8acb2b3f5e0166728bc,Phân nhóm mẫu theo catalog,Technical,Text,,SCOPE,Mẫu,
+BRG/Facility,P-2f0c52ff78015dde54f9,Tải trọng thiết kế theo hồ sơ,Technical,Text,,RB-CIVIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+BRG/Facility,P-88f70caf642a26d49550,Kế hoạch nâng cấp theo phạm vi,Upgrade,Text,,DELIVERY,Đoạn / hệ,
+BRG/IfcBeam,P-62df316bc4d7275482a8,Công việc sửa chữa theo hư hỏng,Maintenance,Text,,DELIVERY,Công việc,
+BRG/IfcBeam,P-42b9b78dd2ea98382f7b,Chênh cao tại điểm quan sát,Operation,Number,mm,RB-CIVIL,Phép đo,
+BRG/IfcBeam,P-8be2f655cb8297b37842,Hồ sơ kiểm tra theo phương pháp áp dụng,Operation,Text,,DELIVERY,Cấu kiện / đại diện,
+BRG/IfcBeam,P-52f2895ae8b1f5903412,Độ võng tại mốc và trạng thái tải ghi nhận,Operation,Number,mm,RB-CIVIL,Phép đo,
+BRG/IfcBeam,P-c2feb9e9c314b46a36ef,Bao mô hình lớn nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+BRG/IfcBeam,P-e130b1621e378810dab2,Bao mô hình lớn nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+BRG/IfcBeam,P-1d854c86bab0b3d26f64,Bao mô hình lớn nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+BRG/IfcBeam,P-cdd4146728bee9ffd24d,Bao mô hình nhỏ nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+BRG/IfcBeam,P-abb533ae40c25192b57a,Bao mô hình nhỏ nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+BRG/IfcBeam,P-e2a7979a31fd946a3f14,Bao mô hình nhỏ nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+BRG/IfcBeam,P-b7d3c2e916ba5135528f,Chiều dài nhịp tính toán,Technical,Number,m,RB-CIVIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+BRG/IfcBeam,P-0f783ed498efabcc6ec1,Công dụng trong kịch bản,Technical,Text,,RB-CIVIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+BRG/IfcBeam,P-9936ca21693351a47990,Cấu tạo áp dụng,Technical,Text,,RB-CIVIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+BRG/IfcBeam,P-1b6aeea897403c465d33,Phân nhóm mẫu theo catalog,Technical,Text,,SCOPE,Mẫu,
+BRG/IfcColumn,P-56fe55562860bac65ede,Công việc sửa chữa theo hư hỏng,Maintenance,Text,,DELIVERY,Công việc,
+BRG/IfcColumn,P-b3dfe6a3ab090cf4257c,Dấu hiệu nứt nhìn thấy,Operation,Boolean,,NR-BRIDGE,Phép đo,
+BRG/IfcColumn,P-473791a1ff3db1216d72,Hồ sơ kiểm tra theo phương pháp áp dụng,Operation,Text,,DELIVERY,Cấu kiện / đại diện,
+BRG/IfcColumn,P-e40199ff56c3f9d43d0b,Vị trí quan sát vết nứt thân trụ,Operation,Text,,NR-BRIDGE,Kiểm tra,
+BRG/IfcColumn,P-adb3245664d6ef8a1990,Bao mô hình lớn nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+BRG/IfcColumn,P-a0dee0ee166c66af8278,Bao mô hình lớn nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+BRG/IfcColumn,P-26c94785725319eb3bea,Bao mô hình nhỏ nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+BRG/IfcColumn,P-e43e9725587c139f32d8,Bao mô hình nhỏ nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+BRG/IfcColumn,P-69a90f2d72d93c9d0256,Bao mô hình theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+BRG/IfcColumn,P-9a48dad32aeead3c4166,Chiều cao thiết kế thân trụ,Technical,Number,m,RB-CIVIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+BRG/IfcColumn,P-69edee66801893d991de,Công dụng trong kịch bản,Technical,Text,,RB-CIVIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+BRG/IfcColumn,P-2828e7d4b6f62e79aa09,Cấu tạo áp dụng,Technical,Text,,RB-CIVIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+BRG/IfcColumn,P-d5e4b22307f7171d5d9c,Nhóm vật liệu thiết kế giả lập,Technical,Text,,RB-CIVIL,Mẫu,
+BRG/IfcColumn,P-a75c0e5a63dac90ff23f,Phân nhóm mẫu theo catalog,Technical,Text,,SCOPE,Mẫu,
+BRG/IfcCovering,P-45c157467fb66f7cb2b7,Công việc sửa chữa theo hư hỏng,Maintenance,Text,,DELIVERY,Công việc,
+BRG/IfcCovering,P-56284ffc908ae68e6599,Bong lớp phủ quan sát được,Operation,Boolean,,RB-CIVIL,Phép đo,
+BRG/IfcCovering,P-64a09d928f793bb05d18,Hồ sơ kiểm tra theo phương pháp áp dụng,Operation,Text,,DELIVERY,Cấu kiện / đại diện,
+BRG/IfcCovering,P-b1b45bb5a5419ccdeeb1,Vùng bong tách lớp phủ bề mặt,Operation,Text,,RB-CIVIL,Kiểm tra,
+BRG/IfcCovering,P-107b81e68974b7f28df5,Bao mô hình lớn nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+BRG/IfcCovering,P-daffb9465074b2476cee,Bao mô hình lớn nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+BRG/IfcCovering,P-891196b6f82b27ff36a3,Bao mô hình lớn nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+BRG/IfcCovering,P-3fd9a5b1a99dac5cd744,Bao mô hình nhỏ nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+BRG/IfcCovering,P-66538113448023fe4890,Bao mô hình nhỏ nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+BRG/IfcCovering,P-4af4804e4e8fdaef4d98,Bao mô hình nhỏ nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+BRG/IfcCovering,P-2735de36357c895456db,Chiều dày lớp phủ thiết kế,Technical,Number,mm,RB-CIVIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+BRG/IfcCovering,P-2592e56401710d2e7e5c,Công dụng trong kịch bản,Technical,Text,,RB-CIVIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+BRG/IfcCovering,P-fe005eb3dee1e2ef4b6c,Cấu tạo áp dụng,Technical,Text,,RB-CIVIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+BRG/IfcCovering,P-f2ab866cbf9e63f8e37b,Phân nhóm mẫu theo catalog,Technical,Text,,SCOPE,Mẫu,
+BRG/IfcEarthworksFill,P-1b284f71b78ca6a69309,Mã lớp đắp trong hồ sơ hoàn công,Construction,Text,,RB-CIVIL,Cấu kiện,
+BRG/IfcEarthworksFill,P-67cb55358dc80d8b7b19,Công việc sửa chữa theo hư hỏng,Maintenance,Text,,DELIVERY,Công việc,
+BRG/IfcEarthworksFill,P-a32e7ca065e4eff60974,Hồ sơ kiểm tra theo phương pháp áp dụng,Operation,Text,,DELIVERY,Cấu kiện / đại diện,
+BRG/IfcEarthworksFill,P-c2b2e31fd0a353cafa3b,Xói tại mặt phần đắp,Operation,Boolean,,RB-CIVIL,Phép đo,
+BRG/IfcEarthworksFill,P-a06b3611040e40baefba,Bao mô hình lớn nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+BRG/IfcEarthworksFill,P-3862f8f7661e84a45eff,Bao mô hình lớn nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+BRG/IfcEarthworksFill,P-5731129ce9d27ff0636a,Bao mô hình lớn nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+BRG/IfcEarthworksFill,P-6f1a888f8c1ca3f80ba0,Bao mô hình nhỏ nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+BRG/IfcEarthworksFill,P-a3d47dec6c6261df0ef2,Bao mô hình nhỏ nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+BRG/IfcEarthworksFill,P-70747784ade90e43540d,Bao mô hình nhỏ nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+BRG/IfcEarthworksFill,P-d971ea50a8857147f60d,Công dụng trong kịch bản,Technical,Text,,RB-CIVIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+BRG/IfcEarthworksFill,P-4096f1dfada01ba43817,Cấu tạo áp dụng,Technical,Text,,RB-CIVIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+BRG/IfcEarthworksFill,P-e35a2117a57b885c6331,Phân nhóm mẫu theo catalog,Technical,Text,,SCOPE,Mẫu,
+BRG/IfcEarthworksFill,P-170ae36ae895fef8cace,Độ đầm chặt yêu cầu theo hồ sơ,Technical,Number,%,RB-CIVIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+BRG/IfcFooting,P-b409ab0579e64c60e8f8,Công việc sửa chữa theo hư hỏng,Maintenance,Text,,DELIVERY,Công việc,
+BRG/IfcFooting,P-19b90bef7d3e0c3b5a34,Bất thường tại mốc theo dõi móng,Operation,Boolean,,RB-CIVIL,Phép đo,
+BRG/IfcFooting,P-c1394e9a9dbe0c2b53d7,Cao độ mốc theo dõi lún móng,Operation,Number,mm,RB-CIVIL,Phép đo,
+BRG/IfcFooting,P-ff41ece13bf84fcc2498,Hồ sơ kiểm tra theo phương pháp áp dụng,Operation,Text,,DELIVERY,Cấu kiện / đại diện,
+BRG/IfcFooting,P-9a191e032efed6f8a974,Bao mô hình lớn nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+BRG/IfcFooting,P-29e3ffc07e1acf2e115c,Bao mô hình lớn nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+BRG/IfcFooting,P-1b4fb5f60ebb8b81b7e2,Bao mô hình lớn nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+BRG/IfcFooting,P-e5ed902817a3f9fe8525,Bao mô hình nhỏ nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+BRG/IfcFooting,P-b501437a0295aea67168,Bao mô hình nhỏ nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+BRG/IfcFooting,P-b59157da4a8cc2215a10,Bao mô hình nhỏ nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+BRG/IfcFooting,P-2e1c61be98dc61565b9a,Cao độ đáy móng thiết kế,Technical,Number,m,RB-CIVIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+BRG/IfcFooting,P-0ecf2a87e553c604a45c,Công dụng trong kịch bản,Technical,Text,,RB-CIVIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+BRG/IfcFooting,P-784414003e32e3013c04,Cấu tạo áp dụng,Technical,Text,,RB-CIVIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+BRG/IfcFooting,P-5dd38bbbc1217785dbb7,Nhóm vật liệu thiết kế giả lập,Technical,Text,,RB-CIVIL,Mẫu,
+BRG/IfcFooting,P-b1ef99d7035568a0d513,Phân nhóm mẫu theo catalog,Technical,Text,,SCOPE,Mẫu,
+BRG/IfcPavement,P-2f61654de139276983b2,Công việc sửa chữa theo hư hỏng,Maintenance,Text,,DELIVERY,Công việc,
+BRG/IfcPavement,P-4be01a7a413127750b0e,Vị trí sửa bề mặt đường công trình,Maintenance,Text,,NR-BRIDGE,Kết quả bảo trì,
+BRG/IfcPavement,P-935d069109e7dabe3507,Bong bề mặt đường công trình,Operation,Boolean,,NR-BRIDGE,Phép đo,
+BRG/IfcPavement,P-9d7382217437b3e5dcda,Hồ sơ kiểm tra theo phương pháp áp dụng,Operation,Text,,DELIVERY,Cấu kiện / đại diện,
+BRG/IfcPavement,P-75c5497b9a355db89f85,Bao mô hình lớn nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+BRG/IfcPavement,P-c979316c3a9792a7a5d3,Bao mô hình lớn nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+BRG/IfcPavement,P-d785dcd9c4d52fbb0039,Bao mô hình lớn nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+BRG/IfcPavement,P-5ab3012a588291601e00,Bao mô hình nhỏ nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+BRG/IfcPavement,P-409ed82e26b59e933c4d,Bao mô hình nhỏ nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+BRG/IfcPavement,P-5aa391b2db5a894af3af,Bao mô hình nhỏ nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+BRG/IfcPavement,P-dc66e2266e157efff8e0,Chiều dày mặt đường thiết kế,Technical,Number,mm,RB-CIVIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+BRG/IfcPavement,P-0df876ad9a6c21b7d855,Công dụng trong kịch bản,Technical,Text,,RB-CIVIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+BRG/IfcPavement,P-04821bacc11ac4a6973e,Cấu tạo áp dụng,Technical,Text,,RB-CIVIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+BRG/IfcPavement,P-de77e468bd403240e897,Phân nhóm mẫu theo catalog,Technical,Text,,SCOPE,Mẫu,
+BRG/IfcPile,P-5e4361cf871950cac3bd,Mã nhật ký thi công cọc,Construction,Text,,RB-CIVIL,Cấu kiện,
+BRG/IfcPile,P-daa035d663d52f6bcf0a,Công việc sửa chữa theo hư hỏng,Maintenance,Text,,DELIVERY,Công việc,
+BRG/IfcPile,P-945f8d808adf278dc3c8,Hồ sơ kiểm tra theo phương pháp áp dụng,Operation,Text,,DELIVERY,Cấu kiện / đại diện,
+BRG/IfcPile,P-d6a3de25e1d7368832ea,Mốc theo dõi cọc bất thường,Operation,Boolean,,RB-CIVIL,Phép đo,
+BRG/IfcPile,P-7ec9cbc7ce7a00211ac7,Bao mô hình lớn nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+BRG/IfcPile,P-4d2382346b8d0bd56d20,Bao mô hình lớn nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+BRG/IfcPile,P-c9443289c66915d6fb61,Bao mô hình lớn nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+BRG/IfcPile,P-0c47924713250d4e4edd,Bao mô hình nhỏ nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+BRG/IfcPile,P-e76e1e57a74839db870b,Bao mô hình nhỏ nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+BRG/IfcPile,P-38a92b9c314a3101382e,Bao mô hình nhỏ nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+BRG/IfcPile,P-58faa5db9c9fee2c81d4,Chiều sâu cọc thiết kế,Technical,Number,m,RB-CIVIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+BRG/IfcPile,P-7531b061e4b1b90668f8,Công dụng trong kịch bản,Technical,Text,,RB-CIVIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+BRG/IfcPile,P-51297aa8b12f4627a3f8,Cấu tạo áp dụng,Technical,Text,,RB-CIVIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+BRG/IfcPile,P-47c9e7ac5e35dd34754b,Phân nhóm mẫu theo catalog,Technical,Text,,SCOPE,Mẫu,
+BRG/IfcPipeSegment,P-3ce7bb3fbf89f21d212f,Công việc sửa chữa theo hư hỏng,Maintenance,Text,,DELIVERY,Công việc,
+BRG/IfcPipeSegment,P-b676c455e0a653f47f46,Tắc nghẽn đường ống quan sát được,Maintenance,Boolean,,NR-DRAIN,Kiểm tra,
+BRG/IfcPipeSegment,P-46bbbf961d5d5f48e37f,Dấu hiệu ống bị cản dòng,Operation,Boolean,,NR-DRAIN,Phép đo,
+BRG/IfcPipeSegment,P-a7e759ee1c7054fd1e0d,Hồ sơ kiểm tra theo phương pháp áp dụng,Operation,Text,,DELIVERY,Cấu kiện / đại diện,
+BRG/IfcPipeSegment,P-d10011c71908805bbf7e,Bao mô hình lớn nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+BRG/IfcPipeSegment,P-0199ca82e17ce58fd288,Bao mô hình lớn nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+BRG/IfcPipeSegment,P-7b4d935700dd797d3844,Bao mô hình lớn nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+BRG/IfcPipeSegment,P-34c1cde150eff97f14e4,Bao mô hình nhỏ nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+BRG/IfcPipeSegment,P-b357d6c907a4e4b67dc2,Bao mô hình nhỏ nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+BRG/IfcPipeSegment,P-81baf4039f28c8b16fde,Bao mô hình nhỏ nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+BRG/IfcPipeSegment,P-b606473303adb4687bff,Công dụng trong kịch bản,Technical,Text,,NR-DRAIN,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+BRG/IfcPipeSegment,P-b1454cda7242215ce448,Cấu tạo áp dụng,Technical,Text,,NR-DRAIN,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+BRG/IfcPipeSegment,P-6446806fa261ea79b49f,Phân nhóm mẫu theo catalog,Technical,Text,,SCOPE,Mẫu,
+BRG/IfcPipeSegment,P-d377284ad6936b053698,Đường kính trong danh nghĩa,Technical,Number,mm,NR-DRAIN,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+BRG/IfcSlab,P-6f7cc7f488f400ceaa9a,Công việc sửa chữa theo hư hỏng,Maintenance,Text,,DELIVERY,Công việc,
+BRG/IfcSlab,P-c1ad4a15fdfb78e60a3c,Dấu hiệu thấm mặt bản,Operation,Boolean,,RB-CIVIL,Phép đo,
+BRG/IfcSlab,P-4fd58483b14fb2277534,Hồ sơ kiểm tra theo phương pháp áp dụng,Operation,Text,,DELIVERY,Cấu kiện / đại diện,
+BRG/IfcSlab,P-6b091669d36d5b48ed48,Vị trí vết nứt mặt bản,Operation,Text,,NR-BRIDGE,Kiểm tra,
+BRG/IfcSlab,P-5ad4625e7315138ad674,Bao mô hình lớn nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+BRG/IfcSlab,P-43cd20200a0dd3cfc193,Bao mô hình lớn nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+BRG/IfcSlab,P-4e5cb2e65c91518590e8,Bao mô hình lớn nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+BRG/IfcSlab,P-bf38bd15b0d007e4f59d,Bao mô hình nhỏ nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+BRG/IfcSlab,P-a218ec94d5c92836aea0,Bao mô hình nhỏ nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+BRG/IfcSlab,P-a5b23f4acb877ceac416,Bao mô hình nhỏ nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+BRG/IfcSlab,P-110688b5a2d43609d4c1,Chiều dày bản mặt cầu thiết kế,Technical,Number,mm,RB-CIVIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+BRG/IfcSlab,P-d7d7ef47952f6824447c,Công dụng trong kịch bản,Technical,Text,,RB-CIVIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+BRG/IfcSlab,P-bff30f89be2b33b90c66,Cấu tạo áp dụng,Technical,Text,,RB-CIVIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+BRG/IfcSlab,P-edeb501d3d5ff5a1dd6c,Nhóm vật liệu thiết kế giả lập,Technical,Text,,RB-CIVIL,Mẫu,
+BRG/IfcSlab,P-282c7c0858e9e3289cb1,Phân nhóm mẫu theo catalog,Technical,Text,,SCOPE,Mẫu,
+BRG/IfcWall,P-b80232adfb7cf6e9e1f9,Công việc sửa chữa theo hư hỏng,Maintenance,Text,,DELIVERY,Công việc,
+BRG/IfcWall,P-8bea6f407082e28cab42,Dấu hiệu nghiêng lệch tường,Operation,Text,,RB-CIVIL,Kiểm tra,
+BRG/IfcWall,P-aecb31c33fb12633b884,Hồ sơ kiểm tra theo phương pháp áp dụng,Operation,Text,,DELIVERY,Cấu kiện / đại diện,
+BRG/IfcWall,P-76e91f71397e6e3fe33c,Vệt thấm bề mặt tường,Operation,Boolean,,RB-CIVIL,Phép đo,
+BRG/IfcWall,P-24595a64a3e40cfc78ee,Bao mô hình lớn nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+BRG/IfcWall,P-0f385ccab6c3e234385c,Bao mô hình lớn nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+BRG/IfcWall,P-3baf2e8cdeed143beb94,Bao mô hình lớn nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+BRG/IfcWall,P-ae703689bef12a93e62d,Bao mô hình nhỏ nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+BRG/IfcWall,P-1967b6062d932f965fda,Bao mô hình nhỏ nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+BRG/IfcWall,P-007367f1828a52656533,Bao mô hình nhỏ nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+BRG/IfcWall,P-bf73852a33a8e3df62fb,Công dụng trong kịch bản,Technical,Text,,RB-CIVIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+BRG/IfcWall,P-beb64aa96747a0859025,Cấu tạo áp dụng,Technical,Text,,RB-CIVIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+BRG/IfcWall,P-4a4c4c01583f1c60052b,Phân nhóm mẫu theo catalog,Technical,Text,,SCOPE,Mẫu,
+BRG/IfcWall,P-1cff0a9f82386409688c,Điều kiện thoát nước sau tường,Technical,Text,,RB-CIVIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+GEN/Route,P-290cd17c90da5f5bdcab,Hồ sơ bản vẽ theo gói,Design,Text,,DELIVERY,Gói thiết kế,
+GEN/Route,P-62f171b0e0aaa6ef68bc,Mục tiêu khai thác tuyến,Planning,Text,,ISO1,Tuyến,
+GEN/Route,P-d94b600c4ed1686db42d,Phạm vi hồ sơ theo đoạn / hệ,Planning,Text,,DELIVERY,Đoạn / hệ,
+GEN/Route,P-4593eed2fdb3a2e322aa,Chế độ khai thác thiết kế,Technical,Text,,ISO1,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+GEN/Route,P-281c843f928af0fc78ab,Công dụng trong kịch bản,Technical,Text,,ISO1,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+GEN/Route,P-4af9f335816e004d42c7,Cấu tạo áp dụng,Technical,Text,,ISO1,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+GEN/Route,P-46236bf1c1ddd6faa9f7,Phân nhóm mẫu theo catalog,Technical,Text,,SCOPE,Mẫu,
+GEN/Route,P-35f50c07e9243ad6f638,Kế hoạch nâng cấp theo phạm vi,Upgrade,Text,,DELIVERY,Đoạn / hệ,
+GEN/Section,P-771eb91207c12fe4361a,Hồ sơ bản vẽ theo gói,Design,Text,,DELIVERY,Gói thiết kế,
+GEN/Section,P-95595c16dfa6f42d0c3d,Căn cứ phân đoạn quản lý,Planning,Text,,ISO1,Đoạn,
+GEN/Section,P-3d853935d9215a7a8979,Phạm vi hồ sơ theo đoạn / hệ,Planning,Text,,DELIVERY,Đoạn / hệ,
+GEN/Section,P-bb89efa6b428f2804395,Công dụng trong kịch bản,Technical,Text,,ISO1,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+GEN/Section,P-20c606ac8d787ace72cc,Cấu tạo áp dụng,Technical,Text,,ISO1,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+GEN/Section,P-a07a49fbe32900b36c9f,Mốc biên nghiệp vụ theo hồ sơ,Technical,Text,,ISO1,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+GEN/Section,P-078f407920de458dc944,Phân nhóm mẫu theo catalog,Technical,Text,,SCOPE,Mẫu,
+GEN/Section,P-cc85bd18b9181398845e,Kế hoạch nâng cấp theo phạm vi,Upgrade,Text,,DELIVERY,Đoạn / hệ,
+OCL/Assembly,P-96b0c9040d522273a0e3,Lô vật tư theo hạng mục,Construction,Text,,DELIVERY,Lô / gói,
+OCL/Assembly,P-9f295cf399a3cae9f489,Mã bản ghi lắp đặt cụm treo,Construction,Text,,RB-DESIGN,Cụm,
+OCL/Assembly,P-6da53a0a27a9f53a11a7,Công dụng trong kịch bản,Technical,Text,,RB-OCL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+OCL/Assembly,P-e9b788cec1f43f412d43,Cấu hình treo của cụm,Technical,Text,,RB-OCL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+OCL/Assembly,P-7df8ccceac66ad998e6e,Cấu tạo áp dụng,Technical,Text,,RB-OCL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+OCL/Assembly,P-62e6d4f4442239350fd9,Phân nhóm mẫu theo catalog,Technical,Text,,SCOPE,Mẫu,
+OCL/Clamp,P-c773938964a1c4c08819,Công việc sửa chữa theo hư hỏng,Maintenance,Text,,DELIVERY,Công việc,
+OCL/Clamp,P-55d4516f8391759b371e,Dấu hiệu trượt vị trí kẹp,Operation,Boolean,,RB-DESIGN,Kiểm tra,
+OCL/Clamp,P-a7e0339fc16cec06430f,Hồ sơ kiểm tra theo phương pháp áp dụng,Operation,Text,,DELIVERY,Cấu kiện / đại diện,
+OCL/Clamp,P-08a824365e4fb5656c46,Vết trượt tại kẹp,Operation,Boolean,,RB-DESIGN,Phép đo,
+OCL/Clamp,P-2abfee5d540599ae0a79,Bao mô hình lớn nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+OCL/Clamp,P-fbc94ccaf63ade75fa9a,Bao mô hình lớn nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+OCL/Clamp,P-788ee9a624e95bc6632d,Bao mô hình lớn nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+OCL/Clamp,P-110ad772cbba60a3af3f,Bao mô hình nhỏ nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+OCL/Clamp,P-22beae1fa54d072797a4,Bao mô hình nhỏ nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+OCL/Clamp,P-c3c23b0edddc6fd6b94b,Bao mô hình nhỏ nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+OCL/Clamp,P-fb1ba4e2b2cbdda25c21,Công dụng trong kịch bản,Technical,Text,,RB-OCL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+OCL/Clamp,P-3f67df743dbd7f5a716a,Cấu tạo áp dụng,Technical,Text,,RB-OCL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+OCL/Clamp,P-fd5b495ea806371add90,Mã tương thích dây,Technical,Text,,RB-OCL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+OCL/Clamp,P-ea3331f4255883dc46ba,Phân nhóm mẫu theo catalog,Technical,Text,,SCOPE,Mẫu,
+OCL/Contact,P-b3452be87aa69c6b77c3,Lô vật tư theo hạng mục,Construction,Text,,DELIVERY,Lô / gói,
+OCL/Contact,P-b28e0860daed23f0f284,Công việc sửa chữa theo hư hỏng,Maintenance,Text,,DELIVERY,Công việc,
+OCL/Contact,P-5e732cf04c7bb0ec5ddc,Cao độ dây tiếp xúc so với mặt ray tại mốc,Operation,Number,mm,RB-DESIGN,Phép đo,
+OCL/Contact,P-a96c34fc37d31cb61812,Hồ sơ kiểm tra theo phương pháp áp dụng,Operation,Text,,DELIVERY,Cấu kiện / đại diện,
+OCL/Contact,P-a489c765997484bd4a53,Sai lệch cao độ dây tại mốc,Operation,Number,mm,RB-DESIGN,Phép đo,
+OCL/Contact,P-de269e3f8203f3eee875,Bao mô hình lớn nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+OCL/Contact,P-263dd85c0280e70fd22c,Bao mô hình lớn nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+OCL/Contact,P-bb781a6332db915149b0,Bao mô hình lớn nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+OCL/Contact,P-b3f02e9b1a460ae6fe2d,Bao mô hình nhỏ nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+OCL/Contact,P-1065ea312f3565c0941f,Bao mô hình nhỏ nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+OCL/Contact,P-a5a892d667eae6f90d31,Bao mô hình nhỏ nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+OCL/Contact,P-48f867cd505c44ecabf8,Bao mô hình theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+OCL/Contact,P-17848a4d1612b15bc361,Công dụng trong kịch bản,Technical,Text,,RB-OCL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+OCL/Contact,P-4802e5267370b43c85c4,Cấu tạo áp dụng,Technical,Text,,RB-OCL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+OCL/Contact,P-48b109ec879b1887ed67,Nhóm vật liệu thiết kế giả lập,Technical,Text,,RB-OCL,Mẫu,
+OCL/Contact,P-cf376b6bcd6a09e954f8,Phân nhóm mẫu theo catalog,Technical,Text,,SCOPE,Mẫu,
+OCL/Contact,P-38b29c86f0190f58586b,Tiết diện dây tiếp xúc danh nghĩa,Technical,Number,mm²,RB-OCL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+OCL/Dropper,P-590ac084e9dd25d7aedb,Công việc sửa chữa theo hư hỏng,Maintenance,Text,,DELIVERY,Công việc,
+OCL/Dropper,P-5287d131ef1d887a71dd,Dây treo võng bất thường,Operation,Boolean,,RB-DESIGN,Phép đo,
+OCL/Dropper,P-182d0cb55558319c5098,Hồ sơ kiểm tra theo phương pháp áp dụng,Operation,Text,,DELIVERY,Cấu kiện / đại diện,
+OCL/Dropper,P-8d8eb8180bfefa028a3e,Tình trạng dây treo tại điểm kẹp,Operation,Text,,RB-DESIGN,Kiểm tra,
+OCL/Dropper,P-099362cc03da0e3e5df1,Bao mô hình lớn nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+OCL/Dropper,P-267b8aff2ec52a39d2dd,Bao mô hình lớn nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+OCL/Dropper,P-dfb85abb16328fdba8fa,Bao mô hình nhỏ nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+OCL/Dropper,P-760cbfd7cb84f5002216,Bao mô hình nhỏ nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+OCL/Dropper,P-8f0b8ab9bea32bbc9e33,Bao mô hình theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+OCL/Dropper,P-badec9713d863518143e,Bao mô hình theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+OCL/Dropper,P-35e52376bc8f6f02e11f,Chiều dài treo chế tạo,Technical,Number,mm,RB-OCL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+OCL/Dropper,P-06e9568c2a22de2c3268,Công dụng trong kịch bản,Technical,Text,,RB-OCL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+OCL/Dropper,P-01764b84bbc50c6dd61d,Cấu tạo áp dụng,Technical,Text,,RB-OCL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+OCL/Dropper,P-f3887b2db30230d766df,Phân nhóm mẫu theo catalog,Technical,Text,,SCOPE,Mẫu,
+OCL/Foundation,P-3041f0681812a4999940,Công việc sửa chữa theo hư hỏng,Maintenance,Text,,DELIVERY,Công việc,
+OCL/Foundation,P-879bed1ee212f5305970,Dấu hiệu lún quanh đế cột,Operation,Text,,RB-DESIGN,Kiểm tra,
+OCL/Foundation,P-11f5e7a8773781f4e4a2,Hồ sơ kiểm tra theo phương pháp áp dụng,Operation,Text,,DELIVERY,Cấu kiện / đại diện,
+OCL/Foundation,P-cd26e548a9f53fb54a59,Xói cạnh bệ móng cột,Operation,Boolean,,RB-DESIGN,Phép đo,
+OCL/Foundation,P-f3bf5f017bb86b07011a,Bao mô hình lớn nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+OCL/Foundation,P-c0c4ec1343e51256b77a,Bao mô hình lớn nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+OCL/Foundation,P-6ce1e7894497889c1ebf,Bao mô hình lớn nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+OCL/Foundation,P-fe002aff51de7b7d3974,Bao mô hình nhỏ nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+OCL/Foundation,P-0dbc7a8f4a46965b7e79,Bao mô hình nhỏ nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+OCL/Foundation,P-18abb761c424bfe35717,Bao mô hình nhỏ nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+OCL/Foundation,P-7ff95757845f31af8709,Công dụng trong kịch bản,Technical,Text,,RB-OCL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+OCL/Foundation,P-9d4b3252f465dbdcb383,Cấu tạo áp dụng,Technical,Text,,RB-OCL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+OCL/Foundation,P-a0f446031690941699ad,Mác bê tông thiết kế,Technical,Text,,RB-OCL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+OCL/Foundation,P-51a648245429cd8294f7,Nhóm vật liệu thiết kế giả lập,Technical,Text,,RB-OCL,Mẫu,
+OCL/Foundation,P-a3427fc0fa6c0b3e1be1,Phân nhóm mẫu theo catalog,Technical,Text,,SCOPE,Mẫu,
+OCL/Insulator,P-b1ae30d1b6ea23da1740,Công việc sửa chữa theo hư hỏng,Maintenance,Text,,DELIVERY,Công việc,
+OCL/Insulator,P-f9b910ae46fcf80ab0d4,Dấu hiệu nứt bề mặt,Operation,Boolean,,RB-DESIGN,Phép đo,
+OCL/Insulator,P-cdb6d5b20bcd44d40ee5,Dấu hiệu nứt bề mặt cách điện,Operation,Boolean,,RB-DESIGN,Kiểm tra,
+OCL/Insulator,P-b4bbe92796b88b87c8e6,Hồ sơ kiểm tra theo phương pháp áp dụng,Operation,Text,,DELIVERY,Cấu kiện / đại diện,
+OCL/Insulator,P-54817eb92ccb63ab7839,Bao mô hình lớn nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+OCL/Insulator,P-75c70ea8f60f7f5cc104,Bao mô hình lớn nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+OCL/Insulator,P-274b699a2ae8cbd3dbb8,Bao mô hình lớn nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+OCL/Insulator,P-649974825c4c61dc46fa,Bao mô hình nhỏ nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+OCL/Insulator,P-d1c6c64500bfeb68580b,Bao mô hình nhỏ nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+OCL/Insulator,P-3bfa105600ab89d4c694,Bao mô hình nhỏ nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+OCL/Insulator,P-a56574f626798a83bd0a,Chiều dài đường rò danh nghĩa,Technical,Number,mm,RB-OCL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+OCL/Insulator,P-62b7b17c8c4dc1196a35,Công dụng trong kịch bản,Technical,Text,,RB-OCL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+OCL/Insulator,P-77d895125999dbbc0960,Cấu tạo áp dụng,Technical,Text,,RB-OCL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+OCL/Insulator,P-d16e719325f5b456f361,Phân nhóm mẫu theo catalog,Technical,Text,,SCOPE,Mẫu,
+OCL/Mast,P-2670a29681b7b5bd558f,Công việc sửa chữa theo hư hỏng,Maintenance,Text,,DELIVERY,Công việc,
+OCL/Mast,P-3f581f3e8f87a95c9ea4,Dấu hiệu dịch chân cột,Operation,Boolean,,RB-DESIGN,Phép đo,
+OCL/Mast,P-e1822091e098e85cb0b1,Hồ sơ kiểm tra theo phương pháp áp dụng,Operation,Text,,DELIVERY,Cấu kiện / đại diện,
+OCL/Mast,P-40a54f2af1c58235343b,Độ nghiêng cột tại mốc,Operation,Number,deg,RB-DESIGN,Phép đo,
+OCL/Mast,P-4322957710ded3d87505,Bao mô hình lớn nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+OCL/Mast,P-8d503db6c70df927832e,Bao mô hình lớn nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+OCL/Mast,P-2ed6d2b40a5e1b5005b2,Bao mô hình lớn nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+OCL/Mast,P-9fb0af4d649b49e32476,Bao mô hình nhỏ nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+OCL/Mast,P-ecd97a757af1e500ac73,Bao mô hình nhỏ nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+OCL/Mast,P-86dea4fd030b846438f7,Bao mô hình nhỏ nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+OCL/Mast,P-bf6167c3ed33f0453e03,Bao mô hình theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+OCL/Mast,P-24be4949e67c50ef8747,Bao mô hình theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+OCL/Mast,P-47f3581670b951781795,Bao mô hình theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+OCL/Mast,P-d361dc28722ad0081fc9,Chiều cao điểm treo thiết kế,Technical,Number,mm,RB-OCL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+OCL/Mast,P-3291a7f2ab610156f95d,Công dụng trong kịch bản,Technical,Text,,RB-OCL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+OCL/Mast,P-8d678df0ebcfe1c559bf,Cấu tạo áp dụng,Technical,Text,,RB-OCL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+OCL/Mast,P-d8221b553d9fa9e8a395,Nhóm vật liệu thiết kế giả lập,Technical,Text,,RB-OCL,Mẫu,
+OCL/Mast,P-e42ee06ae8b59e8a65e6,Phân nhóm mẫu theo catalog,Technical,Text,,SCOPE,Mẫu,
+OCL/Messenger,P-99ae0c2782de5c5b0e9e,Công việc sửa chữa theo hư hỏng,Maintenance,Text,,DELIVERY,Công việc,
+OCL/Messenger,P-43307223209e6768390f,Dấu hiệu đứt tao dây chịu lực,Operation,Boolean,,RB-DESIGN,Kiểm tra,
+OCL/Messenger,P-27dd5e5a26551556caf0,Hồ sơ kiểm tra theo phương pháp áp dụng,Operation,Text,,DELIVERY,Cấu kiện / đại diện,
+OCL/Messenger,P-aeb10a713ab59d5fdaa7,Tao dây có dấu hiệu hỏng,Operation,Boolean,,RB-DESIGN,Phép đo,
+OCL/Messenger,P-93143cdba48ba31566a1,Bao mô hình lớn nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+OCL/Messenger,P-d4977a59c1e40b929d02,Bao mô hình lớn nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+OCL/Messenger,P-9367b47247adf8831f37,Bao mô hình lớn nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+OCL/Messenger,P-c161e8fed5569df22c00,Bao mô hình nhỏ nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+OCL/Messenger,P-da9a8e4bcc00872cfdec,Bao mô hình nhỏ nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+OCL/Messenger,P-1174a08fc73fee412875,Bao mô hình nhỏ nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+OCL/Messenger,P-b849119662044d624f87,Công dụng trong kịch bản,Technical,Text,,RB-OCL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+OCL/Messenger,P-1b30cff5ba8da4be2e5c,Cấu tạo áp dụng,Technical,Text,,RB-OCL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+OCL/Messenger,P-824424cafd3c6c7cffad,Lực căng danh nghĩa theo thiết kế,Technical,Number,kN,RB-OCL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+OCL/Messenger,P-c197e37bd062ef7e83c9,Phân nhóm mẫu theo catalog,Technical,Text,,SCOPE,Mẫu,
+OCL/OclAccessory,P-bc65656b1d62c8d9bd76,Chức năng phụ kiện theo bản vẽ cụm treo,Design,Text,,RB-DESIGN,Mẫu,
+OCL/OclAccessory,P-9ec8b1174377063e89b2,Công việc sửa chữa theo hư hỏng,Maintenance,Text,,DELIVERY,Công việc,
+OCL/OclAccessory,P-31bac76194a974ef28c4,Hồ sơ kiểm tra theo phương pháp áp dụng,Operation,Text,,DELIVERY,Cấu kiện / đại diện,
+OCL/OclAccessory,P-d93f63d188a822e467ca,Phụ kiện lệch vị trí theo cụm,Operation,Boolean,,RB-DESIGN,Phép đo,
+OCL/OclAccessory,P-d64d133784a0ac90907d,Bao mô hình lớn nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+OCL/OclAccessory,P-9d90985b147034f47cb2,Bao mô hình lớn nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+OCL/OclAccessory,P-4dabc6c7dd138993c36f,Bao mô hình lớn nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+OCL/OclAccessory,P-7506d54ccf96b0e6ff9c,Bao mô hình nhỏ nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+OCL/OclAccessory,P-6a42eccf54bf4a8e5cb3,Bao mô hình nhỏ nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+OCL/OclAccessory,P-6afa8941386a1efcdef3,Bao mô hình nhỏ nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+OCL/OclAccessory,P-44171be4a77404d74f52,Công dụng trong kịch bản,Technical,Text,,RB-OCL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+OCL/OclAccessory,P-72b4162d26ba08d79e7e,Cấu tạo áp dụng,Technical,Text,,RB-OCL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+OCL/OclAccessory,P-0d24fd65820f4459e878,Phân nhóm mẫu theo catalog,Technical,Text,,SCOPE,Mẫu,
+OCL/OclAccessory,P-eece43c857561ce17a60,Vai trò phụ kiện đã duyệt,Technical,Text,,RB-OCL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+OCL/System,P-ed5ed418c4b8499e0f2e,Hồ sơ bản vẽ theo gói,Design,Text,,DELIVERY,Gói thiết kế,
+OCL/System,P-81abf5ace81f30cf0592,Điện áp danh định được xác nhận trong hồ sơ,Design,Number,kV,RB-DESIGN,Hệ thống,
+OCL/System,P-ddbf46c7da29bc396fbb,Phạm vi hồ sơ theo đoạn / hệ,Planning,Text,,DELIVERY,Đoạn / hệ,
+OCL/System,P-254e54ec4c844f109a51,Công dụng trong kịch bản,Technical,Text,,RB-OCL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+OCL/System,P-42419048bc35c19626cb,Cấu tạo áp dụng,Technical,Text,,RB-OCL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+OCL/System,P-f0753227ed98afb01c17,Phân nhóm mẫu theo catalog,Technical,Text,,SCOPE,Mẫu,
+OCL/System,P-8f901ff349ecdf2ef795,Điện áp danh định được duyệt,Technical,Number,kV,RB-OCL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+OCL/System,P-b09b38b0a9cac7c89bbe,Kế hoạch nâng cấp theo phạm vi,Upgrade,Text,,DELIVERY,Đoạn / hệ,
+RDW/System,P-19e08de4315920def56f,Hồ sơ bản vẽ theo gói,Design,Text,,DELIVERY,Gói thiết kế,
+RDW/System,P-397096feae39fac834ea,Phạm vi hồ sơ theo đoạn / hệ,Planning,Text,,DELIVERY,Đoạn / hệ,
+RDW/System,P-8d001dfe07f97743f08b,Phạm vi đường phụ trợ phục vụ tiếp cận,Planning,Text,,RB-DESIGN,Hệ thống,
+RDW/System,P-3d9ff8e45235c2f43765,Bề rộng đường phục vụ theo hồ sơ,Technical,Number,m,RB-DESIGN,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+RDW/System,P-d6baa66f1c2bb4cfbfe2,Công dụng trong kịch bản,Technical,Text,,RB-DESIGN,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+RDW/System,P-7e768162a54ee46e3287,Cấu tạo áp dụng,Technical,Text,,RB-DESIGN,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+RDW/System,P-823e8f321b4c0193b17e,Phân nhóm mẫu theo catalog,Technical,Text,,SCOPE,Mẫu,
+RDW/System,P-bb711f2fd019ce012319,Kế hoạch nâng cấp theo phạm vi,Upgrade,Text,,DELIVERY,Đoạn / hệ,
+SBG/Assembly,P-fcefff9e8301938897f6,Lô vật tư theo hạng mục,Construction,Text,,DELIVERY,Lô / gói,
+SBG/Assembly,P-4182bb7b56a5f2701b4b,Mã đoạn thi công nền được nghiệm thu,Construction,Text,,RB-DESIGN,Cụm,
+SBG/Assembly,P-faff8157c0c0b3008da9,Bản vẽ mặt cắt áp dụng,Technical,Text,,RB-DESIGN,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+SBG/Assembly,P-c788d4a0f4bf5246ad23,Công dụng trong kịch bản,Technical,Text,,RB-DESIGN,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+SBG/Assembly,P-21660a5bf0d5a4fa0785,Cấu tạo áp dụng,Technical,Text,,RB-DESIGN,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+SBG/Assembly,P-98a3942bb04ad17dcc07,Phân nhóm mẫu theo catalog,Technical,Text,,SCOPE,Mẫu,
+SBG/CableDuct,P-0fcc3730075f88e84f83,Công việc sửa chữa theo hư hỏng,Maintenance,Text,,DELIVERY,Công việc,
+SBG/CableDuct,P-39176b36491795d01237,Hồ sơ kiểm tra theo phương pháp áp dụng,Operation,Text,,DELIVERY,Cấu kiện / đại diện,
+SBG/CableDuct,P-2777bd99dc910f0e1572,Vết hư hỏng phần rãnh cáp,Operation,Boolean,,RB-DESIGN,Phép đo,
+SBG/CableDuct,P-f8fcfb48ea165e5b52b7,Vị trí hư hỏng tuyến rãnh hoặc ống cáp,Operation,Text,,RB-DESIGN,Kiểm tra,
+SBG/CableDuct,P-550a406e41dab8f75515,Bao mô hình lớn nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+SBG/CableDuct,P-4f18031dde47b5276969,Bao mô hình lớn nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+SBG/CableDuct,P-3011546d6e918ba0bba8,Bao mô hình lớn nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+SBG/CableDuct,P-7b9b51fbda685b41def5,Bao mô hình nhỏ nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+SBG/CableDuct,P-5ed6be65d84d234da0a4,Bao mô hình nhỏ nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+SBG/CableDuct,P-506013135f9956f04054,Bao mô hình nhỏ nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+SBG/CableDuct,P-5f0f2853e85b8e05899e,Công dụng trong kịch bản,Technical,Text,,RB-DESIGN,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+SBG/CableDuct,P-998634ba09ee2ecc1a38,Cấu tạo áp dụng,Technical,Text,,RB-DESIGN,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+SBG/CableDuct,P-26fba023dc9370945ccf,Phân nhóm mẫu theo catalog,Technical,Text,,SCOPE,Mẫu,
+SBG/CableDuct,P-dfc3fdf48890967efd76,Tiết diện hữu dụng danh nghĩa,Technical,Number,mm²,RB-DESIGN,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+SBG/Drain,P-99ae817a11e7e9d5f0dc,Công việc sửa chữa theo hư hỏng,Maintenance,Text,,DELIVERY,Công việc,
+SBG/Drain,P-616fe1e95f5230e87707,Tắc nghẽn quan sát trong lòng rãnh,Maintenance,Boolean,,NR-DRAIN,Kiểm tra,
+SBG/Drain,P-e80db56287ed754f8f3e,Hồ sơ kiểm tra theo phương pháp áp dụng,Operation,Text,,DELIVERY,Cấu kiện / đại diện,
+SBG/Drain,P-788827b90f8b2e3d8e36,Rãnh có tắc nghẽn,Operation,Boolean,,NR-DRAIN,Phép đo,
+SBG/Drain,P-e3562d420ec2680cadc2,Bao mô hình lớn nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+SBG/Drain,P-edea51337a4998255ba9,Bao mô hình lớn nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+SBG/Drain,P-6c1ee9f2ead527e122c3,Bao mô hình lớn nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+SBG/Drain,P-cd883200dcc8df3738a9,Bao mô hình nhỏ nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+SBG/Drain,P-2929366de6064eb7c689,Bao mô hình nhỏ nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+SBG/Drain,P-704d8ca8b953dd74124a,Bao mô hình nhỏ nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+SBG/Drain,P-cf188650d5489ce561be,Công dụng trong kịch bản,Technical,Text,,NR-DRAIN,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+SBG/Drain,P-287785cf8ece43f5d6d9,Cấu tạo áp dụng,Technical,Text,,NR-DRAIN,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+SBG/Drain,P-4bafbff892afcaa553a8,Phân nhóm mẫu theo catalog,Technical,Text,,SCOPE,Mẫu,
+SBG/Drain,P-4ef9788133d8b992cb20,Độ dốc đáy rãnh thiết kế,Technical,Number,%,NR-DRAIN,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+SBG/FormationAccessory,P-abfb2edd5eb94244c6d7,Công dụng chi tiết theo mặt cắt nền,Design,Text,,RB-DESIGN,Mẫu,
+SBG/FormationAccessory,P-edce702ad56a9086d424,Công việc sửa chữa theo hư hỏng,Maintenance,Text,,DELIVERY,Công việc,
+SBG/FormationAccessory,P-bd249fbb9e92eb67c415,Chi tiết nền lệch theo mặt cắt,Operation,Boolean,,RB-DESIGN,Phép đo,
+SBG/FormationAccessory,P-c4f7893c96ba58c8f876,Hồ sơ kiểm tra theo phương pháp áp dụng,Operation,Text,,DELIVERY,Cấu kiện / đại diện,
+SBG/FormationAccessory,P-b6597cd8669f2c58b1e5,Bao mô hình lớn nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+SBG/FormationAccessory,P-9557a37ae35c8d36ce00,Bao mô hình lớn nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+SBG/FormationAccessory,P-6ddca894fc4721720e8f,Bao mô hình lớn nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+SBG/FormationAccessory,P-4f3f6c9b638839500254,Bao mô hình nhỏ nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+SBG/FormationAccessory,P-d40e7f6dc168c6eb24c9,Bao mô hình nhỏ nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+SBG/FormationAccessory,P-65b59726132c6c2ba2de,Bao mô hình nhỏ nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+SBG/FormationAccessory,P-e1a9a5d9fba6b8eed60d,Công dụng trong kịch bản,Technical,Text,,RB-DESIGN,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+SBG/FormationAccessory,P-8123f1af418296b8ac2c,Cấu tạo áp dụng,Technical,Text,,RB-DESIGN,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+SBG/FormationAccessory,P-4306041717e1aaf46c08,Phân nhóm mẫu theo catalog,Technical,Text,,SCOPE,Mẫu,
+SBG/FormationAccessory,P-daeaa06552039bfef5f6,Quy cách chi tiết theo mặt cắt,Technical,Text,,RB-DESIGN,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+SBG/Slope,P-a674667eeb5218c47dc6,Công việc sửa chữa theo hư hỏng,Maintenance,Text,,DELIVERY,Công việc,
+SBG/Slope,P-fd91b1da74cef4303a03,Dấu vết xói bề mặt,Operation,Boolean,,NR-DRAIN,Phép đo,
+SBG/Slope,P-5dab1416d8e248d41ff0,Hồ sơ kiểm tra theo phương pháp áp dụng,Operation,Text,,DELIVERY,Cấu kiện / đại diện,
+SBG/Slope,P-447199aec1fa352d6514,Vị trí xói mái sau mưa,Operation,Text,,NR-DRAIN,Kiểm tra,
+SBG/Slope,P-bfd33d5a8faeabe9262b,Bao mô hình lớn nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+SBG/Slope,P-845a109edb520d0103c1,Bao mô hình lớn nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+SBG/Slope,P-d6845be8d9ddbddc15d8,Bao mô hình lớn nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+SBG/Slope,P-b429528d78e5ac0ed948,Bao mô hình nhỏ nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+SBG/Slope,P-b62e86976bae18fb6c79,Bao mô hình nhỏ nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+SBG/Slope,P-f97597ae968238aa1483,Bao mô hình nhỏ nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+SBG/Slope,P-85ff307551e5404731b9,Công dụng trong kịch bản,Technical,Text,,RB-DESIGN,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+SBG/Slope,P-c6dbe7d7bdfc61c3e82e,Cấu tạo áp dụng,Technical,Text,,RB-DESIGN,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+SBG/Slope,P-11e95e64830bf461e0ae,Phân nhóm mẫu theo catalog,Technical,Text,,SCOPE,Mẫu,
+SBG/Slope,P-c490375ae17f8a5d9d62,Độ dốc mái thiết kế,Technical,Number,%,RB-DESIGN,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+SBG/SubgradeLayer,P-35f80e708b52ce1f49e4,Lô vật tư theo hạng mục,Construction,Text,,DELIVERY,Lô / gói,
+SBG/SubgradeLayer,P-bca64549dd2bffa3290d,Mã kết quả kiểm tra độ đầm chặt,Construction,Text,,RB-DESIGN,Lớp nền,
+SBG/SubgradeLayer,P-1fa41d078a25f36edfca,Công việc sửa chữa theo hư hỏng,Maintenance,Text,,DELIVERY,Công việc,
+SBG/SubgradeLayer,P-a69adff72ab10cbaf648,Dấu hiệu lún theo mốc lớp nền,Operation,Boolean,,RB-DESIGN,Phép đo,
+SBG/SubgradeLayer,P-53aba791057e168490ad,Hồ sơ kiểm tra theo phương pháp áp dụng,Operation,Text,,DELIVERY,Cấu kiện / đại diện,
+SBG/SubgradeLayer,P-1605a21cacbdd1a95717,Bao mô hình lớn nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+SBG/SubgradeLayer,P-a80d20acaacb41f3bc0c,Bao mô hình lớn nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+SBG/SubgradeLayer,P-1366580b52b16cb0ed13,Bao mô hình lớn nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+SBG/SubgradeLayer,P-b6820a4daf56aba9b51f,Bao mô hình nhỏ nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+SBG/SubgradeLayer,P-6b41194f6f16b453f60d,Bao mô hình nhỏ nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+SBG/SubgradeLayer,P-9721f840eeae6265c566,Bao mô hình nhỏ nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+SBG/SubgradeLayer,P-f49e11f5e29dd7ab9b1b,Chỉ tiêu đầm chặt theo hồ sơ,Technical,Number,%,RB-DESIGN,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+SBG/SubgradeLayer,P-01ffe8947ee3c261c785,Công dụng trong kịch bản,Technical,Text,,RB-DESIGN,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+SBG/SubgradeLayer,P-bd9b840647ff214ffb4a,Cấu tạo áp dụng,Technical,Text,,RB-DESIGN,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+SBG/SubgradeLayer,P-4e6a910dd547c924623c,Nhóm vật liệu thiết kế giả lập,Technical,Text,,RB-DESIGN,Mẫu,
+SBG/SubgradeLayer,P-6b3049749af4c877ed57,Phân nhóm mẫu theo catalog,Technical,Text,,SCOPE,Mẫu,
+SBG/System,P-4acd1be889fe9ab89cc7,Hồ sơ bản vẽ theo gói,Design,Text,,DELIVERY,Gói thiết kế,
+SBG/System,P-7cc6dee76ad92dd7180a,Tham chiếu mặt cắt điển hình nền,Design,Text,,RB-DESIGN,Hệ thống,
+SBG/System,P-3b844765cd4d1809b1c1,Phạm vi hồ sơ theo đoạn / hệ,Planning,Text,,DELIVERY,Đoạn / hệ,
+SBG/System,P-f8070238135fe5e252b1,Công dụng trong kịch bản,Technical,Text,,RB-DESIGN,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+SBG/System,P-f4e84f388600390a51cd,Cấu tạo áp dụng,Technical,Text,,RB-DESIGN,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+SBG/System,P-2fb7e8b5915d821c87e2,Phân nhóm mẫu theo catalog,Technical,Text,,SCOPE,Mẫu,
+SBG/System,P-9e92f466e8a4f4a3090d,Tải thiết kế trên mặt nền,Technical,Text,,RB-DESIGN,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+SBG/System,P-586612122cfcd416a28c,Kế hoạch nâng cấp theo phạm vi,Upgrade,Text,,DELIVERY,Đoạn / hệ,
+SBG/Wall,P-22bf64c7053613f645ea,Công việc sửa chữa theo hư hỏng,Maintenance,Text,,DELIVERY,Công việc,
+SBG/Wall,P-38ca6a1c5bfff592dd60,Dấu hiệu nghiêng tường chắn,Operation,Boolean,,RB-CIVIL,Phép đo,
+SBG/Wall,P-18d4a2045d4cf5527b47,Hồ sơ kiểm tra theo phương pháp áp dụng,Operation,Text,,DELIVERY,Cấu kiện / đại diện,
+SBG/Wall,P-59622b44ef3976018d2c,Điểm quan sát chuyển vị tường chắn,Operation,Text,,RB-CIVIL,Kiểm tra,
+SBG/Wall,P-adfb9b84f4f83a694efd,Bao mô hình lớn nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+SBG/Wall,P-ced57acf65ec808c03c6,Bao mô hình lớn nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+SBG/Wall,P-3bacb9bcbbbab172e878,Bao mô hình lớn nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+SBG/Wall,P-2af997084a6b7a1d8038,Bao mô hình nhỏ nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+SBG/Wall,P-77a94c5dc430264cdb9d,Bao mô hình nhỏ nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+SBG/Wall,P-9685c97671bc58f51e18,Bao mô hình nhỏ nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+SBG/Wall,P-e4422e2f60ffeb9cc64b,Công dụng trong kịch bản,Technical,Text,,RB-CIVIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+SBG/Wall,P-b07c32c80628bd9d29ab,Cấu tạo áp dụng,Technical,Text,,RB-CIVIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+SBG/Wall,P-e7b0b47761223dbc92ae,Loại giải pháp giữ đất,Technical,Text,,RB-CIVIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+SBG/Wall,P-9dfe0ed99d8b6e4851e0,Phân nhóm mẫu theo catalog,Technical,Text,,SCOPE,Mẫu,
+STA/Station,P-f2babf100077f3901829,Lô vật tư theo hạng mục,Construction,Text,,DELIVERY,Lô / gói,
+STA/Station,P-b0fc12092c9c42381faf,Hồ sơ bản vẽ theo gói,Design,Text,,DELIVERY,Gói thiết kế,
+STA/Station,P-1f6df3af01b543f1a15a,Công việc sửa chữa theo hư hỏng,Maintenance,Text,,DELIVERY,Công việc,
+STA/Station,P-40f560aa7ac23ac6aaeb,Hồ sơ kiểm tra theo phương pháp áp dụng,Operation,Text,,DELIVERY,Cấu kiện / đại diện,
+STA/Station,P-d8bd45478d8c715d8b56,Tuyến tiếp cận thông thoáng,Operation,Boolean,,RB-DESIGN,Phép đo,
+STA/Station,P-0068b47ac4796af833f0,Phạm vi hồ sơ theo đoạn / hệ,Planning,Text,,DELIVERY,Đoạn / hệ,
+STA/Station,P-7914c8217617b6f9ad2e,Phạm vi phục vụ nhà ga,Planning,Text,,RB-DESIGN,Công trình,
+STA/Station,P-761f125e273bbcbf9961,Công dụng trong kịch bản,Technical,Text,,RB-DESIGN,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+STA/Station,P-38229983e2daff4c7b03,Cấu tạo áp dụng,Technical,Text,,RB-DESIGN,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+STA/Station,P-409a79e9e5b31ad17295,Phân nhóm mẫu theo catalog,Technical,Text,,SCOPE,Mẫu,
+STA/Station,P-bf9aef9159389f8f503d,Sức chứa thiết kế,Technical,Number,người,RB-DESIGN,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+STA/Station,P-2173c63c4c177e7a4277,Kế hoạch nâng cấp theo phạm vi,Upgrade,Text,,DELIVERY,Đoạn / hệ,
+TRK/Anchor,P-bedb0b60be22a6467b5b,Chiều sâu neo kiểm chứng,Construction,Number,mm,RB-TRACK,Phép đo,
+TRK/Anchor,P-c027d657a4668a2ef096,Công việc sửa chữa theo hư hỏng,Maintenance,Text,,DELIVERY,Công việc,
+TRK/Anchor,P-53e79327ed7db8e5f0b2,Dấu hiệu nhấc neo,Operation,Boolean,,NR-TRACK,Phép đo,
+TRK/Anchor,P-bb4fb71ad073d84973e8,Hồ sơ kiểm tra theo phương pháp áp dụng,Operation,Text,,DELIVERY,Cấu kiện / đại diện,
+TRK/Anchor,P-543c3287e38e767bb78f,Bao mô hình lớn nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TRK/Anchor,P-ee9148545cc5c168a76a,Bao mô hình nhỏ nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TRK/Anchor,P-cdf121e6b03c87c34bc4,Bao mô hình theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TRK/Anchor,P-9dc7c69a08b63ea080c4,Bao mô hình theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TRK/Anchor,P-2a4ef575a90ce3123eab,Chiều sâu neo danh nghĩa,Technical,Number,mm,RB-TRACK,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TRK/Anchor,P-5b447ca3b28f188e2540,Công dụng trong kịch bản,Technical,Text,,RB-TRACK,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TRK/Anchor,P-8d835b6a27091b303ecb,Cấu tạo áp dụng,Technical,Text,,RB-TRACK,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TRK/Anchor,P-4b4e10d039d8340e88a2,Nhóm vật liệu thiết kế giả lập,Technical,Text,,RB-TRACK,Mẫu,
+TRK/Anchor,P-db0dd36b2408f99924d5,Phân nhóm mẫu theo catalog,Technical,Text,,SCOPE,Mẫu,
+TRK/Assembly,P-8f0e4f69c0f95f90d5af,Biên bản lắp đặt bộ liên kết,Construction,Text,,RB-TRACK,Cụm,
+TRK/Assembly,P-52b73b82b6e077948967,Lô vật tư theo hạng mục,Construction,Text,,DELIVERY,Lô / gói,
+TRK/Assembly,P-73aa03a472905e4ff8fb,Chuẩn lắp ghép cụm,Technical,Text,,RB-TRACK,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TRK/Assembly,P-437f6aa5e557ff5e9fe5,Công dụng trong kịch bản,Technical,Text,,RB-TRACK,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TRK/Assembly,P-e95f545ad049e5c13f03,Cấu tạo áp dụng,Technical,Text,,RB-TRACK,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TRK/Assembly,P-097d9dea5b4d67a690e2,Phân nhóm mẫu theo catalog,Technical,Text,,SCOPE,Mẫu,
+TRK/BasePlate,P-4ab70f54a5f86f946637,Công việc sửa chữa theo hư hỏng,Maintenance,Text,,DELIVERY,Công việc,
+TRK/BasePlate,P-8c7cf131956e8fc369ac,Bản đế xê dịch,Operation,Boolean,,RB-TRACK,Phép đo,
+TRK/BasePlate,P-364f60246413fe0133ec,Dấu hiệu dịch chuyển bản đế,Operation,Boolean,,NR-TRACK,Kiểm tra,
+TRK/BasePlate,P-2b7b4b6f63214ce423d4,Hồ sơ kiểm tra theo phương pháp áp dụng,Operation,Text,,DELIVERY,Cấu kiện / đại diện,
+TRK/BasePlate,P-ad0ba3312102ca82bb31,Bao mô hình lớn nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TRK/BasePlate,P-4ae9838a2ca85aa55fae,Bao mô hình lớn nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TRK/BasePlate,P-06d30052fb4fcd95d705,Bao mô hình nhỏ nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TRK/BasePlate,P-5b700bdb53145e2f1fcf,Bao mô hình nhỏ nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TRK/BasePlate,P-bd6b52b6544d639d4923,Bao mô hình theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TRK/BasePlate,P-99c1210bd6c5bd07888a,Chiều dày bản đế danh nghĩa,Technical,Number,mm,RB-TRACK,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TRK/BasePlate,P-1e138ac92e9cce3bcc82,Công dụng trong kịch bản,Technical,Text,,RB-TRACK,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TRK/BasePlate,P-c54851f7fdc21575f2ff,Cấu tạo áp dụng,Technical,Text,,RB-TRACK,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TRK/BasePlate,P-39d602f7891b6e71d348,Nhóm vật liệu thiết kế giả lập,Technical,Text,,RB-TRACK,Mẫu,
+TRK/BasePlate,P-a84c34e02c93490f8f56,Phân nhóm mẫu theo catalog,Technical,Text,,SCOPE,Mẫu,
+TRK/Bolt,P-10495c125f29a9422597,Mã quy cách bu lông được phê duyệt,Design,Text,,RB-TRACK,Mẫu,
+TRK/Bolt,P-0cd2eabf39fe25505658,Công việc sửa chữa theo hư hỏng,Maintenance,Text,,DELIVERY,Công việc,
+TRK/Bolt,P-2db3ba84b44bfa9b1f39,Dấu hiệu xoay bu lông,Operation,Boolean,,RB-TRACK,Phép đo,
+TRK/Bolt,P-be6326e17d5576dbfea3,Hồ sơ kiểm tra theo phương pháp áp dụng,Operation,Text,,DELIVERY,Cấu kiện / đại diện,
+TRK/Bolt,P-9f340c581152bed93742,Bao mô hình theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TRK/Bolt,P-f54136ae3052f8d19e3f,Bao mô hình theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TRK/Bolt,P-3f83896196ae528a37ac,Bao mô hình theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TRK/Bolt,P-088a2de3ac08579b2323,Công dụng trong kịch bản,Technical,Text,,RB-TRACK,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TRK/Bolt,P-b42ad0755ae85e8fcaca,Cấu tạo áp dụng,Technical,Text,,RB-TRACK,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TRK/Bolt,P-fb233b7960173152db25,Nhóm vật liệu thiết kế giả lập,Technical,Text,,RB-TRACK,Mẫu,
+TRK/Bolt,P-514dc5841c8ba3320eb3,Phân nhóm mẫu theo catalog,Technical,Text,,SCOPE,Mẫu,
+TRK/Bolt,P-0229d7a1e1c6cfd8e602,Đường kính ren danh nghĩa,Technical,Number,mm,RB-TRACK,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TRK/Fastener,P-8268700eeebae9f062d5,Mã bộ liên kết tương thích,Design,Text,,RB-TRACK,Mẫu,
+TRK/Fastener,P-abb5bbb596a093d1ba93,Công việc sửa chữa theo hư hỏng,Maintenance,Text,,DELIVERY,Công việc,
+TRK/Fastener,P-c2fb7305fdf5d98a302d,Hồ sơ kiểm tra theo phương pháp áp dụng,Operation,Text,,DELIVERY,Cấu kiện / đại diện,
+TRK/Fastener,P-728ec9451cbc2a45ae91,Lỏng hoặc thiếu chi tiết,Operation,Boolean,,NR-TRACK,Phép đo,
+TRK/Fastener,P-e67fb21aa2cef529ccc9,Bao mô hình lớn nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TRK/Fastener,P-ed6a0799e0c461c71646,Bao mô hình lớn nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TRK/Fastener,P-72c36b60105b11b8eebc,Bao mô hình lớn nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TRK/Fastener,P-c6b5dcadd393335c249c,Bao mô hình nhỏ nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TRK/Fastener,P-752b1ac76d5597c7e750,Bao mô hình nhỏ nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TRK/Fastener,P-a5397a20956e4b2f5c62,Bao mô hình nhỏ nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TRK/Fastener,P-003af832ff407df88f11,Công dụng trong kịch bản,Technical,Text,,RB-TRACK,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TRK/Fastener,P-5cd0fb929ed0049ef5f6,Cấu tạo áp dụng,Technical,Text,,RB-TRACK,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TRK/Fastener,P-52eb7f1da2b1f4772391,Lực giữ danh nghĩa,Technical,Number,kN,RB-TRACK,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TRK/Fastener,P-da929c6146d8eef673cf,Nhóm vật liệu thiết kế giả lập,Technical,Text,,RB-TRACK,Mẫu,
+TRK/Fastener,P-bafbed69ca850909ae13,Phân nhóm mẫu theo catalog,Technical,Text,,SCOPE,Mẫu,
+TRK/GuidePlate,P-21b21aa8482e496c9dcc,Công việc sửa chữa theo hư hỏng,Maintenance,Text,,DELIVERY,Công việc,
+TRK/GuidePlate,P-036ae995472b73160e20,Hồ sơ kiểm tra theo phương pháp áp dụng,Operation,Text,,DELIVERY,Cấu kiện / đại diện,
+TRK/GuidePlate,P-b2b8f2cfef879ac76d3c,Mòn mặt dẫn nhìn thấy,Operation,Boolean,,RB-TRACK,Phép đo,
+TRK/GuidePlate,P-0845dcd4a9e20247f6e4,Mòn mặt dẫn tại vị trí tiếp xúc,Operation,Number,mm,NR-TRACK,Phép đo,
+TRK/GuidePlate,P-cf448e407d0b0f503111,Bao mô hình lớn nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TRK/GuidePlate,P-ad02ea46b2a4b56c556f,Bao mô hình lớn nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TRK/GuidePlate,P-c21eb1fd659180ba55fa,Bao mô hình lớn nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TRK/GuidePlate,P-3511d9df7b18f940435a,Bao mô hình nhỏ nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TRK/GuidePlate,P-9069158ac36fa2033fd0,Bao mô hình nhỏ nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TRK/GuidePlate,P-d61f891d87d1c6f7dc6d,Bao mô hình nhỏ nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TRK/GuidePlate,P-9565618987b18085b226,Bề rộng làm việc danh nghĩa,Technical,Number,mm,RB-TRACK,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TRK/GuidePlate,P-fdb83f450e165ebf94c1,Công dụng trong kịch bản,Technical,Text,,RB-TRACK,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TRK/GuidePlate,P-4b6591ffa7eba5b26153,Cấu tạo áp dụng,Technical,Text,,RB-TRACK,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TRK/GuidePlate,P-6475b1444f1822e2e257,Phân nhóm mẫu theo catalog,Technical,Text,,SCOPE,Mẫu,
+TRK/Pad,P-b722d5ae7832e2ce648e,Độ cứng tĩnh danh định tấm đệm,Design,Number,kN/mm,RB-TRACK,Mẫu,
+TRK/Pad,P-41abb24f939fbf41861c,Công việc sửa chữa theo hư hỏng,Maintenance,Text,,DELIVERY,Công việc,
+TRK/Pad,P-43b72d046ead593213e1,Hồ sơ kiểm tra theo phương pháp áp dụng,Operation,Text,,DELIVERY,Cấu kiện / đại diện,
+TRK/Pad,P-a556c9f41c69191cdc61,Tấm đệm lệch khỏi gối,Operation,Boolean,,RB-TRACK,Phép đo,
+TRK/Pad,P-877c0c06b48c94616f0b,Bao mô hình lớn nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TRK/Pad,P-494dc5df7338cf1ae7e4,Bao mô hình lớn nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TRK/Pad,P-994c5fc968ea4a3b0433,Bao mô hình lớn nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TRK/Pad,P-7e6a2a79102f152b718b,Bao mô hình nhỏ nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TRK/Pad,P-73336c1e00908f95ae38,Bao mô hình nhỏ nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TRK/Pad,P-5d276086753fbdeebb29,Bao mô hình nhỏ nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TRK/Pad,P-1aee72a9e3a65dc608de,Công dụng trong kịch bản,Technical,Text,,RB-TRACK,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TRK/Pad,P-3518c0f2fe0e9ebe73b1,Cấu tạo áp dụng,Technical,Text,,RB-TRACK,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TRK/Pad,P-13b7fc44265099366864,Nhóm vật liệu thiết kế giả lập,Technical,Text,,RB-TRACK,Mẫu,
+TRK/Pad,P-c2587591de679f88dafb,Phân nhóm mẫu theo catalog,Technical,Text,,SCOPE,Mẫu,
+TRK/Pad,P-836cf58b4f01f963b7df,Độ cứng tĩnh danh nghĩa,Technical,Number,kN/mm,RB-TRACK,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TRK/Rail,P-0de5c66c08b7422b4176,Lô vật tư theo hạng mục,Construction,Text,,DELIVERY,Lô / gói,
+TRK/Rail,P-4c4091cb1b87d3e91961,Tiết diện ray được duyệt,Design,Text,,RB-TRACK,Mẫu,
+TRK/Rail,P-6839ed5240315dab9978,Công việc sửa chữa theo hư hỏng,Maintenance,Text,,DELIVERY,Công việc,
+TRK/Rail,P-2442da5507d5b4671cce,Hao mòn đứng đầu ray,Operation,Number,mm,NR-TRACK,Phép đo,
+TRK/Rail,P-58aab673963f7d16b817,Hồ sơ kiểm tra theo phương pháp áp dụng,Operation,Text,,DELIVERY,Cấu kiện / đại diện,
+TRK/Rail,P-8bb4bf4bcb878f75afcf,Bao mô hình lớn nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TRK/Rail,P-3be5c50b25e4364d91c0,Bao mô hình lớn nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TRK/Rail,P-0f99ed95db2a9cdf9954,Bao mô hình nhỏ nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TRK/Rail,P-74b048f5ae8a2b782796,Bao mô hình nhỏ nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TRK/Rail,P-4bad316f47f0641bd8fa,Bao mô hình theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TRK/Rail,P-d5260090acf2d94acfa7,Chiều cao tiết diện danh nghĩa,Technical,Number,mm,RB-RAIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TRK/Rail,P-8f8e9726b6989a3a0df1,Chiều dài sản phẩm khi cung ứng,Technical,Number,m,RB-RAIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TRK/Rail,P-cbc089ef31c751b18fb8,Công dụng trong kịch bản,Technical,Text,,RB-RAIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TRK/Rail,P-007e10f0533a25c41986,Cấu tạo áp dụng,Technical,Text,,RB-RAIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TRK/Rail,P-042844f2516ac1e26890,Khối lượng danh nghĩa theo mét,Technical,Number,kg/m,RB-RAIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TRK/Rail,P-98def3439ff7b0f5cdbd,Mác thép ray được duyệt,Technical,Text,,RB-RAIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TRK/Rail,P-4937074ef853b482a3c8,Phân nhóm mẫu theo catalog,Technical,Text,,SCOPE,Mẫu,
+TRK/Rail,P-a4eff24cafce9b173c44,Phương pháp kiểm hao mòn ngang,Technical,Text,,RB-RAIL,Mẫu,
+TRK/Rail,P-50fe1ffc2a6618a60c19,Tiết diện ray thiết kế,Technical,Text,,RB-RAIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TRK/Slab,P-6831f5d8e4bc68302b75,Công việc sửa chữa theo hư hỏng,Maintenance,Text,,DELIVERY,Công việc,
+TRK/Slab,P-721769fd13c83a327650,Dấu hiệu nứt mặt bản,Operation,Boolean,,RB-TRACK,Phép đo,
+TRK/Slab,P-f1bbd19dee3586570ccb,Hồ sơ kiểm tra theo phương pháp áp dụng,Operation,Text,,DELIVERY,Cấu kiện / đại diện,
+TRK/Slab,P-08b59d798e3fc7897356,Mốc theo dõi chuyển vị bản đường,Operation,Text,,NR-TRACK,Kiểm tra,
+TRK/Slab,P-297d91da51ef0da95bfa,Bao mô hình theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TRK/Slab,P-d34627a78b9ba3f974f1,Bao mô hình theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TRK/Slab,P-4c6e38577e7871082ceb,Bao mô hình theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TRK/Slab,P-e7cc12418b1697a23c68,Chiều dày bản danh nghĩa,Technical,Text,,RB-TRACK,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TRK/Slab,P-ad8c4ffe6438ca437acc,Công dụng trong kịch bản,Technical,Text,,RB-TRACK,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TRK/Slab,P-68d45f4569f7b31b1777,Cấu tạo áp dụng,Technical,Text,,RB-TRACK,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TRK/Slab,P-2ad8a88dc424e0d1a69f,Nhóm vật liệu thiết kế giả lập,Technical,Text,,RB-TRACK,Mẫu,
+TRK/Slab,P-b870e0d5aefc43c1cab2,Phân nhóm mẫu theo catalog,Technical,Text,,SCOPE,Mẫu,
+TRK/Sleeper,P-5b5ee057207d5b7a1c21,Công việc sửa chữa theo hư hỏng,Maintenance,Text,,DELIVERY,Công việc,
+TRK/Sleeper,P-420f62bc7067307ac6aa,Bề rộng nứt vùng gối,Operation,Number,mm,RB-TRACK,Phép đo,
+TRK/Sleeper,P-3b6a6af897c5857bb7dd,Bề rộng vết nứt tại gối ray,Operation,Number,mm,RB-TRACK,Phép đo,
+TRK/Sleeper,P-9a6b9b515321214c0764,Hồ sơ kiểm tra theo phương pháp áp dụng,Operation,Text,,DELIVERY,Cấu kiện / đại diện,
+TRK/Sleeper,P-8b593b3821bb8824f006,Bao mô hình lớn nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TRK/Sleeper,P-d675a328ef91a0d51a04,Bao mô hình nhỏ nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TRK/Sleeper,P-bbb52bd71bdf3501ab88,Bao mô hình theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TRK/Sleeper,P-cf2cf3d1938bf816fdae,Bao mô hình theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TRK/Sleeper,P-249850e49ba4f9607910,Công dụng trong kịch bản,Technical,Text,,RB-TRACK,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TRK/Sleeper,P-d0191bdfc6bc68a92ed5,Cấu tạo áp dụng,Technical,Text,,RB-TRACK,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TRK/Sleeper,P-0692d9847e94bd0c6943,Mô đun bố trí tà vẹt theo hồ sơ,Technical,Text,,RB-TRACK,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TRK/Sleeper,P-3242b64973b8a31ecd85,Nhóm vật liệu thiết kế giả lập,Technical,Text,,RB-TRACK,Mẫu,
+TRK/Sleeper,P-1550de6c91cc3e37e8f1,Phân nhóm mẫu theo catalog,Technical,Text,,SCOPE,Mẫu,
+TRK/SteelDetail,P-a4ea9d361212f7dcb577,Vai trò chi tiết theo bản vẽ lắp,Design,Text,,RB-TRACK,Mẫu,
+TRK/SteelDetail,P-9d21cb8c480192d5351e,Công việc sửa chữa theo hư hỏng,Maintenance,Text,,DELIVERY,Công việc,
+TRK/SteelDetail,P-8c719aefb70948b48e43,Hồ sơ kiểm tra theo phương pháp áp dụng,Operation,Text,,DELIVERY,Cấu kiện / đại diện,
+TRK/SteelDetail,P-6b48a6366a2649f6b34b,Ăn mòn bề mặt chi tiết,Operation,Boolean,,RB-TRACK,Phép đo,
+TRK/SteelDetail,P-ba8d3314f44a73be4e23,Bao mô hình lớn nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TRK/SteelDetail,P-f86a8ea020410ac27de2,Bao mô hình lớn nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TRK/SteelDetail,P-228d024de81023156a31,Bao mô hình lớn nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TRK/SteelDetail,P-e6ebf9549780655695af,Bao mô hình nhỏ nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TRK/SteelDetail,P-33d4a792b4d9f090420f,Bao mô hình nhỏ nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TRK/SteelDetail,P-802c14edb7488200b9c9,Bao mô hình nhỏ nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TRK/SteelDetail,P-974692e1e43ef7f84baa,Công dụng trong kịch bản,Technical,Text,,RB-TRACK,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TRK/SteelDetail,P-3e9a2125923eda6b1ecb,Cấu tạo áp dụng,Technical,Text,,RB-TRACK,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TRK/SteelDetail,P-a985508ac4f0e0355ac3,Mã quy cách chi tiết,Technical,Text,,RB-TRACK,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TRK/SteelDetail,P-21055722f35355a1bf02,Nhóm vật liệu thiết kế giả lập,Technical,Text,,RB-TRACK,Mẫu,
+TRK/SteelDetail,P-d0e8ea06ada38bd576e2,Phân nhóm mẫu theo catalog,Technical,Text,,SCOPE,Mẫu,
+TRK/Support,P-70ab5b73ca6d13535b3f,Công việc sửa chữa theo hư hỏng,Maintenance,Text,,DELIVERY,Công việc,
+TRK/Support,P-7ffb20b8e769bc0adeec,Dấu hiệu mất tiếp xúc tại vị trí đỡ,Operation,Boolean,,NR-TRACK,Kiểm tra,
+TRK/Support,P-d0dbfc0b3daa9e43577b,Hồ sơ kiểm tra theo phương pháp áp dụng,Operation,Text,,DELIVERY,Cấu kiện / đại diện,
+TRK/Support,P-f33942c7bcd0a7d1d3d0,Khe bất thường tại mặt đỡ,Operation,Boolean,,RB-TRACK,Phép đo,
+TRK/Support,P-894e1a91bf09b677aece,Bao mô hình lớn nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TRK/Support,P-c6f09ff54eafb5c81055,Bao mô hình lớn nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TRK/Support,P-8cc97e02d88619af038c,Bao mô hình lớn nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TRK/Support,P-9159793fda9c131e3c10,Bao mô hình nhỏ nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TRK/Support,P-9c524eae725821f61619,Bao mô hình nhỏ nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TRK/Support,P-1cb417f18d2ae7f5e528,Bao mô hình nhỏ nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TRK/Support,P-d0e9b2f9b23819b10726,Cao độ tựa danh nghĩa,Technical,Number,mm,RB-TRACK,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TRK/Support,P-672ed162a666e8dbd18f,Công dụng trong kịch bản,Technical,Text,,RB-TRACK,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TRK/Support,P-9cabaf044c3dbecfaaa0,Cấu tạo áp dụng,Technical,Text,,RB-TRACK,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TRK/Support,P-ee9886694880b041bced,Phân nhóm mẫu theo catalog,Technical,Text,,SCOPE,Mẫu,
+TRK/System,P-0bee48bd2883a06a2cfa,Hồ sơ bản vẽ theo gói,Design,Text,,DELIVERY,Gói thiết kế,
+TRK/System,P-6104f4c83dfc03e1a387,Khổ ray danh định,Design,Number,mm,RB-TRACK,Hệ thống,
+TRK/System,P-1572db79a1acde3b2e57,Phạm vi hồ sơ theo đoạn / hệ,Planning,Text,,DELIVERY,Đoạn / hệ,
+TRK/System,P-1016b053efd40eeb7ffc,Công dụng trong kịch bản,Technical,Text,,RB-RAIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TRK/System,P-1b4b60ac28cfb718d898,Cấu tạo áp dụng,Technical,Text,,RB-RAIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TRK/System,P-87877e07e085da598e5e,Khổ ray danh nghĩa,Technical,Number,mm,RB-RAIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TRK/System,P-6feea5f735c01236a25d,Phân nhóm mẫu theo catalog,Technical,Text,,SCOPE,Mẫu,
+TRK/System,P-1cdd2127ff1757a70dce,Kế hoạch nâng cấp theo phạm vi,Upgrade,Text,,DELIVERY,Đoạn / hệ,
+TRK/TrackSegment,P-1610c4a997cdd8221a2f,Vị trí đo sai lệch hình học đường,Operation,Text,,NR-TRACK,Kiểm tra,
+TRK/TrackSegment,P-c2c08b44b8f976b7a73b,Bán kính đường cong thiết kế,Technical,Number,m,RB-TRACK,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TRK/TrackSegment,P-a35734ddccc177e5c6e0,Công dụng trong kịch bản,Technical,Text,,RB-TRACK,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TRK/TrackSegment,P-f7a7c94f1fd62129af4a,Cấu tạo áp dụng,Technical,Text,,RB-TRACK,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TRK/TrackSegment,P-444cc5da62fb8fbcbc0d,Phân nhóm mẫu theo catalog,Technical,Text,,SCOPE,Mẫu,
+TRK/Washer,P-a7badedf190fe3d7c5c2,Công việc sửa chữa theo hư hỏng,Maintenance,Text,,DELIVERY,Công việc,
+TRK/Washer,P-557b0abab3c70c7fb3b8,Hồ sơ kiểm tra theo phương pháp áp dụng,Operation,Text,,DELIVERY,Cấu kiện / đại diện,
+TRK/Washer,P-119e0d91f9c35c3046cf,Tình trạng biến dạng vòng đệm,Operation,Text,,NR-TRACK,Kiểm tra,
+TRK/Washer,P-7f2d27a1395a617f485c,Vòng đệm biến dạng thấy được,Operation,Boolean,,RB-TRACK,Phép đo,
+TRK/Washer,P-4e2672624dbb3f4f5a1e,Bao mô hình theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TRK/Washer,P-8cfe6811863f9c8743ba,Bao mô hình theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TRK/Washer,P-647d386421f925f0d394,Bao mô hình theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TRK/Washer,P-d23b7404815ae4419b56,Công dụng trong kịch bản,Technical,Text,,RB-TRACK,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TRK/Washer,P-d3b597bc707e194aac08,Cấu tạo áp dụng,Technical,Text,,RB-TRACK,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TRK/Washer,P-fca9d962ae7157bc33b0,Nhóm vật liệu thiết kế giả lập,Technical,Text,,RB-TRACK,Mẫu,
+TRK/Washer,P-a78f22b3e00bfb96d093,Phân nhóm mẫu theo catalog,Technical,Text,,SCOPE,Mẫu,
+TRK/Washer,P-79cdb5dab866e422244c,Đường kính lỗ danh nghĩa,Technical,Number,mm,RB-TRACK,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TUN/Assembly,P-7336be56ecdf360a0f51,Lô vật tư theo hạng mục,Construction,Text,,DELIVERY,Lô / gói,
+TUN/Assembly,P-03d2416f39b284f71c4a,Mã vòng lắp đặt ghi trong hoàn công,Construction,Text,,RB-CIVIL,Cụm,
+TUN/Assembly,P-ad394cbcf0f16432b846,Bước vòng hầm theo bản vẽ,Technical,Number,mm,RB-CIVIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TUN/Assembly,P-d951852acd75d5aab0b0,Công dụng trong kịch bản,Technical,Text,,RB-CIVIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TUN/Assembly,P-302b5c2c44953272b414,Cấu tạo áp dụng,Technical,Text,,RB-CIVIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TUN/Assembly,P-288528502c1ed6a583dc,Phân nhóm mẫu theo catalog,Technical,Text,,SCOPE,Mẫu,
+TUN/Facility,P-cc24c348a9062213f501,Hồ sơ bản vẽ theo gói,Design,Text,,DELIVERY,Gói thiết kế,
+TUN/Facility,P-8cba2730b781a0225304,Giới hạn quản lý công trình hầm,Planning,Text,,RB-CIVIL,Công trình,
+TUN/Facility,P-b69bd7366b57469b8bbe,Phạm vi hồ sơ theo đoạn / hệ,Planning,Text,,DELIVERY,Đoạn / hệ,
+TUN/Facility,P-dfa71680d5bad4e4fd63,Công dụng trong kịch bản,Technical,Text,,RB-CIVIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TUN/Facility,P-7797aca7687a27e47de7,Cấu tạo áp dụng,Technical,Text,,RB-CIVIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TUN/Facility,P-7ec74c21687469cc8628,Phân nhóm mẫu theo catalog,Technical,Text,,SCOPE,Mẫu,
+TUN/Facility,P-4929adec6e25bbfcfe5f,Phạm vi chống thấm thiết kế,Technical,Text,,RB-CIVIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TUN/Facility,P-0b557b05267a59e0ca82,Kế hoạch nâng cấp theo phạm vi,Upgrade,Text,,DELIVERY,Đoạn / hệ,
+TUN/Invert,P-1c127aa10fa0b0f3d4f7,Công việc sửa chữa theo hư hỏng,Maintenance,Text,,DELIVERY,Công việc,
+TUN/Invert,P-0c711ece2e8f3a32f2dc,Hồ sơ kiểm tra theo phương pháp áp dụng,Operation,Text,,DELIVERY,Cấu kiện / đại diện,
+TUN/Invert,P-9604f923259acb0a32d0,Vị trí xuất hiện đọng nước phần đáy hầm,Operation,Text,,RB-CIVIL,Kiểm tra,
+TUN/Invert,P-ef2e8b60ccbb27475838,Đọng nước tại mặt quan sát,Operation,Boolean,,RB-CIVIL,Phép đo,
+TUN/Invert,P-65fc29baf95282a6c985,Bao mô hình lớn nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TUN/Invert,P-d877b46f748a71303dae,Bao mô hình lớn nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TUN/Invert,P-18bf86777bca386e9778,Bao mô hình lớn nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TUN/Invert,P-7dc077b6e6a2f1f6a3cb,Bao mô hình nhỏ nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TUN/Invert,P-3983aaaad1ea1f300b7e,Bao mô hình nhỏ nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TUN/Invert,P-ac148711712da96f4655,Bao mô hình nhỏ nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TUN/Invert,P-62b1c414b9e1eedc992f,Công dụng trong kịch bản,Technical,Text,,RB-CIVIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TUN/Invert,P-add1afefe20cf02833bd,Cấu tạo áp dụng,Technical,Text,,RB-CIVIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TUN/Invert,P-202eac0ae60a7f67a124,Phân nhóm mẫu theo catalog,Technical,Text,,SCOPE,Mẫu,
+TUN/Invert,P-1030e683ffe5130b7622,Độ dốc thoát đáy thiết kế,Technical,Number,%,RB-CIVIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TUN/Lining,P-9cc22eebeae8156c2e2c,Lô vật tư theo hạng mục,Construction,Text,,DELIVERY,Lô / gói,
+TUN/Lining,P-1208c41a7cfa96b1eaec,Công việc sửa chữa theo hư hỏng,Maintenance,Text,,DELIVERY,Công việc,
+TUN/Lining,P-5b8c47e50e5b5bd2e20f,Hồ sơ kiểm tra theo phương pháp áp dụng,Operation,Text,,DELIVERY,Cấu kiện / đại diện,
+TUN/Lining,P-655f7d21361558c7d82e,Vùng thấm quan sát được,Operation,Boolean,,RB-CIVIL,Phép đo,
+TUN/Lining,P-fec51d8cf6283377a361,Vị trí nước thấm tại mạch nối,Operation,Text,,RB-CIVIL,Kiểm tra,
+TUN/Lining,P-4d1839650302120a6d3d,Bao mô hình lớn nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TUN/Lining,P-4aa4e3d8561a5967931e,Bao mô hình lớn nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TUN/Lining,P-cfe88bf0909855f279da,Bao mô hình lớn nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TUN/Lining,P-d3ffe508cf6d857d2726,Bao mô hình nhỏ nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TUN/Lining,P-12ece623deec6dd25888,Bao mô hình nhỏ nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TUN/Lining,P-f2246a3bda6fe7d05d87,Bao mô hình nhỏ nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TUN/Lining,P-3f7e09f6d75c8d8e4410,Bề dày vỏ danh nghĩa,Technical,Number,mm,RB-CIVIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TUN/Lining,P-8f3022ee4d1c50c76f7a,Công dụng trong kịch bản,Technical,Text,,RB-CIVIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TUN/Lining,P-e9cc4c470c9c16ef30dc,Cấu tạo áp dụng,Technical,Text,,RB-CIVIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TUN/Lining,P-dbc24ff4323a2b62f0b7,Nhóm vật liệu thiết kế giả lập,Technical,Text,,RB-CIVIL,Mẫu,
+TUN/Lining,P-88a7a98975944ba22ccf,Phân nhóm mẫu theo catalog,Technical,Text,,SCOPE,Mẫu,
+TUN/Portal,P-02cb74beb975edd7edc6,Công việc sửa chữa theo hư hỏng,Maintenance,Text,,DELIVERY,Công việc,
+TUN/Portal,P-736df65ad89a0a1b11f8,Dấu hiệu hư hại quanh cửa hầm,Operation,Text,,RB-CIVIL,Kiểm tra,
+TUN/Portal,P-1ff8255bf599a40b0bac,Hồ sơ kiểm tra theo phương pháp áp dụng,Operation,Text,,DELIVERY,Cấu kiện / đại diện,
+TUN/Portal,P-301863892479769ff2b1,Nứt hoặc bong tại cửa hầm,Operation,Boolean,,RB-CIVIL,Phép đo,
+TUN/Portal,P-4162e69044db75531529,Bao mô hình lớn nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TUN/Portal,P-3749593915df888e8fb7,Bao mô hình lớn nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TUN/Portal,P-aa8f57bea8f8b0e38d7e,Bao mô hình lớn nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TUN/Portal,P-2636c1b85cffe8c404d1,Bao mô hình nhỏ nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TUN/Portal,P-6a89376307101c81730b,Bao mô hình nhỏ nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TUN/Portal,P-461698990e5815d164fb,Bao mô hình nhỏ nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TUN/Portal,P-e0b292e722f6346fb23f,Công dụng trong kịch bản,Technical,Text,,RB-CIVIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TUN/Portal,P-221367ad54679cff06c8,Cấu tạo áp dụng,Technical,Text,,RB-CIVIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TUN/Portal,P-0303341dcca66ff893d8,Hình thức kết cấu cửa theo hồ sơ,Technical,Text,,RB-CIVIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TUN/Portal,P-852ba0a5de3c7ddce6c9,Nhóm vật liệu thiết kế giả lập,Technical,Text,,RB-CIVIL,Mẫu,
+TUN/Portal,P-6346c55e49b0556b123c,Phân nhóm mẫu theo catalog,Technical,Text,,SCOPE,Mẫu,
+TUN/System,P-92471c2c561513fba7e3,Hồ sơ bản vẽ theo gói,Design,Text,,DELIVERY,Gói thiết kế,
+TUN/System,P-c4e995cf027f04669e71,Tham chiếu bản vẽ giải pháp hệ hầm,Design,Text,,RB-CIVIL,Hệ thống,
+TUN/System,P-6d39196d08fc496abf7c,Phạm vi hồ sơ theo đoạn / hệ,Planning,Text,,DELIVERY,Đoạn / hệ,
+TUN/System,P-8ab5027f5473e5b5a1bb,Công dụng trong kịch bản,Technical,Text,,RB-CIVIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TUN/System,P-d7ad86369cbd56d94dfd,Cấu tạo áp dụng,Technical,Text,,RB-CIVIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TUN/System,P-45fc7e2cc6e58ee46c52,Phân nhóm mẫu theo catalog,Technical,Text,,SCOPE,Mẫu,
+TUN/System,P-05bcd0b3903199e83a4e,Phương thức theo dõi thấm,Technical,Text,,RB-CIVIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TUN/System,P-998d5ea9e92295d9aa9a,Kế hoạch nâng cấp theo phạm vi,Upgrade,Text,,DELIVERY,Đoạn / hệ,
+TUN/TunnelAccessory,P-d83bf4bc671703c2a1db,Công dụng chi tiết theo bản vẽ hầm,Design,Text,,RB-CIVIL,Mẫu,
+TUN/TunnelAccessory,P-ed48aafd1e232d7e1678,Công việc sửa chữa theo hư hỏng,Maintenance,Text,,DELIVERY,Công việc,
+TUN/TunnelAccessory,P-9306c70fc955e0252757,Chi tiết không còn đúng vị trí catalog,Operation,Boolean,,RB-CIVIL,Phép đo,
+TUN/TunnelAccessory,P-2ade785596a66b4906f2,Hồ sơ kiểm tra theo phương pháp áp dụng,Operation,Text,,DELIVERY,Cấu kiện / đại diện,
+TUN/TunnelAccessory,P-4b30ce3c63189af5e750,Bao mô hình lớn nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TUN/TunnelAccessory,P-7c184712e5f7209b80f0,Bao mô hình lớn nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TUN/TunnelAccessory,P-2e127da0244b6fe9c2d0,Bao mô hình lớn nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TUN/TunnelAccessory,P-cbac4dcb8ebd201cfb8d,Bao mô hình nhỏ nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TUN/TunnelAccessory,P-ec6ac4aaa62fa6017e4f,Bao mô hình nhỏ nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TUN/TunnelAccessory,P-9e350b53b108369adc9a,Bao mô hình nhỏ nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TUN/TunnelAccessory,P-01a98d03c177bce2b68f,Công dụng trong kịch bản,Technical,Text,,RB-CIVIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TUN/TunnelAccessory,P-a7196032f308759d5bb1,Cấu tạo áp dụng,Technical,Text,,RB-CIVIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TUN/TunnelAccessory,P-7499bed68bb92d44a966,Phân nhóm mẫu theo catalog,Technical,Text,,SCOPE,Mẫu,
+TUN/TunnelAccessory,P-10984cf19dfced791946,Quy cách chi tiết theo chức năng,Technical,Text,,RB-CIVIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TUN/TunnelBolt,P-6b68aab60c007f212d79,Công việc sửa chữa theo hư hỏng,Maintenance,Text,,DELIVERY,Công việc,
+TUN/TunnelBolt,P-cd66e4b7ec5b7862ba8d,Hồ sơ kiểm tra theo phương pháp áp dụng,Operation,Text,,DELIVERY,Cấu kiện / đại diện,
+TUN/TunnelBolt,P-a92481df4be92923707a,Liên kết nhìn thấy bị lỏng,Operation,Boolean,,RB-CIVIL,Phép đo,
+TUN/TunnelBolt,P-220b4d23e2f88faed646,Mất hoặc lỏng liên kết vỏ hầm,Operation,Boolean,,RB-CIVIL,Kiểm tra,
+TUN/TunnelBolt,P-1b24a24a31d6167b250d,Bao mô hình lớn nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TUN/TunnelBolt,P-a9afbbadca770967ead6,Bao mô hình lớn nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TUN/TunnelBolt,P-6d60b63c5526419b2da7,Bao mô hình lớn nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TUN/TunnelBolt,P-f8f244933183e3a22784,Bao mô hình nhỏ nhất theo X,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TUN/TunnelBolt,P-1d355bd45c1b2a755958,Bao mô hình nhỏ nhất theo Y,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TUN/TunnelBolt,P-b8c6c06c58f3eab6a032,Bao mô hình nhỏ nhất theo Z,Technical,Number,mm,CP01 GeometryMeasurements,Mẫu,
+TUN/TunnelBolt,P-2b1ec139a8ceb06ccc25,Công dụng trong kịch bản,Technical,Text,,RB-CIVIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TUN/TunnelBolt,P-04d029f05207e8c2a5b2,Cấu tạo áp dụng,Technical,Text,,RB-CIVIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.
+TUN/TunnelBolt,P-6a0278db1ef10b667665,Nhóm vật liệu thiết kế giả lập,Technical,Text,,RB-CIVIL,Mẫu,
+TUN/TunnelBolt,P-e0c69d8d00a8856211fc,Phân nhóm mẫu theo catalog,Technical,Text,,SCOPE,Mẫu,
+TUN/TunnelBolt,P-1d49a58111bb571c654b,Đường kính thân danh nghĩa,Technical,Number,mm,RB-CIVIL,Mẫu,Mục đích và quy cách mẫu cần đọc trước khi đánh giá khả năng áp dụng.

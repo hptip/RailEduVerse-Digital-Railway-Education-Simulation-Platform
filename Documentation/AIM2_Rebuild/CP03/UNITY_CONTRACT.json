@@ -1,0 +1,16 @@
+{
+  "output": null,
+  "diagnostics": [],
+  "success": true,
+  "result": {
+    "work": "PLAN:fa211d93badbd49e082b1c5b01874cbe:2026-11-27",
+    "workState": "Completed",
+    "cde": "D06-TRK:COST:3",
+    "cdeState": "Published",
+    "cdeInvalidDateBlocked": true,
+    "staleBlocked": true,
+    "selection": "Z021-TL-S001-B010-C002",
+    "highlight": 1,
+    "status": "Đã cập nhật phiếu."
+  }
+}

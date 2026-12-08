@@ -1,0 +1,94 @@
+[
+  {
+    "scene": "Classroom",
+    "asset": "YTHL-D06-TRK-TL-RAI-000020",
+    "stage": 0,
+    "done": false,
+    "method": "EventSystem screen-coordinate raycast and pointer click; search text injected",
+    "evidence": [
+      {
+        "control": "Cột hiển thị",
+        "x": 1258.81543,
+        "y": 838.879761
+      }
+    ]
+  },
+  {
+    "scene": "Classroom",
+    "asset": "YTHL-D06-TRK-TL-RAI-000020",
+    "stage": 1,
+    "done": false,
+    "method": "EventSystem screen-coordinate raycast and pointer click; search text injected",
+    "evidence": [
+      {
+        "control": "Danh mục tài sản",
+        "x": 1694.4,
+        "y": 1022.76
+      }
+    ]
+  },
+  {
+    "scene": "Classroom",
+    "asset": "YTHL-D06-TRK-TL-RAI-000020",
+    "stage": 2,
+    "done": false,
+    "method": "EventSystem screen-coordinate raycast and pointer click; search text injected",
+    "evidence": [
+      {
+        "control": "Tài sản YTHL-D06-TRK-TL-RAI-000020",
+        "x": 956.541138,
+        "y": 579.384338
+      }
+    ]
+  },
+  {
+    "scene": "Classroom",
+    "asset": "YTHL-D06-TRK-TL-RAI-000020",
+    "stage": 3,
+    "done": false,
+    "method": "EventSystem screen-coordinate raycast and pointer click; search text injected",
+    "evidence": [
+      {
+        "control": "Chọn kết quả lọc",
+        "x": 1026.96008,
+        "y": 779.2076
+      }
+    ]
+  },
+  {
+    "scene": "Classroom",
+    "asset": "YTHL-D06-TRK-TL-RAI-000020",
+    "stage": 4,
+    "done": false,
+    "method": "EventSystem screen-coordinate raycast and pointer click; search text injected",
+    "evidence": [
+      {
+        "control": "Nhật ký",
+        "x": 606.72,
+        "y": 932.58
+      }
+    ]
+  },
+  {
+    "scene": "Classroom",
+    "asset": "YTHL-D06-TRK-TL-RAI-000020",
+    "stage": 5,
+    "done": false,
+    "method": "EventSystem screen-coordinate raycast and pointer click; search text injected",
+    "evidence": [
+      {
+        "control": "Bảo trì",
+        "x": 914.0159,
+        "y": 732.6396
+      }
+    ]
+  },
+  {
+    "scene": "Classroom",
+    "asset": "YTHL-D06-TRK-TL-RAI-000020",
+    "stage": 6,
+    "done": true,
+    "method": "EventSystem screen-coordinate raycast and pointer click; search text injected",
+    "evidence": []
+  }
+]

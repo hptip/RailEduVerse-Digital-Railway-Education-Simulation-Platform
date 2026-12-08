@@ -80,3 +80,5 @@ crashlytics-build.properties
 Backend/*.db
 Backend/__pycache__/
 Backend/venv/
+
+.agents/

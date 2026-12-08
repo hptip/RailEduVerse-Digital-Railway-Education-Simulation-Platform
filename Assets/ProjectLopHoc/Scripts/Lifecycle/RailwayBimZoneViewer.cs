@@ -260,6 +260,7 @@ public sealed class RailwayBimZoneViewer : MonoBehaviour
             {
                 entry.Value.SetActive(false);
                 entry.Value.transform.SetParent(transform, false);
+                controller.BindUnifiedZone(entry.Key, entry.Value);
                 loaded.Add(entry.Key, entry.Value);
             }
             Commit(target, wanted, requestedFocus);

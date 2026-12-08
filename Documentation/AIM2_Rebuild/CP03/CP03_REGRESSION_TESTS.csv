@@ -1,0 +1,5 @@
+﻿Case,Test,Before,After,Evidence
+RV01,test_RV01_negative_absolute_wear,FAIL,PASS,RV_BEFORE.txt | RV_AFTER.txt
+RV02,test_RV02_backdated_history_preserves_current,FAIL,PASS,RV_BEFORE.txt | RV_AFTER.txt
+RV03,test_RV03_future_work_assignment,FAIL,PASS,RV_BEFORE.txt | RV_AFTER.txt
+RV04,test_RV04_non_date_cde,FAIL,PASS,RV_BEFORE.txt | RV_AFTER.txt

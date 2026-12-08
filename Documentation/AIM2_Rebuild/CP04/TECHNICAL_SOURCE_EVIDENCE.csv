@@ -1,0 +1,8 @@
+Id,Publisher,Document,Location,URL,AppliedAs
+AM-RAIL,ArcelorMittal,Transport Rail catalogue,Flat Bottom Rails p6 and Mechanical properties p9,https://rails.arcelormittal.com/wp-content/uploads/2023/10/ArcelorMittal-Transport-Rails-EN.pdf,Profile geometry mass and grade reference
+RB-TPS,RB Rail AS,RBDG-MAN-018-0103,p11 §3.1 System Configuration,https://railbaltica.org/wp-content/uploads/2025/07/RBDG-MAN-018-0103_DG_RailwayEnergyPart1-TractionPowerSystem.pdf#page=11,Single simulated traction configuration
+RB-OCL,RB Rail AS,RBDG-MAN-019-0104,p8 functional requirements and p14 supports,https://www.railbaltica.org/wp-content/uploads/2025/05/RBDG-MAN-019-0104_DG_RailwayEnergyPart2-OverheadContactLineSystem.pdf#page=8,Reference for suspension and components
+RB-CIVIL,RB Rail AS,RBDG-MAN-017-0114,Substructure Part 3,https://www.railbaltica.org/wp-content/uploads/2026/05/RBDG-MAN-017-0114_RailwaySubstructurePart3-BridgesOverpassesTunnelsAndSimilarStructures.pdf,Bridge and tunnel inspection assumptions
+RB-TRACK,RB Rail AS,RBDG-MAN-014-0108,Railway Superstructure,https://railbaltica.org/wp-content/uploads/2025/07/RBDG-MAN-014-0108_RailwaySuperstructure-Track.pdf,Track assembly and support interface
+RB-DESIGN,RB Rail AS,Design Guidelines catalogue,RBDG-MAN-015 and RBDG-MAN-026,https://www.railbaltica.org/documentation/,Scope for civil and station assumptions
+NR-DRAIN,Network Rail,Flooding and drainage,Drainage maintenance,https://www.networkrail.co.uk/rail-travel/delays-explained/flooding/,Inspection context

@@ -1,0 +1,43 @@
+﻿Method,Label,Diagnosis
+BRG/IfcBeam,Chênh cao theo dõi ở dầm,So sánh mốc cao độ cùng điều kiện tải trong kịch bản
+BRG/IfcColumn,Dấu hiệu nứt trụ,Quan sát mặt trụ theo mốc ảnh
+BRG/IfcCovering,Bong lớp phủ,Chụp và đánh dấu rìa vùng bong
+BRG/IfcEarthworksFill,Xói phần đắp,Quan sát phần đắp lộ và các đường dòng
+BRG/IfcFooting,Bất thường mốc móng,Đọc mốc theo dõi được gắn cho móng trong bài tập
+BRG/IfcPavement,Bong mặt đường công trình,Quan sát đường công trình theo dải kiểm
+BRG/IfcPile,Bất thường tại mốc theo dõi cọc,Kiểm hồ sơ theo dõi cọc và mốc đo tương ứng
+BRG/IfcPipeSegment,Cản dòng tại đầu ống,Quan sát đầu ống thuộc phạm vi hồ sơ
+BRG/IfcSlab,Thấm mặt bản cầu,Quan sát mặt bản và đường rò theo mốc
+BRG/IfcWall,Thấm tại tường,Quan sát vệt nước và khe nối tường
+OCL/Clamp,Kẹp lệch mốc,So dấu mốc kẹp trong hồ sơ kiểm tra
+OCL/Contact,Sai lệch vị trí dây tiếp xúc,So với mốc kịch bản tại vị trí kiểm
+OCL/Dropper,Dây treo không đúng hình thế,Quan sát hình tuyến dây treo trong cùng nhịp
+OCL/Foundation,Xói quanh móng cột,Quan sát vùng đất tiếp giáp bệ
+OCL/Insulator,Nứt bề mặt cách điện,Kiểm tra ảnh bề mặt theo cụm treo
+OCL/Mast,Dịch mốc chân cột,Quan sát chân cột và các dấu mốc lắp đặt
+OCL/Messenger,Hư hại tao dây chịu lực,Kiểm ảnh dây chịu lực theo đoạn quan sát
+OCL/OclAccessory,Phụ kiện lệch vị trí,Đối chiếu phụ kiện và cụm treo từ danh mục
+SBG/CableDuct,Hư hỏng rãnh cáp,Quan sát phần rãnh cáp có thể tiếp cận
+SBG/Drain,Tắc rãnh do vật cản,Quan sát lòng rãnh và vật cản tại mốc
+SBG/FormationAccessory,Lệch chi tiết nền,Đối chiếu chi tiết với mặt cắt tại phạm vi nền
+SBG/Slope,Xói cục bộ mái,Kiểm tra dấu xói theo mặt cắt mái
+SBG/SubgradeLayer,Dấu hiệu lún lớp nền,Đọc mốc được khai báo cho lớp nền
+SBG/Wall,Nghiêng tường chắn cần kiểm,Quan sát mốc và mặt tường chắn
+STA/Station,Vật cản tuyến tiếp cận,Quan sát tuyến tiếp cận của phạm vi nhà ga
+TRK/Anchor,Neo trồi khỏi vị trí,Quan sát chỗ tiếp giáp neo và vật đỡ
+TRK/BasePlate,Xê dịch bản đế,So dấu mốc bản đế và gối
+TRK/Bolt,Dấu chuẩn bu lông lệch,Quan sát dấu làm chuẩn giữa bu lông và đế
+TRK/Fastener,Liên kết lỏng,Quan sát cụm liên kết và đối chiếu bản vẽ lắp
+TRK/GuidePlate,Mòn mặt dẫn,Quan sát mặt dẫn tiếp giáp chân ray
+TRK/Pad,Tấm đệm trượt,Quan sát biên tấm đệm tại gối
+TRK/Rail,Mòn cục bộ đầu ray,Đo so sánh mặt cắt tại mốc bằng dưỡng biên dạng
+TRK/Slab,Nứt mặt bản đường,Quan sát mặt bản theo sơ đồ vị trí
+TRK/Sleeper,Nứt vùng gối ray,Đo vết nứt tại vùng gối có ảnh theo mốc
+TRK/SteelDetail,Ăn mòn chi tiết kim loại,Đối chiếu chi tiết theo bản vẽ trước khi quan sát
+TRK/Support,Mất tiếp xúc mặt đỡ,Quan sát mặt đỡ theo trục gối
+TRK/Washer,Biến dạng vòng đệm,Quan sát vòng đệm và vùng kẹp
+TUN/Invert,Đọng nước cục bộ,Quan sát mặt đáy và hướng thoát nước
+TUN/Lining,Thấm nước tại mạch nối,Quan sát vòng hầm và ghi vị trí tương đối với mạch nối
+TUN/Portal,Bong hoặc nứt cửa hầm,Quan sát các mặt tiếp cận được của cửa hầm
+TUN/TunnelAccessory,Xê dịch chi tiết hầm,So vị trí quan sát với cụm và bản vẽ lắp
+TUN/TunnelBolt,Liên kết vòng hầm lỏng,Quan sát đầu liên kết và dấu chuẩn tại vòng hầm

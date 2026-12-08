@@ -1,0 +1,22 @@
+{
+  "newRows": [
+    [
+      "PLAN-f97c764d2bbf4bb38452157256bd517d:2026-11-26",
+      "fa211d93badbd49e082b1c5b01874cbe",
+      "2026-11-26",
+      0.4,
+      "HISTORY3",
+      "Pending"
+    ],
+    [
+      "HORIZONTAL:fa211d93badbd49e082b1c5b01874cbe:2026-11-27",
+      "fa211d93badbd49e082b1c5b01874cbe",
+      "2026-11-27",
+      0.5,
+      "HISTORY3",
+      "Pending"
+    ]
+  ],
+  "protectedTablesMatch": true,
+  "foreignKeyErrors": 0
+}

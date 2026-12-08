@@ -1,0 +1,564 @@
+{
+  "database": "Temp\\AIM2_Handoff_PlayProbe.sqlite",
+  "sha256": "5fdba431350d2e6fe2d0cd4b79595a4e2cc42b1682299a35cb3f833feba3510b",
+  "registry": "3c86e8690a59eabb2ad5512f4d15007e2c7e304ea976b5885f19c64f840f489e",
+  "user_version": 4,
+  "sqlite": "3.53.1",
+  "host": "Windows-11-10.0.26200-SP0",
+  "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "tables": {
+    "AcceptanceRecords": 20,
+    "Approvals": 112,
+    "AssetAlias": 48134,
+    "AssetClasses": 57,
+    "AssetCounters": 119,
+    "AssetCoverage": 49284,
+    "AssetPropertyEvidence": 1543,
+    "AssetRelations": 0,
+    "AssetTypeAssignments": 49208,
+    "AssetTypes": 103,
+    "Assets": 49208,
+    "AuditLogs": 1769,
+    "Budgets": 20,
+    "ClassMinimums": 175,
+    "ClassPropertyRules": 791,
+    "CodeCatalogEdits": 1,
+    "CodeWorkbookBaseline": 246,
+    "CodeWorkbookExports": 1,
+    "CodeWorkbookImportRows": 1,
+    "CodeWorkbookImports": 1,
+    "ContainerRevisions": 206,
+    "CostRecords": 10,
+    "DefectTypes": 43,
+    "Defects": 39,
+    "DesignAssumptions": 51,
+    "DesignPackages": 20,
+    "DocumentContents": 185,
+    "DocumentLinks": 206,
+    "DocumentRevisionBodies": 186,
+    "Documents": 206,
+    "ExportSnapshots": 1,
+    "GenerationRules": 12,
+    "GeometryMeasurements": 143298,
+    "HandoverPackages": 20,
+    "ImportChanges": 1,
+    "ImportJobs": 1,
+    "Incidents": 2,
+    "InformationContainers": 206,
+    "InformationRequirements": 461,
+    "InspectionAmendments": 0,
+    "InspectionMethods": 43,
+    "InspectionPlans": 1974,
+    "InspectionReviews": 1799,
+    "Inspections": 1799,
+    "InstallationAssets": 47766,
+    "InstallationRecords": 70,
+    "LifecycleEvents": 1829,
+    "MaintenancePlans": 39,
+    "MaintenanceResults": 20,
+    "MaintenanceTasks": 43,
+    "MaterialBatches": 70,
+    "Materials": 70,
+    "Measurements": 1799,
+    "ModelBinding": 49208,
+    "OperationalRecords": 20,
+    "Organizations": 5,
+    "PlanningRecords": 20,
+    "Projects": 1,
+    "PropertyDefinitions": 791,
+    "PropertyEditPolicy": 791,
+    "PropertySources": 791,
+    "PropertyValues": 1544,
+    "QualityChecks": 20,
+    "QualityFollowups": 24,
+    "RegistrySnapshot": 1,
+    "ReplacementRecords": 1,
+    "ReplacementStock": 1,
+    "Responsibilities": 28,
+    "Risks": 20,
+    "ScopeAssets": 49208,
+    "ScopeInspections": 72,
+    "Sections": 7,
+    "SimulationScenarios": 1,
+    "TypeEvidence": 103,
+    "TypeFactProvenance": 778,
+    "TypeProperties": 881,
+    "UpgradeProjects": 20,
+    "Users": 4,
+    "WorkOrderReports": 0,
+    "WorkOrders": 39,
+    "WorkPackages": 20,
+    "WorkPlanBaselines": 20,
+    "WorkScopes": 20,
+    "WorkbookBaseline": 1336,
+    "WorkbookBaselineColumns": 2,
+    "WorkbookFieldRules": 60,
+    "WorkbookImportReceipts": 1,
+    "WorkbookRollbacks": 1
+  },
+  "levels": [
+    [
+      "Assembly",
+      1049
+    ],
+    [
+      "Facility",
+      5
+    ],
+    [
+      "Physical",
+      47766
+    ],
+    [
+      "RailAssembly",
+      334
+    ],
+    [
+      "RailSegment",
+      34
+    ],
+    [
+      "Route",
+      1
+    ],
+    [
+      "Section",
+      6
+    ],
+    [
+      "System",
+      13
+    ]
+  ],
+  "stations": [
+    [
+      "YTHL-D00-STA-BE-STA-000001",
+      "Ga đầu",
+      "Facility"
+    ],
+    [
+      "YTHL-D00-STA-EN-STA-000001",
+      "Ga cuối",
+      "Facility"
+    ]
+  ],
+  "sections": [
+    [
+      "D00"
+    ],
+    [
+      "D01"
+    ],
+    [
+      "D02"
+    ],
+    [
+      "D03"
+    ],
+    [
+      "D04"
+    ],
+    [
+      "D05"
+    ],
+    [
+      "D06"
+    ]
+  ],
+  "zones": [
+    "Zone_010",
+    "Zone_011",
+    "Zone_012",
+    "Zone_013",
+    "Zone_014",
+    "Zone_015",
+    "Zone_016",
+    "Zone_017",
+    "Zone_018",
+    "Zone_019",
+    "Zone_020",
+    "Zone_021",
+    "Zone_022",
+    "Zone_023",
+    "Zone_024",
+    "Zone_025",
+    "Zone_026"
+  ],
+  "token_mismatches": [],
+  "code_tokens": {
+    "Section": [
+      [
+        "D00"
+      ],
+      [
+        "D01"
+      ],
+      [
+        "D02"
+      ],
+      [
+        "D03"
+      ],
+      [
+        "D04"
+      ],
+      [
+        "D05"
+      ],
+      [
+        "D06"
+      ]
+    ],
+    "System": [
+      [
+        "BRG"
+      ],
+      [
+        "GEN"
+      ],
+      [
+        "OCL"
+      ],
+      [
+        "RDW"
+      ],
+      [
+        "SBG"
+      ],
+      [
+        "STA"
+      ],
+      [
+        "TRK"
+      ],
+      [
+        "TUN"
+      ]
+    ],
+    "Location": [
+      [
+        "00"
+      ],
+      [
+        "BE"
+      ],
+      [
+        "EN"
+      ],
+      [
+        "TL"
+      ],
+      [
+        "TR"
+      ]
+    ],
+    "TypeCode": [
+      [
+        "ANC"
+      ],
+      [
+        "ASM"
+      ],
+      [
+        "BCV"
+      ],
+      [
+        "BDK"
+      ],
+      [
+        "BEM"
+      ],
+      [
+        "BLT"
+      ],
+      [
+        "BPL"
+      ],
+      [
+        "BWL"
+      ],
+      [
+        "CDT"
+      ],
+      [
+        "CFW"
+      ],
+      [
+        "CLP"
+      ],
+      [
+        "COL"
+      ],
+      [
+        "CWR"
+      ],
+      [
+        "DRN"
+      ],
+      [
+        "DRP"
+      ],
+      [
+        "EWF"
+      ],
+      [
+        "FAC"
+      ],
+      [
+        "FND"
+      ],
+      [
+        "FST"
+      ],
+      [
+        "FTG"
+      ],
+      [
+        "GPL"
+      ],
+      [
+        "INS"
+      ],
+      [
+        "INV"
+      ],
+      [
+        "LAY"
+      ],
+      [
+        "LIN"
+      ],
+      [
+        "MST"
+      ],
+      [
+        "MWR"
+      ],
+      [
+        "OCA"
+      ],
+      [
+        "PAD"
+      ],
+      [
+        "PAV"
+      ],
+      [
+        "PIL"
+      ],
+      [
+        "PIP"
+      ],
+      [
+        "PRT"
+      ],
+      [
+        "RAI"
+      ],
+      [
+        "RTE"
+      ],
+      [
+        "SEC"
+      ],
+      [
+        "SEG"
+      ],
+      [
+        "SLA"
+      ],
+      [
+        "SLO"
+      ],
+      [
+        "SLP"
+      ],
+      [
+        "STA"
+      ],
+      [
+        "STL"
+      ],
+      [
+        "SUP"
+      ],
+      [
+        "SYS"
+      ],
+      [
+        "TAC"
+      ],
+      [
+        "TBL"
+      ],
+      [
+        "WAL"
+      ],
+      [
+        "WSH"
+      ]
+    ],
+    "Level": [
+      [
+        "Assembly"
+      ],
+      [
+        "Facility"
+      ],
+      [
+        "Physical"
+      ],
+      [
+        "RailAssembly"
+      ],
+      [
+        "RailSegment"
+      ],
+      [
+        "Route"
+      ],
+      [
+        "Section"
+      ],
+      [
+        "System"
+      ]
+    ]
+  },
+  "fk_errors": [],
+  "integrity": "ok",
+  "measurements": {
+    "profile": {
+      "sql": "select * from Assets where AssetKey=?",
+      "params": [
+        "fa211d93badbd49e082b1c5b01874cbe"
+      ],
+      "rows": 1,
+      "median_ms": 0.013,
+      "p95_ms": 0.021,
+      "statements": 1,
+      "plan": [
+        [
+          3,
+          0,
+          39,
+          "SEARCH Assets USING INDEX sqlite_autoindex_Assets_1 (AssetKey=?)"
+        ]
+      ]
+    },
+    "children": {
+      "sql": "select AssetKey,DisplayName from Assets where ParentKey=? order by AssetId limit 51",
+      "params": [
+        "554e4829dbbff222e19f0569a67c5fe2"
+      ],
+      "rows": 51,
+      "median_ms": 0.065,
+      "p95_ms": 0.103,
+      "statements": 1,
+      "plan": [
+        [
+          5,
+          0,
+          61,
+          "SEARCH Assets USING INDEX AssetParent (ParentKey=?)"
+        ],
+        [
+          23,
+          0,
+          0,
+          "USE TEMP B-TREE FOR ORDER BY"
+        ]
+      ]
+    },
+    "keyset": {
+      "sql": "select AssetId from Assets where AssetId>? order by AssetId limit 51",
+      "params": [
+        "YTHL-D06"
+      ],
+      "rows": 51,
+      "median_ms": 0.023,
+      "p95_ms": 0.029,
+      "statements": 1,
+      "plan": [
+        [
+          4,
+          0,
+          189,
+          "SEARCH Assets USING COVERING INDEX sqlite_autoindex_Assets_2 (AssetId>?)"
+        ]
+      ]
+    },
+    "contains": {
+      "sql": "select AssetId from Assets where DisplayName like ? order by AssetId limit 51",
+      "params": [
+        "%thanh ray%"
+      ],
+      "rows": 51,
+      "median_ms": 5.308,
+      "p95_ms": 5.94,
+      "statements": 1,
+      "plan": [
+        [
+          5,
+          0,
+          223,
+          "SCAN Assets USING INDEX sqlite_autoindex_Assets_2"
+        ]
+      ]
+    },
+    "type_values": {
+      "sql": "select v.* from AssetTypeAssignments a join TypeProperties v using(AssetTypeKey) where a.AssetKey=?",
+      "params": [
+        "fa211d93badbd49e082b1c5b01874cbe"
+      ],
+      "rows": 16,
+      "median_ms": 0.028,
+      "p95_ms": 0.035,
+      "statements": 1,
+      "plan": [
+        [
+          4,
+          0,
+          47,
+          "SEARCH a USING INDEX sqlite_autoindex_AssetTypeAssignments_1 (AssetKey=?)"
+        ],
+        [
+          11,
+          0,
+          56,
+          "SEARCH v USING PRIMARY KEY (AssetTypeKey=?)"
+        ]
+      ]
+    },
+    "inspection": {
+      "sql": "select i.* from InspectionPlans p join Inspections i on i.Plan=p.Id where p.Asset=? order by i.Performed desc limit 51",
+      "params": [
+        "fa211d93badbd49e082b1c5b01874cbe"
+      ],
+      "rows": 4,
+      "median_ms": 0.066,
+      "p95_ms": 0.18,
+      "statements": 1,
+      "plan": [
+        [
+          6,
+          0,
+          216,
+          "SCAN p"
+        ],
+        [
+          10,
+          0,
+          62,
+          "SEARCH i USING INDEX InspectionPerVisit (Plan=?)"
+        ],
+        [
+          30,
+          0,
+          0,
+          "USE TEMP B-TREE FOR ORDER BY"
+        ]
+      ]
+    }
+  }
+}

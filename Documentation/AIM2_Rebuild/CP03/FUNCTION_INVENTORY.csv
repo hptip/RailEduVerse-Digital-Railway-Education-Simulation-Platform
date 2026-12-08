@@ -1,0 +1,11 @@
+Function,Implementation,Verification
+Đọc hồ sơ không cần Detailed,C# SQLite theo AssetKey mã và alias,Play Mode
+Hồ sơ kỹ thuật theo mẫu và cấu kiện,Panel Viewer,Play Mode D01–D06
+Lịch sử và kiểm tra theo phạm vi,Panel Vòng đời,Play Mode và kiểm định SQLite
+Gửi và xác nhận phép đo,C# runtime,Button event và contract Python
+Tạo giao ghi kết quả và xác nhận phiếu,C# runtime,Button event và repository
+CDE WIP Shared Published Archive,C# runtime và Python offline,Repository contract
+Sửa và hủy kết quả có tính lại,Python offline,Test review projection
+XLSX mẫu và cấu kiện B/C/I,Python offline,Test XLSX native
+Hồ sơ thiết kế cung ứng nghiệm thu,Đọc trong viewer,Kiểm định dữ liệu
+Excel Player WebGL Quest,Chưa có,NOT TESTED
