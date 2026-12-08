@@ -46,6 +46,28 @@ public class DataBridge : MonoBehaviour
     {
         public string username;
         public string password;
+        public string pin;
+    }
+
+    [Serializable] private class PinData { public string pin; public string expires_at; }
+    [Serializable] private class PinResponse { public string status; public string message; public PinData data; }
+
+    /// <summary>Tạo mã 6 số (hạn 5 phút) để đăng nhập kính VR bằng tài khoản đang đăng nhập.</summary>
+    public async Task<(bool ok, string pinOrMessage)> CreateVrPinAsync()
+    {
+        if (Offline || !UttSession.HasToken) return (false, "Cần đăng nhập trực tuyến để tạo mã.");
+        using (UnityWebRequest req = new UnityWebRequest($"{baseUrl}/auth/pin", "POST"))
+        {
+            req.uploadHandler = new UploadHandlerRaw(Encoding.UTF8.GetBytes("{}"));
+            req.downloadHandler = new DownloadHandlerBuffer();
+            req.SetRequestHeader("Content-Type", "application/json");
+            AddAuth(req);
+            var op = req.SendWebRequest();
+            while (!op.isDone) await Task.Yield();
+            if (req.result != UnityWebRequest.Result.Success) return (false, "Không tạo được mã (kiểm tra máy chủ).");
+            var res = JsonUtility.FromJson<PinResponse>(req.downloadHandler.text);
+            return res != null && res.data != null && !string.IsNullOrEmpty(res.data.pin) ? (true, res.data.pin) : (false, "Máy chủ trả về dữ liệu không hợp lệ.");
+        }
     }
 
     [Serializable]
@@ -91,7 +113,9 @@ public class DataBridge : MonoBehaviour
             return (true, $"Xin chào {CurrentFullName}!");
         }
 
-        LoginRequest reqData = new LoginRequest { username = username, password = password };
+        // Kính VR: ô tài khoản nhập mã 6 số (tạo ở bản Web: E → Cá nhân), để trống mật khẩu
+        bool byPin = string.IsNullOrEmpty(password) && System.Text.RegularExpressions.Regex.IsMatch(username ?? "", @"^\d{6}$");
+        LoginRequest reqData = byPin ? new LoginRequest { pin = username } : new LoginRequest { username = username, password = password };
         string jsonBody = JsonUtility.ToJson(reqData);
 
         using (UnityWebRequest req = new UnityWebRequest($"{baseUrl}/auth/login", "POST"))

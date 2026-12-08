@@ -590,8 +590,22 @@ public sealed class UttProfilePanel : MonoBehaviour
         _rPlayers = Row(box, "Người trong phòng", ref y, true);
         _rOnline = Row(box, "Thời gian online", ref y, false);
 
-        var note = Text(page, "Điểm trắc nghiệm và tiến độ học sẽ hiện ở đây khi có tài khoản trực tuyến.", 14, Muted,
-            TextAlignmentOptions.TopLeft, FontStyles.Normal, 0f, -128f - 6f * 56f - 36f, 640f, 40f);
+        // Đăng nhập kính VR không cần gõ mật khẩu: tạo mã 6 số ở đây, nhập vào ô tài khoản trong kính
+        float py = -128f - 6f * 56f - 28f;
+        var pinBtn = Rect(page, 0f, py, 300f, 46f);
+        PillButton(pinBtn, "", CreateVrPin, out _);
+        Text(pinBtn, "Tạo mã đăng nhập kính VR", 15, Color.white, TextAlignmentOptions.MidlineLeft, FontStyles.Bold, 18f, 0f, 280f, 46f);
+        _pPin = Text(page, "Mã dùng 1 lần, hết hạn sau 5 phút.", 14, Muted, TextAlignmentOptions.MidlineLeft, FontStyles.Normal, 316f, py, 330f, 46f);
+    }
+
+    TextMeshProUGUI _pPin;
+
+    async void CreateVrPin()
+    {
+        if (DataBridge.Instance == null) { _pPin.text = "Không có kết nối máy chủ."; return; }
+        _pPin.text = "Đang tạo mã…";
+        var (ok, r) = await DataBridge.Instance.CreateVrPinAsync();
+        _pPin.text = ok ? $"<size=26><b>{r}</b></size>  <color=#B8B8D8>nhập vào ô tài khoản trong kính, trong 5 phút</color>" : r;
     }
 
     TextMeshProUGUI Row(RectTransform box, string label, ref float y, bool divider)

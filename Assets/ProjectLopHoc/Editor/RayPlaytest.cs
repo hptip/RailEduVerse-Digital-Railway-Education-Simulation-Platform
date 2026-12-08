@@ -7,6 +7,7 @@ using System.Text;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.UI;
 
 /// <summary>
 /// Chạy thử tự động scene Thực hành bảo trì trong Play mode: gọi lần lượt các chế độ, giả lập thao tác đúng/sai,
@@ -112,6 +113,20 @@ public static class RayPlaytest
         Set("_pickPart", F(d, "part"));
         Set("_pickPoint", (Vector3)F(d, "point"));
         Set("_pickOpen", true);
+    }
+
+    // Ghi một hư hỏng vào hồ sơ theo đúng quy trình: kiểm tra bằng dụng cụ → chụp ảnh → xác nhận loại → mức độ, đề xuất → lưu
+    static void Survey(object d, RailPracticeManager.Defect type, bool measure = true, bool photo = true)
+    {
+        Pick(d); Call("OpenPick", F(d, "part"));
+        var ev = (int[])typeof(RailPracticeManager).GetField("EvidenceTool", BF).GetValue(null);
+        if (measure) Call("UseTool", ev[(int)type]);
+        if (photo) Call("TakeDetailPhoto");
+        Call("OpenTypeChoice");
+        Call("ChooseDefect", type);
+        int sev = (int)typeof(RailPracticeManager).GetMethod("TrueSev", BF).Invoke(null, new[] { d });
+        Set("_pendingSev", sev); Set("_pendingProp", (int)type);
+        Call("SaveRecord");
     }
 
     static void Check(bool ok, string what)
@@ -221,9 +236,24 @@ public static class RayPlaytest
             nextDefect:;
         }
         // bấm vào chi tiết: mở bảng chọn lỗi ở giữa màn hình
-        Call("OpenPick", F(d0, "part"));
-        Check(GO("_pickPanel").activeSelf && Txt("_pickTitle").Contains("lỗi gì"), "Bấm vào cụm kẹp: bảng chọn lỗi hiện ra");
+        Check(GO("_briefPanel").activeSelf && Txt("_briefText").Contains("Phạm vi"), "Bắt đầu khảo sát: hiện phiếu giao nhiệm vụ (phạm vi, trình tự)");
+        GO("_briefPanel").SetActive(false);
+        Pick(d0); Call("OpenPick", F(d0, "part"));
+        Check(GO("_inspectPanel").activeSelf && Txt("_inspectTitle").Contains("Kiểm tra chi tiết") && !GO("_pickPanel").activeSelf,
+            "Bấm vào cụm kẹp: mở bảng KIỂM TRA (không tự xác nhận hư hỏng)");
+        Check(!((UnityEngine.UI.Button)Get("_confirmBtn")).interactable, "Chưa đo: nút Xác nhận hư hỏng bị khoá");
+        Call("OpenTypeChoice");
+        Check(!GO("_pickPanel").activeSelf, "Chưa đo thì không mở được bước xác nhận");
+        Call("UseTool", 0);
+        Check(((UnityEngine.UI.Button)Get("_confirmBtn")).interactable && Txt("_inspectLog").Contains("KHÔNG ĐẠT"), "Quan sát chỗ mất kẹp: kết quả KHÔNG ĐẠT, mở khoá xác nhận");
+        Call("UseTool", 1);
+        Check(Txt("_inspectLog").Contains("bu lông"), "Dùng sai dụng cụ (cờ lê lực cho kẹp): có giải thích");
         Call("ClosePick");
+        // chi tiết bình thường: đo ra đạt
+        var normalBolt = Activator.CreateInstance(F(d0, "part").GetType());
+        foreach (var d in Defects) { if ((RailPracticeManager.Defect)F(d, "type") == RailPracticeManager.Defect.LooseBolt) { normalBolt = F(d, "part"); break; } }
+        string loose = (string)Call("Measure", 1, normalBolt);
+        Check(loose.Contains("KHÔNG ĐẠT") && loose.Contains("N·m"), "Cờ lê lực trên bu lông lỏng: mô-men dưới yêu cầu");
         int guard = 0;
         while (Call("CurrentStep") != null && guard++ < 20)
         {
@@ -232,7 +262,9 @@ public static class RayPlaytest
             int before = (int)Get("_step");
             Pick(cur); Call("ChooseDefect", (RailPracticeManager.Defect)(((int)type + 1) % 8));
             Check((int)Get("_step") == before, $"  chọn sai loại ở bước {before + 1} không qua bước");
-            Pick(cur); Call("ChooseDefect", type);
+            Call("ClosePick");
+            Survey(cur, type);
+            if ((int)Get("_step") == before) { Check(false, $"  bước {before + 1}: làm đúng quy trình mà không qua bước"); break; }
         }
         Check((int)Get("_step") == 8, $"Khảo sát HD: hoàn thành 8/8 bước");
 
@@ -242,6 +274,16 @@ public static class RayPlaytest
         {
             var cur = Call("CurrentStep");
             Pick(cur); Call("ChooseRepair", (int)(RailPracticeManager.Defect)F(cur, "type") + 1);
+            if (guard == 1)
+            {
+                var proc = Get("_proc");
+                Check(proc != null && GO("_procPanel").activeSelf && !(bool)F(cur, "repaired"), "Chọn đúng biện pháp: mở Quy trình xử lý, chi tiết CHƯA được sửa ngay");
+                proc.GetType().GetField("idx").SetValue(proc, 1); Call("EnterStep");
+                Call("OpenPrep"); Call("ConfirmPrep");
+                Check((int)F(proc, "errors") == 1 && (int)F(proc, "idx") == 1, "Chuẩn bị thiếu dụng cụ: báo thiếu, tính thao tác sai, chưa qua bước");
+                Check(Txt("_procText").Contains("Quy trình xử lý") && Txt("_procText").Contains("Chuẩn bị"), "Bảng quy trình liệt kê các bước");
+            }
+            Call("ProcSimulateAll");
         }
         int repaired = 0; foreach (var d in Defects) if ((bool)F(d, "repaired")) repaired++;
         Check(repaired == 8, $"Bảo trì HD: sửa đủ 8/8 lỗi");
@@ -265,21 +307,30 @@ public static class RayPlaytest
         {
             var d = Defects[i];
             var type = (RailPracticeManager.Defect)F(d, "type");
-            Pick(d); Call("ChooseDefect", i == 0 ? (RailPracticeManager.Defect)(((int)type + 1) % 8) : type);
+            Survey(d, i == 0 ? (RailPracticeManager.Defect)(((int)type + 1) % 8) : type, true, i != 1);
         }
+        Call("TakeWidePhoto");
+        Check(((IList)Get("_widePhotos")).Count == 1, "Chụp ảnh tổng thể (P) từ môi trường 3D");
+        Check(((IList)Get("_marks")).Count == n - 1, $"Hồ sơ có {n - 1} mục hư hỏng");
         Call("ShowMenu", true);
         var acts = (IList)Get("_boardActions");
-        Check(Strip(((TMPro.TMP_Text)F(acts[0], "Item2")).text).Contains("Nộp phiếu"), "Đang khảo sát: nút cam là Nộp phiếu");
+        Check(Strip(((TMPro.TMP_Text)F(acts[0], "Item2")).text).Contains("Hồ sơ khảo sát"), "Đang khảo sát: nút cam là Hồ sơ khảo sát");
         Call("BoardPrimary");
+        Check(GO("_dossierPanel").activeSelf && Txt("_dossierText").Contains("ảnh tổng thể") && ((RawImage)Get("_dossierPhoto")).texture != null,
+            "Hồ sơ khảo sát: danh sách mục, ảnh chi tiết của mục đang chọn");
+        Call("SubmitDossier");
         Check((bool)Get("_haveReport") && GO("_resultPanel").activeSelf, "Nộp phiếu từ bảng nhiệm vụ: có phiếu báo cáo, hiện bảng kết quả");
         Check(Strip(((TMPro.TMP_Text)F(Get("_resPrimary"), "Item2")).text).Contains("Sang bảo trì"), "Bảng kết quả có nút đi tiếp: Sang bảo trì theo phiếu");
+        Check(Txt("_resultText").Contains("căn cứ đo") && Txt("_resultText").Contains("thiếu ảnh"), "Kết quả chấm từng tiêu chí: căn cứ đo, mức độ, đề xuất, ảnh");
+        Check(PlayerPrefs.HasKey("utt.rp." + (string)typeof(RailPracticeManager).GetProperty("UserKey", BF).GetValue(null) + ".last_dossier"), "Hồ sơ khảo sát được lưu trên máy");
         Call("ResultPrimary");
         Check(Convert.ToInt32(Get("_phase")) == 1 && !GO("_resultPanel").activeSelf, "Enter trên bảng kết quả: vào Bảo trì theo phiếu");
 
         var e0 = Defects[0];
         Pick(e0); Call("ChooseRepair", ((int)(RailPracticeManager.Defect)F(e0, "type") + 1) % 8 + 1);
         Check((int)Get("_repairWrong") == 1, "Biện pháp sai bị tính 1 lần");
-        foreach (var d in Defects) { Pick(d); Call("ChooseRepair", (int)(RailPracticeManager.Defect)F(d, "type") + 1); }
+        foreach (var d in Defects) { Pick(d); Call("ChooseRepair", (int)(RailPracticeManager.Defect)F(d, "type") + 1); Call("ProcSimulateAll"); }
+        Check(Get("_proc") == null, "Mọi quy trình bảo trì hoàn tất đúng trình tự");
         repaired = 0; foreach (var d in Defects) if ((bool)F(d, "repaired")) repaired++;
         Check(repaired == n, $"Bảo trì theo phiếu: sửa được {repaired}/{n} lỗi (kể cả lỗi bỏ sót)");
         Call("ShowMenu", true);
@@ -310,11 +361,12 @@ public static class RayPlaytest
         Call("CloseBook");
         // sổ tay mở từ bảng chọn lỗi: đóng thì quay lại bảng chọn lỗi
         Call("StartMode", 2);
-        Call("OpenPick", F(Defects[0], "part"));
+        GO("_briefPanel").SetActive(false);
+        Pick(Defects[0]); Call("OpenPick", F(Defects[0], "part"));
         Call("OpenBookFromPick");
-        Check(GO("_bookPanel").activeSelf && !(bool)Get("_pickOpen"), "Bảng chọn lỗi → Sổ tay");
+        Check(GO("_bookPanel").activeSelf && !(bool)Get("_pickOpen"), "Bảng kiểm tra → Sổ tay");
         Call("CloseBook");
-        Check((bool)Get("_pickOpen") && GO("_pickPanel").activeSelf, "Đóng sổ tay: quay lại đúng bảng chọn lỗi");
+        Check((bool)Get("_pickOpen") && GO("_inspectPanel").activeSelf, "Đóng sổ tay: quay lại đúng bảng kiểm tra");
         Call("ClosePick");
 
         Call("NpcReact", "Thử lời nói", true);
@@ -336,7 +388,7 @@ public static class RayPlaytest
         Check(string.Join("|", first) == string.Join("|", second), "Bài được giao: mọi sinh viên cùng một bộ lỗi");
         Call("UpdateHud"); Call("UpdateAssignmentTimer");
         Check(Txt("_hud").Contains("Bài được giao") && Txt("_hud").Contains("Còn"), "Thanh trên hiện tên bài được giao và thời gian còn lại");
-        foreach (var d in Defects) { Pick(d); Call("ChooseDefect", (RailPracticeManager.Defect)F(d, "type")); }
+        foreach (var d in Defects) Survey(d, (RailPracticeManager.Defect)F(d, "type"));
         Call("Submit");
         Check((int)Call("Best", 5) == 100 && !(bool)Get("_assignActive"), "Nộp bài được giao đúng hết: 100 điểm");
 
@@ -396,12 +448,23 @@ public static class RayPlaytest
                 case 16: SaveInspect(Path.Combine(dir, "rp_loi8_vatcan.png")); CloseUp(dir, "rp_xa8_vatcan.png", 7); Call("ClosePick"); break;
                 case 17: Call("ShowMenu", true); break;
                 case 18: Render(Path.Combine(dir, "rp_ui_bangnhiemvu.png"), Eye(0, 2f), Look(0), true); break;
-                case 19: Call("ShowMenu", false); Call("OpenPick", F(Defects[0], "part")); break;
-                case 20: Render(Path.Combine(dir, "rp_ui_chonloi.png"), Eye(0, 1.3f), Look(0), true); break;
-                case 21: Call("ClosePick"); Call("StartMode", 2); Call("Submit"); break;
-                case 22: Render(Path.Combine(dir, "rp_ui_ketqua.png"), Eye(0, 2f), Look(0), true); break;
-                case 23: Call("ShowResult", true); GO("_resultPanel").SetActive(false); break;
-                case 24: Render(Path.Combine(dir, "rp_ui_dangchoi.png"), Eye(0, 3f), Look(0), true); break;
+                case 19: Call("ShowMenu", false); GO("_briefPanel").SetActive(false); Pick(Defects[0]); Call("OpenPick", F(Defects[0], "part")); Call("UseTool", 0); Call("TakeDetailPhoto"); break;
+                case 20: Render(Path.Combine(dir, "rp_ui_kiemtra.png"), Eye(0, 1.3f), Look(0), true); break;
+                case 21: Call("OpenTypeChoice"); Call("ChooseDefect", (RailPracticeManager.Defect)F(Defects[0], "type")); Set("_pendingSev", 1); Set("_pendingProp", 0); Call("RefreshConfirm"); break;
+                case 22: Render(Path.Combine(dir, "rp_ui_xacnhan.png"), Eye(0, 1.3f), Look(0), true); break;
+                case 23: Call("ClosePick"); Call("StartMode", 2); break;
+                case 24: Render(Path.Combine(dir, "rp_ui_phieugiao.png"), Eye(0, 2f), Look(0), true); break;
+                case 25: GO("_briefPanel").SetActive(false); Survey(Defects[0], (RailPracticeManager.Defect)F(Defects[0], "type")); Call("TakeWidePhoto"); Call("OpenDossier"); break;
+                case 26: Render(Path.Combine(dir, "rp_ui_hoso.png"), Eye(0, 2f), Look(0), true); break;
+                case 27: Call("SubmitDossier"); break;
+                case 28: Render(Path.Combine(dir, "rp_ui_ketqua.png"), Eye(0, 2f), Look(0), true); break;
+                case 29: Call("ShowResult", true); GO("_resultPanel").SetActive(false); break;
+                case 30: Render(Path.Combine(dir, "rp_ui_dangchoi.png"), Eye(0, 3f), Look(0), true); break;
+                case 31: Call("StartMode", 3); Pick(Defects[0]); Call("ChooseRepair", 1); { var pr = Get("_proc"); pr.GetType().GetField("idx").SetValue(pr, 3); Call("EnterStep"); } break;
+                case 32: Render(Path.Combine(dir, "rp_ui_quytrinh_lap.png"), Eye(0, 1.6f), Look(0), true); break;
+                case 33: { var pr = Get("_proc"); pr.GetType().GetField("idx").SetValue(pr, 1); Call("EnterStep"); Call("OpenPrep"); } break;
+                case 34: Render(Path.Combine(dir, "rp_ui_xedungcu.png"), Eye(0, 1.6f), Look(0), true); break;
+                case 35: Call("CancelProcedure", false); break;
                 default:
                     EditorApplication.update -= Shots;
                     Finish();

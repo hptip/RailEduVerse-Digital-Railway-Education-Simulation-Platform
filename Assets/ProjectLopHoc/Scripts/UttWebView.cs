@@ -233,7 +233,7 @@ public sealed class UttWebViewRunner : MonoBehaviour
         // Chỉ dựng lại chữ khi trạng thái đổi (tránh tạo chuỗi mới mỗi khung hình → giật do dọn rác).
         bool driving = _player != null && _player.isDriving;
         int state = (driving ? 1 : 0) | (UttWebView.MouseLookActive ? 2 : 0) | ((int)UttWebView.Current << 2)
-                    | (_hasDashboard ? 16 : 0) | (_hasSeat ? 32 : 0) | (RailPracticeManager.Instance != null ? 64 : 0);
+                    | (_hasDashboard ? 16 : 0) | (_hasSeat ? 32 : 0) | (RailPracticeManager.Instance != null ? 64 : 0) | ((int)UttRenderProfile.Current << 7);
         if (state == _lastKeyState) return;
         _lastKeyState = state;
         string text = BuildKeyHints();
@@ -261,25 +261,24 @@ public sealed class UttWebViewRunner : MonoBehaviour
         var sb = new StringBuilder();
         sb.Append("<size=115%><b>Phím điều khiển</b></size>\n");
 
+        // Gọn: chỉ các phím cần theo ngữ cảnh; phím tắt trùng chức năng (F1 ≈ E → Khu vực) không liệt kê.
         if (driving)
         {
-            Key(sb, "W", "Tăng tốc tàu");
-            Key(sb, "S", "Giảm tốc");
+            Key(sb, "W / S", "Tăng tốc / giảm tốc");
             Key(sb, "Space", "Dừng tàu");
             Key(sb, "F", "Rời ghế lái");
             Key(sb, locked ? "Di chuột" : "Giữ chuột phải", "Nhìn quanh cabin");
         }
         else
         {
-            Key(sb, "W A S D", "Di chuyển");
-            Key(sb, "Space", "Nhảy");
+            Key(sb, "W A S D", "Di chuyển · Space nhảy");
             Key(sb, locked ? "Di chuột" : "Giữ chuột phải", "Xoay góc nhìn");
             if (RailPracticeManager.Instance != null)
             {
-                Key(sb, "Chuột trái", "Kiểm tra chi tiết, hỏi đốc công, bấm nút");
-                Key(sb, "N", "Bảng nhiệm vụ (chọn bài, nộp, sổ tay…)");
-                Key(sb, "Esc", "Đóng bảng");
-                Key(sb, "Enter", "Nút màu cam của bảng");
+                Key(sb, "Chuột trái", "Kiểm tra chi tiết · giữ để thao tác");
+                Key(sb, "N", "Bảng nhiệm vụ (bài, hồ sơ, nộp)");
+                Key(sb, "Enter / Esc", "Nút cam / đóng bảng");
+                Key(sb, "P · R", "Chụp ảnh · xoay cấu kiện");
             }
             else Key(sb, "Chuột trái", "Tương tác");
             if (_hasSeat) Key(sb, "F", "Ngồi ghế lái (khi đứng gần)");
@@ -291,14 +290,11 @@ public sealed class UttWebViewRunner : MonoBehaviour
             UttWebView.Mode.ThirdPerson => "thứ ba",
             _ => "chuột tự do"
         };
-        Key(sb, "V", "Đổi góc nhìn (đang: " + mode + ")");
-        if (locked) Key(sb, "Alt / Esc", "Hiện chuột");
+        Key(sb, "V", "Góc nhìn (đang: " + mode + ")" + (locked ? " · Alt hiện chuột" : ""));
         Key(sb, "E", "Menu: cá nhân, khu vực, cài đặt");
-        Key(sb, "M", "Bản đồ");
-        Key(sb, "F1", "Menu chuyển khu vực (1–5)");
-        Key(sb, "T", "Chat");
-        if (_hasDashboard) Key(sb, "L / Tab", "Bảng bài giảng");
-        Key(sb, "H", "Ẩn bảng này");
+        Key(sb, "M · T", "Bản đồ · chat");
+        if (_hasDashboard) Key(sb, "L", "Bảng bài giảng");
+        Key(sb, "F9 · H", "Đồ hoạ " + UttRenderProfile.LevelName + " · ẩn bảng này");
         return sb.ToString().TrimEnd('\n');
     }
 

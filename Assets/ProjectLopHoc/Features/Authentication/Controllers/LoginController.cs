@@ -90,9 +90,10 @@ namespace ProjectLopHoc.Features.Authentication.Controllers
             string inputUsername = loginView.GetInputName();
             string inputPassword = loginView.GetInputPassword();
 
-            if (string.IsNullOrWhiteSpace(inputUsername) || string.IsNullOrWhiteSpace(inputPassword))
+            bool pinLogin = string.IsNullOrWhiteSpace(inputPassword) && System.Text.RegularExpressions.Regex.IsMatch(inputUsername ?? "", @"^\d{6}$");
+            if (!pinLogin && (string.IsNullOrWhiteSpace(inputUsername) || string.IsNullOrWhiteSpace(inputPassword)))
             {
-                loginView.SetError("Vui lòng nhập đầy đủ Mã tài khoản và Mật khẩu!");
+                loginView.SetError("Vui lòng nhập đầy đủ Mã tài khoản và Mật khẩu! (Kính VR: nhập mã 6 số tạo ở bản Web, để trống mật khẩu)");
                 return;
             }
 
