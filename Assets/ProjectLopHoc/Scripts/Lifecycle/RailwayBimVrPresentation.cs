@@ -93,6 +93,8 @@ public sealed class RailwayBimVrPresentation:MonoBehaviour
         var canvas=g.GetComponent<Canvas>();canvas.renderMode=RenderMode.WorldSpace;canvas.worldCamera=Origin.Camera;canvas.sortingOrder=20;
         var pane=new Pane{original=new RectState(content),canvas=canvas,size=size,offset=offset,scale=scale};((RectTransform)canvas.transform).sizeDelta=size;canvas.transform.localScale=Vector3.one*scale;content.SetParent(canvas.transform,false);Fill(content);panes.Add(pane);return pane;
     }
+    /// <summary>Có lớp VR chung (UttVrRig): hiện giao diện giống bản Web thay cho các bảng VR tách riêng kiểu cũ.</summary>
+    static bool UseWebLayout => UttVrRig.Active;
     public void SetVrMode(bool enabled)
     {
         if(Application.isEditor)manualEditorMode=true;if(IsVr==enabled)return;
@@ -113,7 +115,9 @@ public sealed class RailwayBimVrPresentation:MonoBehaviour
                 ray.uiScrollInput=new XRInputValueReader<Vector2>("Cuộn bảng",XRInputValueReader.InputSourceMode.InputAction){inputAction=scroll};ray.interactionManager=manager;ray.enableUIInteraction=true;ray.maxRaycastDistance=1500;
             }
             foreach(var target in controller.overviewRoot.GetComponentsInChildren<XRSimpleInteractable>(true))target.interactionManager=manager;foreach(var target in controller.GetComponentsInChildren<XRSimpleInteractable>(true))target.interactionManager=manager;
-            if (dashboard.ExplorerPanel is { } explorerPanel)
+            // Lớp VR chung (UttVrRig): dùng NGUYÊN giao diện bản Web – không tách bảng con; UttVrRig biến canvas này thành bảng nổi.
+            if (UseWebLayout) { }
+            else if (dashboard.ExplorerPanel is { } explorerPanel)
             {
                 AddPane("BIM VR · Khám phá", explorerPanel, new Vector2(608,900), new Vector3(-.88f,-.12f,panelDistance));
             }
@@ -130,8 +134,8 @@ public sealed class RailwayBimVrPresentation:MonoBehaviour
             }
             ApplySidebar(false);ApplySidebar(true);
             }
-            dashboardCanvas.gameObject.SetActive(false);pendingView=true;SetPanelVisible(visible);
-            controller.Message("VR · Cò: chọn · X: giao diện · Y: đổi không gian · Ẩn UI để di chuyển và quay nấc. A/B/nắm phải để trống.");
+            dashboardCanvas.gameObject.SetActive(UseWebLayout&&visible);pendingView=true;SetPanelVisible(visible);
+            controller.Message("VR · Cò: chọn · B: bảng điều khiển · Y: menu tổng · Tắt bảng tài sản để bay và quay nấc.");
         }
         else
         {
@@ -157,7 +161,7 @@ public sealed class RailwayBimVrPresentation:MonoBehaviour
     public void SetPanelVisible(bool value)
     {
         visible=value;if(!value){keyboard.Close();pendingView=false;EventSystem.current?.SetSelectedGameObject(null);}
-        dashboardCanvas.gameObject.SetActive(value&&!IsVr);foreach(var pane in panes)if(pane.canvas!=null)pane.canvas.gameObject.SetActive(value);
+        dashboardCanvas.gameObject.SetActive(value&&(!IsVr||UseWebLayout));foreach(var pane in panes)if(pane.canvas!=null)pane.canvas.gameObject.SetActive(value);
         if(value&&IsVr)PlacePanel();if(!IsVr)controller.cameraController.SetFreeMode(!value);
     }
     public void ToggleSidebar(bool asset){if(asset)AssetCollapsed=!AssetCollapsed;else LeftCollapsed=!LeftCollapsed;ApplySidebar(asset);}

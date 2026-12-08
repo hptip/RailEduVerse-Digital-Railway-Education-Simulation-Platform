@@ -90,3 +90,6 @@ Backend/venv/
 /Assets/ProjectLopHoc/Generated/QuestRailway/_RayCu_YenTuQuestRails/
 /Assets/ProjectLopHoc/Generated/QuestRailway/_RayCu_YenTuQuestRails.meta
 /RayPipeline.*
+
+# Database làm việc riêng trên máy (tạo từ Initial.db khi file LFS chưa có dữ liệu)
+UserData/Local/

@@ -94,6 +94,7 @@ public sealed class UttVrRig : MonoBehaviour
         UttKeyPulse.SetHeld(keys); // giữ phím theo nút tay cầm (cùng bàn phím ảo với Bảng điều khiển)
 
         EnsureSharedPanels();
+        UpdateLoading();
         ConvertCanvases();
         if (_menu != null && _menu.activeSelf) KeepMenuInView();
     }
@@ -102,6 +103,59 @@ public sealed class UttVrRig : MonoBehaviour
     /// <summary>Có bảng nào (ngoài Bảng điều khiển) đang mở – để Y đóng nó.</summary>
     static bool OtherPanelOpen() =>
         (UttOverlay.BlocksGameplay && !UttProfilePanel.IsOpen) || RailPracticeManager.UiOpen || TrainInfoPopupUI.IsOpen || SceneQuickMenu.IsOpen;
+
+    // ------------------------------------------------------------ màn chờ khi chuyển khu vực (VR)
+    Canvas _loadingCanvas;
+    TextMeshProUGUI _loadingText;
+    AsyncOperation _loadingOp;
+    string _loadingTitle;
+    float _loadingSince, _loadingHideAt;
+
+    /// <summary>Màn chờ nổi trước mắt khi chuyển khu vực trên kính (che tối tầm nhìn, tên khu vực, % tải). Gọi từ UttLoadingScreen.Begin.</summary>
+    public static void ShowLoading(string title)
+    {
+        if (_instance == null || !Active) return;
+        _instance._loadingTitle = title; _instance._loadingSince = Time.unscaledTime; _instance._loadingHideAt = 0f; _instance._loadingOp = null;
+        _instance.BuildLoading();
+        _instance._loadingCanvas.gameObject.SetActive(true);
+        _instance.UpdateLoading();
+    }
+
+    public static void TrackLoading(AsyncOperation op) { if (_instance != null) _instance._loadingOp = op; }
+
+    void BuildLoading()
+    {
+        if (_loadingCanvas != null) return;
+        var go = new GameObject("VR Man Cho", typeof(RectTransform), typeof(Canvas));
+        DontDestroyOnLoad(go);
+        _loadingCanvas = go.GetComponent<Canvas>(); _loadingCanvas.renderMode = RenderMode.WorldSpace; _loadingCanvas.sortingOrder = 7000;
+        var rt = (RectTransform)go.transform; rt.sizeDelta = new Vector2(3000f, 2000f); rt.localScale = Vector3.one * 0.001f;
+        var bg = new GameObject("Toi", typeof(RectTransform), typeof(Image));
+        bg.transform.SetParent(rt, false);
+        var brt = (RectTransform)bg.transform; brt.anchorMin = Vector2.zero; brt.anchorMax = Vector2.one; brt.offsetMin = brt.offsetMax = Vector2.zero;
+        bg.GetComponent<Image>().color = new Color(0.03f, 0.05f, 0.12f, 0.97f);
+        _loadingText = NewText(rt, 64, new Vector2(0f, -760f), new Vector2(2400f, 480f));
+        _loadingText.alignment = TextAlignmentOptions.Center;
+        KeepOnTop(go);
+        go.SetActive(false);
+        SceneManager.sceneLoaded += (_, __) => { if (_loadingCanvas != null && _loadingCanvas.gameObject.activeSelf) _loadingHideAt = Time.unscaledTime + 1.2f; };
+    }
+
+    void UpdateLoading()
+    {
+        if (_loadingCanvas == null || !_loadingCanvas.gameObject.activeSelf) return;
+        float now = Time.unscaledTime;
+        if (_loadingHideAt > 0f && now >= _loadingHideAt || now - _loadingSince > 60f) { _loadingCanvas.gameObject.SetActive(false); return; }
+        var cam = Camera.main;
+        if (cam != null)
+        {
+            _loadingCanvas.transform.SetPositionAndRotation(cam.transform.position + cam.transform.forward * 0.6f, Quaternion.LookRotation(cam.transform.forward, Vector3.up));
+            _loadingCanvas.worldCamera = cam;
+        }
+        int pct = _loadingOp != null ? Mathf.RoundToInt(Mathf.Clamp01(_loadingOp.progress / 0.9f) * 100f) : -1;
+        string dots = new string('.', 1 + (int)(now * 2f) % 3);
+        _loadingText.text = $"<size=40><color=#B8B8D8>Đang chuyển tới</color></size>\n<b>{_loadingTitle}</b>\n<size=44><color=#FFB347>{(pct >= 0 ? pct + "%" : "Đang tải")}{dots}</color></size>";
+    }
 
     // ------------------------------------------------------------ các bảng dùng chung với bản Web
     GameObject _panels;
@@ -150,6 +204,12 @@ public sealed class UttVrRig : MonoBehaviour
     {
         foreach (var g in root.GetComponentsInChildren<Graphic>(true))
         {
+            // Bản VR không nhập / xuất Excel (không có hộp chọn tệp trong kính): ẩn 2 nút này
+            if (g is TMP_Text et && (et.text == "Nhập Excel" || et.text == "Xuất Excel"))
+            {
+                var btn = et.GetComponentInParent<Button>(true);
+                if (btn != null && btn.gameObject.activeSelf) btn.gameObject.SetActive(false);
+            }
             if (!_done.Add(g.GetInstanceID())) continue;
             if (g is TMP_Text t)
             {
@@ -176,7 +236,11 @@ public sealed class UttVrRig : MonoBehaviour
         {
             // menu chuyển khu vực (nút Y) vốn là bảng nổi: cũng cho nằm trên cùng
             if (c.name == "Scene Selector Canvas" && !_converted.Contains(c)) { _converted.Add(c); continue; }
-            if (!c.isRootCanvas || c.renderMode != RenderMode.ScreenSpaceOverlay) continue;
+            // bảng nổi có sẵn trong scene (XRWorldSpaceCanvas / XRRigFollowPanel – vd. Yên Tử, Showroom): cũng cho nằm trên cùng, không bị tàu che
+            if (c.isRootCanvas && c.renderMode == RenderMode.WorldSpace && (c.GetComponent<XRWorldSpaceCanvas>() != null || c.GetComponent<XRRigFollowPanel>() != null))
+            { if (!_converted.Contains(c)) _converted.Add(c); continue; }
+            // Overlay hoặc Screen Space – Camera (camera màn hình bị tắt khi đeo kính, vd. bảng BIM) → bảng nổi
+            if (!c.isRootCanvas || c.renderMode == RenderMode.WorldSpace || c == _loadingCanvas) continue;
             if (c.GetComponent<XRWorldSpaceCanvas>() != null) continue;
             var rt = (RectTransform)c.transform;
             var scaler = c.GetComponent<CanvasScaler>();

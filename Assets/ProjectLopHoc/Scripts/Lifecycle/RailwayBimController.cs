@@ -31,9 +31,22 @@ public sealed partial class RailwayBimController:MonoBehaviour
 #endif
             if(!Application.isEditor&&WantsAim2Player())
                 return Path.Combine(Application.persistentDataPath,"AIM2_ViewerGeometry.sqlite");
+            if (Application.isEditor)
+            {
+                string tracked = Path.Combine(project, "UserData", "QuanLyVongDoiTaiSan.db");
+                // File trong git chỉ là con trỏ Git LFS (chưa có dữ liệu): dùng bản làm việc riêng trên máy, tạo từ Initial.db,
+                // không đụng tới file của nhóm (UserData/Local/ nằm trong .gitignore).
+                if (IsLfsPointer(tracked)) return Path.Combine(project, "UserData", "Local", "QuanLyVongDoiTaiSan.db");
+                return tracked;
+            }
             return Application.isEditor ? Path.Combine(project, "UserData", "QuanLyVongDoiTaiSan.db") :
                 Path.Combine(Application.persistentDataPath, "QuanLyVongDoiTaiSan.db");
         }
+    }
+    static bool IsLfsPointer(string path)
+    {
+        try { return File.Exists(path) && new FileInfo(path).Length < 1024 && File.ReadAllText(path).StartsWith("version https://git-lfs"); }
+        catch { return false; }
     }
     Dictionary<string,RailwayBimCatalog.Block> blocks;Dictionary<string,RailwayBimCatalog.Segment> segments;
     Dictionary<string,BimAssetProxy> overview=new Dictionary<string,BimAssetProxy>(),visible=new Dictionary<string,BimAssetProxy>();
@@ -167,6 +180,7 @@ public sealed partial class RailwayBimController:MonoBehaviour
     {
         try
         {
+            if(!UttWebPresentation.Active)Directory.CreateDirectory(Path.GetDirectoryName(DatabasePath));
             if(!UttWebPresentation.Active&&!File.Exists(DatabasePath)&&!File.Exists(seed))throw new FileNotFoundException("Thiếu dữ liệu ban đầu",seed);
             Store=new RailwayBimStore(DatabasePath,seed);blocks=catalog.BlockIndex();segments=catalog.segments.ToDictionary(s=>s.id);
             InitializeUnifiedPreview();

@@ -24,6 +24,9 @@ EditorBuildSettings:
     path: Assets/ProjectLopHoc/Scenes/QuanLyVongDoiTaiSan.unity
     guid: 2950a9b28f339264996bbfead5f4d4ea
   - enabled: 1
+    path: Assets/ProjectLopHoc/Scenes/ThucHanhBaoTri.unity
+    guid: b5f6b2e9b4fab7b48a479dae18a4226c
+  - enabled: 1
     path: Assets/ProjectLopHoc/Generated/RuntimeZones/Zone_010.unity
     guid: 93608f875e9f64145ac8d0d69c5f9233
   - enabled: 1
