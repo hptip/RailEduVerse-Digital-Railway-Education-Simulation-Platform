@@ -145,6 +145,15 @@ public static class RayPipeline
                         RailPracticeSceneTrim.Shots(Path.Combine(Root, "Logs"));
                         Log("ảnh: Logs/trim_*.png");
                         break;
+                    case "bimprobe":
+                    case "bimcolor":
+                        BimRailColour.Run(step == "bimcolor");
+                        Log(BimRailColour.LastReport);
+                        break;
+                    case "bimshot":
+                        BimRailColour.Shots(Path.Combine(Root, "Logs"));
+                        Log("ảnh: Logs/bimray_*.png");
+                        break;
                     case "snapends":
                         SnapEnds();
                         break;
