@@ -120,6 +120,15 @@ public partial class RailPracticeManager
     void CancelProcedure(bool notify)
     {
         if (_proc == null) return;
+        if (_proc.restored)
+        {
+            // Đã sửa xong (chỉ còn kiểm tra lại / chụp ảnh): không "huỷ" về trạng thái lỗi được → kết thúc quy trình, ghi nhận thiếu bước.
+            // Trước đây huỷ ở bước này làm chi tiết coi như đã sửa nhưng bài hướng dẫn kẹt ở bước cũ (mũi tên vẫn chỉ, bấm báo "không cần xử lý").
+            _proc.errors++;
+            if (notify) Toast("<color=#FFD77A>Kết thúc quy trình:</color> chi tiết đã sửa nhưng thiếu bước kiểm tra lại / chụp ảnh (ghi nhận thao tác sai).");
+            CompleteProcedure();
+            return;
+        }
         CleanupStepObjects();
         // cấu kiện đang cầm/đã nhấc mà chưa lắp xong: trả về hiện trạng có lỗi
         if (!_proc.restored)
@@ -400,7 +409,7 @@ public partial class RailPracticeManager
     void ProcOnTool(int tool)
     {
         if (_proc == null || _proc.Cur == null || _proc.Cur.kind != StepKind.Verify) return;
-        if (!Matches(_proc.rec, _pickPart) && !_proc.rec.part.Same(_pickPart)) return;
+        if (!Matches(_proc.rec, _pickPart) && !_proc.rec.part.Same(_pickPart)) { Toast("Đây không phải chi tiết vừa xử lý – bấm vào đúng chi tiết ở <color=#FFD77A>vòng chỉ dẫn</color> rồi đo lại."); return; }
         if (tool != _proc.Cur.tool) { ProcError($"\"{CheckToolNames[tool]}\" không phải dụng cụ để nghiệm thu lỗi này."); return; }
         ClosePick();
         NextProcStep("Kết quả kiểm tra lại đạt yêu cầu.");
@@ -589,7 +598,13 @@ public partial class RailPracticeManager
     void ProcSimulateAll()
     {
         int guard = 0;
-        while (_proc != null && _proc.Cur != null && guard++ < 40)
+        while (_proc != null && _proc.Cur != null && guard++ < 40) ProcSimulateStep();
+    }
+
+    /// <summary>Kiểm thử: làm đúng một bước của quy trình đang mở.</summary>
+    void ProcSimulateStep()
+    {
+        if (_proc == null || _proc.Cur == null) return;
         {
             var st = _proc.Cur;
             switch (st.kind)

@@ -616,7 +616,58 @@ public static class RailTrackUpgrade
     {
         var renderers = new List<MeshRenderer>();
         foreach (var root in scene.GetRootGameObjects()) renderers.AddRange(root.GetComponentsInChildren<MeshRenderer>(true));
-        string outDir = SceneOut + "/" + scene.name;
+        return UpgradeRenderers(renderers, scene.name, kit, kitMeshes, cache, report);
+    }
+
+    const string ZonePrefabDir = "Assets/ExternalBIM/ZoneBased/Resources/RouteBimZones";
+
+    /// <summary>Ray trong các khu vực tải động của scene Vòng đời (Resources/RouteBimZones/Zone_xxx): thay lưới cũ (xám)
+    /// bằng ray kiểu mới đã tô màu (thân gỉ, mặt lăn sáng) + module SKL chi tiết, giống ray trong scene.</summary>
+    [MenuItem("UTT/Ray kiểu mới/4. Nâng cấp ray trong các khu vực BIM (RouteBimZones)")]
+    internal static void UpgradeZonePrefabs()
+    {
+        if (!Ask("Ray kiểu mới", "Nâng cấp ray trong các prefab khu vực " + ZonePrefabDir + "?\nBản gốc được sao lưu vào thư mục Backups.", "Nâng cấp", "Hủy")) return;
+        var report = new System.Text.StringBuilder();
+        string backupDir = Path.Combine(Path.GetDirectoryName(Application.dataPath), "Backups", "RayCu_Zones_" + System.DateTime.Now.ToString("yyyyMMdd_HHmm"));
+        try
+        {
+            var kit = BuildKit(report);
+            var kitMeshes = KitAssets(kit);
+            var cache = new Dictionary<Mesh, (Mesh main, float[] mods)>();
+            Directory.CreateDirectory(backupDir);
+            if (!AssetDatabase.IsValidFolder(SceneOut)) AssetDatabase.CreateFolder("Assets/ProjectLopHoc/Generated", "RailUpgrade");
+            int total = 0;
+            foreach (string path in Directory.GetFiles(ZonePrefabDir, "*.prefab"))
+            {
+                string p = path.Replace('\\', '/');
+                File.Copy(p, Path.Combine(backupDir, Path.GetFileName(p)), true);
+                var root = PrefabUtility.LoadPrefabContents(p);
+                try
+                {
+                    var rs = new List<MeshRenderer>(root.GetComponentsInChildren<MeshRenderer>(true));
+                    int n = UpgradeRenderers(rs, "RouteBimZones", kit, kitMeshes, cache, report);
+                    if (n > 0) PrefabUtility.SaveAsPrefabAsset(root, p);
+                    report.AppendLine($"• {Path.GetFileNameWithoutExtension(p)}: nâng cấp {n} đối tượng ray.");
+                    total += n;
+                }
+                finally { PrefabUtility.UnloadPrefabContents(root); }
+            }
+            AssetDatabase.SaveAssets();
+            EditorUtility.ClearProgressBar();
+            Tell("Ray kiểu mới", report + $"\nTổng: {total}. Sao lưu: {backupDir}");
+        }
+        catch (System.Exception ex)
+        {
+            EditorUtility.ClearProgressBar();
+            Debug.LogException(ex);
+            if (Silent) throw;
+            Tell("Ray kiểu mới", "Lỗi: " + ex.Message + "\nBản gốc đã sao lưu ở " + backupDir);
+        }
+    }
+
+    static int UpgradeRenderers(List<MeshRenderer> renderers, string outName, Kit kit, (Mesh main, Mesh det) kitMeshes, Dictionary<Mesh, (Mesh main, float[] mods)> cache, System.Text.StringBuilder report)
+    {
+        string outDir = SceneOut + "/" + outName;
         int n = 0, i = 0, fails = 0;
         foreach (var r in renderers)
         {
@@ -626,7 +677,7 @@ public static class RailTrackUpgrade
             var mf = r.GetComponent<MeshFilter>();
             if (mf == null || mf.sharedMesh == null || r.GetComponent<RailSklModules>() != null) continue;
             var old = mf.sharedMesh;
-            EditorUtility.DisplayProgressBar("Ray kiểu mới", $"{scene.name}: {r.name}", (float)i / renderers.Count);
+            EditorUtility.DisplayProgressBar("Ray kiểu mới", $"{outName}: {r.name}", (float)i / renderers.Count);
             if (!cache.TryGetValue(old, out var res))
             {
                 if (!Upgrade(old, kit, out var main, out var mods, out string why))
@@ -635,7 +686,7 @@ public static class RailTrackUpgrade
                     if (why != "không có ray" && fails++ < 8) report.AppendLine($"  – {r.name}: bỏ qua ({why})");
                     continue;
                 }
-                if (!AssetDatabase.IsValidFolder(outDir)) AssetDatabase.CreateFolder(SceneOut, scene.name);
+                if (!AssetDatabase.IsValidFolder(outDir)) AssetDatabase.CreateFolder(SceneOut, outName);
                 string safe = string.Join("_", old.name.Split(Path.GetInvalidFileNameChars()));
                 string mp = $"{outDir}/{safe}_SKL.asset";
                 WriteMesh(main, mp);

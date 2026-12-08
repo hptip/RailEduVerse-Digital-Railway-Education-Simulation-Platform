@@ -557,6 +557,7 @@ GameObject:
   - component: {fileID: 3045658301483725997}
   - component: {fileID: 805986509884979961}
   - component: {fileID: 6336318295876883687}
+  - component: {fileID: 4594391406057126702}
   m_Layer: 0
   m_Name: Track_Right
   m_TagString: Untagged
@@ -586,7 +587,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 645574744503210858}
-  m_Mesh: {fileID: 4300000, guid: 35e74df5f46ebed4a8b5e1f8f7ff8167, type: 2}
+  m_Mesh: {fileID: 4300000, guid: 3f4bf20029095de41a5e6bc9da3a1e91, type: 2}
 --- !u!23 &6336318295876883687
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -636,6 +637,108 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &4594391406057126702
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 645574744503210858}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e159fcde022e7f469a9bf572ba5b5bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RailSklModules
+  main: {fileID: 4300000, guid: 6be742e1b4c5e1d40a9e08e5ea872a7c, type: 2}
+  detail: {fileID: 4300000, guid: e95fe65fa10076940b57d91972550875, type: 2}
+  material: {fileID: 2100000, guid: 5c5223bb1a3733343930cfb912877af9, type: 2}
+  modules:
+  - 0.4894933
+  - 0.36157495
+  - -0.14582561
+  - 97.49483
+  - 0.99967724
+  - 3.4629295
+  - 0.36157966
+  - -0.5372389
+  - 97.50324
+  - 0.99967724
+  - 6.436309
+  - 0.36158437
+  - -0.9290639
+  - 97.510704
+  - 0.99967724
+  - 9.409637
+  - 0.361589
+  - -1.3212509
+  - 97.517204
+  - 0.99967724
+  - 12.382923
+  - 0.36159372
+  - -1.7137504
+  - 97.52275
+  - 0.99967724
+  - 15.356173
+  - 0.36159843
+  - -2.1065128
+  - 97.52734
+  - 0.99967724
+  - 18.329391
+  - 0.36160308
+  - -2.499488
+  - 97.530975
+  - 0.99967724
+  - 21.302591
+  - 0.3616078
+  - -2.8926272
+  - 97.53365
+  - 0.99967724
+  - 24.275772
+  - 0.3616125
+  - -3.2858803
+  - 97.53537
+  - 0.99967724
+  - 27.248945
+  - 0.36161715
+  - -3.6791975
+  - 97.53613
+  - 0.99967724
+  - 30.222115
+  - 0.36162186
+  - -4.0725293
+  - 97.535934
+  - 0.99967724
+  - 33.195293
+  - 0.36162657
+  - -4.4658265
+  - 97.53478
+  - 0.99967724
+  - 36.16848
+  - 0.36163127
+  - -4.8590384
+  - 97.53267
+  - 0.99967724
+  - 39.141685
+  - 0.36163592
+  - -5.2521167
+  - 97.529594
+  - 0.99967724
+  - 42.114918
+  - 0.36164063
+  - -5.6450105
+  - 97.52557
+  - 0.99967724
+  - 45.08818
+  - 0.36164534
+  - -6.0376706
+  - 97.52059
+  - 0.99967724
+  - 48.06148
+  - 0.36165
+  - -6.4300475
+  - 97.514656
+  - 0.99967724
+  detailDistance: 70
 --- !u!1 &721627121487119430
 GameObject:
   m_ObjectHideFlags: 0
@@ -1103,6 +1206,7 @@ GameObject:
   - component: {fileID: 6473170266004023830}
   - component: {fileID: 6019774488579523676}
   - component: {fileID: 2309133911676024259}
+  - component: {fileID: 8370712026937378461}
   m_Layer: 0
   m_Name: Track_Right
   m_TagString: Untagged
@@ -1132,7 +1236,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1191205451655616733}
-  m_Mesh: {fileID: 4300000, guid: f30654c5427a34c42b3525023588cd40, type: 2}
+  m_Mesh: {fileID: 4300000, guid: 4ab9d0f292738134e955198c0a1ad7be, type: 2}
 --- !u!23 &2309133911676024259
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1182,6 +1286,108 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &8370712026937378461
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1191205451655616733}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e159fcde022e7f469a9bf572ba5b5bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RailSklModules
+  main: {fileID: 4300000, guid: 6be742e1b4c5e1d40a9e08e5ea872a7c, type: 2}
+  detail: {fileID: 4300000, guid: e95fe65fa10076940b57d91972550875, type: 2}
+  material: {fileID: 2100000, guid: 5c5223bb1a3733343930cfb912877af9, type: 2}
+  modules:
+  - -48.082268
+  - 0.36171377
+  - 6.2816334
+  - 97.58199
+  - 0.99977154
+  - -45.10914
+  - 0.36171
+  - 5.886153
+  - 97.57193
+  - 0.99977154
+  - -42.13594
+  - 0.36170626
+  - 5.491178
+  - 97.562515
+  - 0.99977154
+  - -39.16268
+  - 0.36170244
+  - 5.0966744
+  - 97.55377
+  - 0.99977154
+  - -36.189365
+  - 0.3616987
+  - 4.7026076
+  - 97.54567
+  - 0.99977154
+  - -33.215992
+  - 0.36169493
+  - 4.3089433
+  - 97.53822
+  - 0.99977154
+  - -30.242569
+  - 0.36169118
+  - 3.915649
+  - 97.53144
+  - 0.99977154
+  - -27.269104
+  - 0.36168736
+  - 3.5226893
+  - 97.52531
+  - 0.99977154
+  - -24.295597
+  - 0.3616836
+  - 3.130031
+  - 97.51983
+  - 0.99977154
+  - -21.322054
+  - 0.36167985
+  - 2.73764
+  - 97.515015
+  - 0.99977154
+  - -18.34848
+  - 0.3616761
+  - 2.3454819
+  - 97.51085
+  - 0.99977154
+  - -15.374879
+  - 0.36167228
+  - 1.9535226
+  - 97.50734
+  - 0.99977154
+  - -12.4012575
+  - 0.36166853
+  - 1.5617287
+  - 97.504486
+  - 0.99977154
+  - -9.427616
+  - 0.36166477
+  - 1.1700659
+  - 97.50228
+  - 0.99977154
+  - -6.453963
+  - 0.36166102
+  - 0.77850026
+  - 97.50074
+  - 0.99977154
+  - -3.4803019
+  - 0.3616572
+  - 0.38699746
+  - 97.499855
+  - 0.99977154
+  - -0.50663704
+  - 0.36165345
+  - -0.0044760397
+  - 97.49962
+  - 0.99977154
+  detailDistance: 70
 --- !u!1 &1220152817121484002
 GameObject:
   m_ObjectHideFlags: 0
@@ -1409,6 +1615,7 @@ GameObject:
   - component: {fileID: 2440207100292671976}
   - component: {fileID: 7896517213552034887}
   - component: {fileID: 4597048809975581297}
+  - component: {fileID: 6604230332075938379}
   m_Layer: 0
   m_Name: Track_Left
   m_TagString: Untagged
@@ -1438,7 +1645,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1452086334289633316}
-  m_Mesh: {fileID: 4300000, guid: 133f56d2c0a5b2240b07fc5b7224bdae, type: 2}
+  m_Mesh: {fileID: 4300000, guid: 6c41e36f2ec128d48a9cb82cea9ad9b4, type: 2}
 --- !u!23 &4597048809975581297
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1488,6 +1695,103 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &6604230332075938379
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1452086334289633316}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e159fcde022e7f469a9bf572ba5b5bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RailSklModules
+  main: {fileID: 4300000, guid: 6be742e1b4c5e1d40a9e08e5ea872a7c, type: 2}
+  detail: {fileID: 4300000, guid: e95fe65fa10076940b57d91972550875, type: 2}
+  material: {fileID: 2100000, guid: 5c5223bb1a3733343930cfb912877af9, type: 2}
+  modules:
+  - -47.093613
+  - 0.3616848
+  - 6.168207
+  - 97.52446
+  - 0.99992484
+  - -44.11969
+  - 0.3616823
+  - 5.7752495
+  - 97.529755
+  - 0.99992484
+  - -41.145798
+  - 0.36167985
+  - 5.3820252
+  - 97.53476
+  - 0.99992484
+  - -38.171944
+  - 0.36167735
+  - 4.9885483
+  - 97.53948
+  - 0.99992484
+  - -35.198116
+  - 0.3616749
+  - 4.5948334
+  - 97.543915
+  - 0.99992484
+  - -32.22432
+  - 0.3616724
+  - 4.2008967
+  - 97.54805
+  - 0.99992484
+  - -29.250551
+  - 0.36166996
+  - 3.806752
+  - 97.55191
+  - 0.99992484
+  - -26.27681
+  - 0.36166745
+  - 3.412414
+  - 97.55548
+  - 0.99992484
+  - -23.30309
+  - 0.361665
+  - 3.0178983
+  - 97.55877
+  - 0.99992484
+  - -20.32939
+  - 0.3616625
+  - 2.6232195
+  - 97.561775
+  - 0.99992484
+  - -17.355713
+  - 0.36166006
+  - 2.2283926
+  - 97.56448
+  - 0.99992484
+  - -14.382052
+  - 0.36165756
+  - 1.8334323
+  - 97.56691
+  - 0.99992484
+  - -11.408406
+  - 0.36165512
+  - 1.4383533
+  - 97.569046
+  - 0.99992484
+  - -8.434775
+  - 0.36165267
+  - 1.043171
+  - 97.5709
+  - 0.99992484
+  - -5.4611554
+  - 0.36165017
+  - 0.6478997
+  - 97.57247
+  - 0.99992484
+  - -2.4875455
+  - 0.36164773
+  - 0.25255477
+  - 97.573746
+  - 0.99992484
+  detailDistance: 70
 --- !u!1 &1556173758801444851
 GameObject:
   m_ObjectHideFlags: 0
@@ -2705,6 +3009,7 @@ GameObject:
   - component: {fileID: 6610892412821533098}
   - component: {fileID: 3023067382625834358}
   - component: {fileID: 3366023619456508152}
+  - component: {fileID: 6605107666041616931}
   m_Layer: 0
   m_Name: Track_Right
   m_TagString: Untagged
@@ -2734,7 +3039,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2500130013419065532}
-  m_Mesh: {fileID: 4300000, guid: 06d47d1d58e564e4cab32a22c247d7ec, type: 2}
+  m_Mesh: {fileID: 4300000, guid: b1fc30f45d9e3674b8decf641e592671, type: 2}
 --- !u!23 &3366023619456508152
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -2784,6 +3089,108 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &6605107666041616931
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2500130013419065532}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e159fcde022e7f469a9bf572ba5b5bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RailSklModules
+  main: {fileID: 4300000, guid: 6be742e1b4c5e1d40a9e08e5ea872a7c, type: 2}
+  detail: {fileID: 4300000, guid: e95fe65fa10076940b57d91972550875, type: 2}
+  material: {fileID: 2100000, guid: 5c5223bb1a3733343930cfb912877af9, type: 2}
+  modules:
+  - 1.477698
+  - 0.36165828
+  - -0.27292943
+  - 97.61601
+  - 1.0000193
+  - 4.451285
+  - 0.36166048
+  - -0.67060935
+  - 97.61871
+  - 1.0000193
+  - 7.424855
+  - 0.3616627
+  - -1.0684192
+  - 97.621
+  - 1.0000193
+  - 10.398409
+  - 0.3616649
+  - -1.4663363
+  - 97.62286
+  - 1.0000193
+  - 13.371952
+  - 0.3616671
+  - -1.8643394
+  - 97.62431
+  - 1.0000193
+  - 16.345488
+  - 0.3616693
+  - -2.262407
+  - 97.62535
+  - 1.0000193
+  - 19.319016
+  - 0.3616715
+  - -2.6605177
+  - 97.62596
+  - 1.0000193
+  - 22.292543
+  - 0.36167365
+  - -3.0586495
+  - 97.62616
+  - 1.0000193
+  - 25.26607
+  - 0.36167586
+  - -3.4567807
+  - 97.625946
+  - 1.0000193
+  - 28.2396
+  - 0.36167806
+  - -3.8548896
+  - 97.625305
+  - 1.0000193
+  - 31.213135
+  - 0.36168027
+  - -4.252955
+  - 97.62426
+  - 1.0000193
+  - 34.186676
+  - 0.36168247
+  - -4.6509547
+  - 97.62279
+  - 1.0000193
+  - 37.160233
+  - 0.36168468
+  - -5.048867
+  - 97.6209
+  - 1.0000193
+  - 40.133804
+  - 0.3616869
+  - -5.4466715
+  - 97.61859
+  - 1.0000193
+  - 43.107388
+  - 0.3616891
+  - -5.8443446
+  - 97.615875
+  - 1.0000193
+  - 46.080997
+  - 0.36169124
+  - -6.2418666
+  - 97.61274
+  - 1.0000193
+  - 49.054626
+  - 0.36169344
+  - -6.6392145
+  - 97.609184
+  - 1.0000193
+  detailDistance: 70
 --- !u!1 &2504172673127287995
 GameObject:
   m_ObjectHideFlags: 0
@@ -3791,6 +4198,7 @@ GameObject:
   - component: {fileID: 9004808965957088186}
   - component: {fileID: 3509115537440644893}
   - component: {fileID: 8994573917140589393}
+  - component: {fileID: 373648782779627273}
   m_Layer: 0
   m_Name: Track_Left
   m_TagString: Untagged
@@ -3820,7 +4228,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3248064127391531732}
-  m_Mesh: {fileID: 4300000, guid: 69644566b40cb2f469cef52e55e74212, type: 2}
+  m_Mesh: {fileID: 4300000, guid: 6016cb7f952ca344a839c212d042fe49, type: 2}
 --- !u!23 &8994573917140589393
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -3870,6 +4278,103 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &373648782779627273
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3248064127391531732}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e159fcde022e7f469a9bf572ba5b5bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RailSklModules
+  main: {fileID: 4300000, guid: 6be742e1b4c5e1d40a9e08e5ea872a7c, type: 2}
+  detail: {fileID: 4300000, guid: e95fe65fa10076940b57d91972550875, type: 2}
+  material: {fileID: 2100000, guid: 5c5223bb1a3733343930cfb912877af9, type: 2}
+  modules:
+  - -46.0939
+  - 0.36173856
+  - 6.053833
+  - 97.565865
+  - 0.9997048
+  - -43.120876
+  - 0.36173308
+  - 5.6589103
+  - 97.567406
+  - 0.9997048
+  - -40.147865
+  - 0.3617276
+  - 5.263903
+  - 97.56911
+  - 0.9997048
+  - -37.17487
+  - 0.36172205
+  - 4.8688025
+  - 97.57099
+  - 0.9997048
+  - -34.20188
+  - 0.36171657
+  - 4.4736004
+  - 97.57304
+  - 0.9997048
+  - -31.228916
+  - 0.36171108
+  - 4.0782886
+  - 97.57525
+  - 0.9997048
+  - -28.25596
+  - 0.36170554
+  - 3.6828568
+  - 97.57763
+  - 0.9997048
+  - -25.283024
+  - 0.36170006
+  - 3.287297
+  - 97.58018
+  - 0.9997048
+  - -22.310102
+  - 0.36169457
+  - 2.8916006
+  - 97.58289
+  - 0.9997048
+  - -19.337202
+  - 0.36168903
+  - 2.4957588
+  - 97.58578
+  - 0.9997048
+  - -16.364319
+  - 0.36168355
+  - 2.099763
+  - 97.58884
+  - 0.9997048
+  - -13.391459
+  - 0.36167806
+  - 1.7036043
+  - 97.59206
+  - 0.9997048
+  - -10.418621
+  - 0.36167258
+  - 1.3072739
+  - 97.59544
+  - 0.9997048
+  - -7.445807
+  - 0.36166704
+  - 0.9107634
+  - 97.599
+  - 0.9997048
+  - -4.4730144
+  - 0.36166155
+  - 0.5140636
+  - 97.60272
+  - 0.9997048
+  - -1.50025
+  - 0.36165607
+  - 0.117166236
+  - 97.60661
+  - 0.9997048
+  detailDistance: 70
 --- !u!1 &3390607117472697969
 GameObject:
   m_ObjectHideFlags: 0
@@ -4343,6 +4848,7 @@ GameObject:
   - component: {fileID: 5320197002180850465}
   - component: {fileID: 8410810624323297220}
   - component: {fileID: 3421915489685989300}
+  - component: {fileID: 140755858953538154}
   m_Layer: 0
   m_Name: Track_Left
   m_TagString: Untagged
@@ -4372,7 +4878,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3806770550825916175}
-  m_Mesh: {fileID: 4300000, guid: e14ae19a79dceab4183f3cd37550b32d, type: 2}
+  m_Mesh: {fileID: 4300000, guid: 53f2a1be53ff13b45a3a41410a513cf7, type: 2}
 --- !u!23 &3421915489685989300
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -4422,6 +4928,103 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &140755858953538154
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3806770550825916175}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e159fcde022e7f469a9bf572ba5b5bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RailSklModules
+  main: {fileID: 4300000, guid: 6be742e1b4c5e1d40a9e08e5ea872a7c, type: 2}
+  detail: {fileID: 4300000, guid: e95fe65fa10076940b57d91972550875, type: 2}
+  material: {fileID: 2100000, guid: 5c5223bb1a3733343930cfb912877af9, type: 2}
+  modules:
+  - -47.08299
+  - 0.36176997
+  - 6.2730536
+  - 97.65413
+  - 0.9998946
+  - -44.11001
+  - 0.36170244
+  - 5.873504
+  - 97.65459
+  - 0.9998946
+  - -41.13703
+  - 0.36163485
+  - 5.473918
+  - 97.65554
+  - 0.9998946
+  - -38.164062
+  - 0.36156732
+  - 5.07427
+  - 97.65698
+  - 0.9998946
+  - -35.191105
+  - 0.3614998
+  - 4.674534
+  - 97.65892
+  - 0.9998946
+  - -32.218155
+  - 0.36143225
+  - 4.274685
+  - 97.66135
+  - 0.9998946
+  - -29.245234
+  - 0.36136472
+  - 3.8746972
+  - 97.66426
+  - 0.9998946
+  - -26.27233
+  - 0.3612972
+  - 3.4745452
+  - 97.66766
+  - 0.9998946
+  - -23.299448
+  - 0.36122966
+  - 3.0742037
+  - 97.67156
+  - 0.9998946
+  - -20.326597
+  - 0.36116213
+  - 2.6736472
+  - 97.67595
+  - 0.9998946
+  - -17.353779
+  - 0.3610946
+  - 2.27285
+  - 97.68083
+  - 0.9998946
+  - -14.380992
+  - 0.36102706
+  - 1.8717868
+  - 97.6862
+  - 0.9998946
+  - -11.408245
+  - 0.36095953
+  - 1.470432
+  - 97.69206
+  - 0.9998946
+  - -8.435537
+  - 0.360892
+  - 1.0687602
+  - 97.69841
+  - 0.9998946
+  - -5.4628763
+  - 0.3608244
+  - 0.6667459
+  - 97.70525
+  - 0.9998946
+  - -2.4902627
+  - 0.36075687
+  - 0.26436362
+  - 97.712585
+  - 0.9998946
+  detailDistance: 70
 --- !u!1 &4030192624735043072
 GameObject:
   m_ObjectHideFlags: 0
@@ -4973,6 +5576,7 @@ GameObject:
   - component: {fileID: 7003889637896445555}
   - component: {fileID: 3948297724602199790}
   - component: {fileID: 8729376129198987463}
+  - component: {fileID: 1578173037681128249}
   m_Layer: 0
   m_Name: Track_Right
   m_TagString: Untagged
@@ -5002,7 +5606,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4611162723692672494}
-  m_Mesh: {fileID: 4300000, guid: dadd856d05ce6714c85df4ae721b857b, type: 2}
+  m_Mesh: {fileID: 4300000, guid: cc6089d70113fd041957afd0473a5989, type: 2}
 --- !u!23 &8729376129198987463
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -5052,6 +5656,103 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &1578173037681128249
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4611162723692672494}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e159fcde022e7f469a9bf572ba5b5bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RailSklModules
+  main: {fileID: 4300000, guid: 6be742e1b4c5e1d40a9e08e5ea872a7c, type: 2}
+  detail: {fileID: 4300000, guid: e95fe65fa10076940b57d91972550875, type: 2}
+  material: {fileID: 2100000, guid: 5c5223bb1a3733343930cfb912877af9, type: 2}
+  modules:
+  - -47.090767
+  - 0.36169332
+  - 6.279211
+  - 97.697815
+  - 1.0001101
+  - -44.117416
+  - 0.36169112
+  - 5.8776407
+  - 97.685814
+  - 1.0001101
+  - -41.143997
+  - 0.36168885
+  - 5.476637
+  - 97.67599
+  - 1.0001101
+  - -38.170513
+  - 0.36168665
+  - 5.0760875
+  - 97.66832
+  - 1.0001101
+  - -35.196987
+  - 0.36168438
+  - 4.67588
+  - 97.66281
+  - 1.0001101
+  - -32.223427
+  - 0.36168212
+  - 4.2759023
+  - 97.65947
+  - 1.0001101
+  - -29.249853
+  - 0.3616799
+  - 3.8760414
+  - 97.6583
+  - 1.0001101
+  - -26.27628
+  - 0.36167765
+  - 3.4761856
+  - 97.65928
+  - 1.0001101
+  - -23.30272
+  - 0.36167544
+  - 3.076222
+  - 97.66244
+  - 1.0001101
+  - -20.32919
+  - 0.36167318
+  - 2.6760387
+  - 97.667755
+  - 1.0001101
+  - -17.3557
+  - 0.3616709
+  - 2.2755232
+  - 97.67524
+  - 1.0001101
+  - -14.382272
+  - 0.3616687
+  - 1.8745632
+  - 97.68488
+  - 1.0001101
+  - -11.408916
+  - 0.36166644
+  - 1.4730463
+  - 97.69669
+  - 1.0001101
+  - -8.435651
+  - 0.36166424
+  - 1.0708599
+  - 97.71066
+  - 1.0001101
+  - -5.4624867
+  - 0.36166197
+  - 0.6678922
+  - 97.72681
+  - 1.0001101
+  - -2.4894426
+  - 0.3616597
+  - 0.26403028
+  - 97.74511
+  - 1.0001101
+  detailDistance: 70
 --- !u!1 &4639862262535447469
 GameObject:
   m_ObjectHideFlags: 0
@@ -5243,6 +5944,7 @@ GameObject:
   - component: {fileID: 3740496183702086288}
   - component: {fileID: 4843539272911107506}
   - component: {fileID: 996070319677006693}
+  - component: {fileID: 305174934507162981}
   m_Layer: 0
   m_Name: Track_Left
   m_TagString: Untagged
@@ -5272,7 +5974,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4828183265389891738}
-  m_Mesh: {fileID: 4300000, guid: 6616ea1b31c47a8439bb6a56b8282819, type: 2}
+  m_Mesh: {fileID: 4300000, guid: 892a6a6d30475514c97afc02b72c51e9, type: 2}
 --- !u!23 &996070319677006693
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -5322,6 +6024,108 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &305174934507162981
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4828183265389891738}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e159fcde022e7f469a9bf572ba5b5bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RailSklModules
+  main: {fileID: 4300000, guid: 6be742e1b4c5e1d40a9e08e5ea872a7c, type: 2}
+  detail: {fileID: 4300000, guid: e95fe65fa10076940b57d91972550875, type: 2}
+  material: {fileID: 2100000, guid: 5c5223bb1a3733343930cfb912877af9, type: 2}
+  modules:
+  - 1.4787853
+  - 0.36155254
+  - -0.2720899
+  - 97.62075
+  - 0.99989325
+  - 4.4520135
+  - 0.36165386
+  - -0.66965985
+  - 97.61181
+  - 0.99989325
+  - 7.4253006
+  - 0.36175513
+  - -1.0667828
+  - 97.603516
+  - 0.99989325
+  - 10.398645
+  - 0.3618564
+  - -1.4634926
+  - 97.59588
+  - 0.99989325
+  - 13.372042
+  - 0.36195767
+  - -1.8598236
+  - 97.588905
+  - 0.99989325
+  - 16.345486
+  - 0.362059
+  - -2.2558095
+  - 97.58259
+  - 0.99989325
+  - 19.318972
+  - 0.36216027
+  - -2.6514854
+  - 97.57693
+  - 0.99989325
+  - 22.292496
+  - 0.36226153
+  - -3.0468848
+  - 97.57194
+  - 0.99989325
+  - 25.26605
+  - 0.3623628
+  - -3.4420424
+  - 97.567604
+  - 0.99989325
+  - 28.239637
+  - 0.36246413
+  - -3.8369915
+  - 97.56392
+  - 0.99989325
+  - 31.213245
+  - 0.3625654
+  - -4.231767
+  - 97.5609
+  - 0.99989325
+  - 34.186874
+  - 0.36266667
+  - -4.626403
+  - 97.55854
+  - 0.99989325
+  - 37.160515
+  - 0.36276793
+  - -5.0209336
+  - 97.55684
+  - 0.99989325
+  - 40.134167
+  - 0.36286926
+  - -5.4153934
+  - 97.55579
+  - 0.99989325
+  - 43.107826
+  - 0.36297053
+  - -5.8098154
+  - 97.55541
+  - 0.99989325
+  - 46.08148
+  - 0.3630718
+  - -6.2042356
+  - 97.55568
+  - 0.99989325
+  - 49.055134
+  - 0.36317307
+  - -6.5986867
+  - 97.55662
+  - 0.99989325
+  detailDistance: 70
 --- !u!1 &4844315639708152308
 GameObject:
   m_ObjectHideFlags: 0
@@ -5333,6 +6137,7 @@ GameObject:
   - component: {fileID: 3721851800615773177}
   - component: {fileID: 4812201674799883665}
   - component: {fileID: 6034601452182454697}
+  - component: {fileID: 2296386234791101220}
   m_Layer: 0
   m_Name: Track_Right
   m_TagString: Untagged
@@ -5362,7 +6167,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4844315639708152308}
-  m_Mesh: {fileID: 4300000, guid: 1ab999a90f2aa5d49827cc072c7f31e6, type: 2}
+  m_Mesh: {fileID: 4300000, guid: 0dc82e20a1e3df34b8eb861a0351a662, type: 2}
 --- !u!23 &6034601452182454697
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -5412,6 +6217,108 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &2296386234791101220
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4844315639708152308}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e159fcde022e7f469a9bf572ba5b5bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RailSklModules
+  main: {fileID: 4300000, guid: 6be742e1b4c5e1d40a9e08e5ea872a7c, type: 2}
+  detail: {fileID: 4300000, guid: e95fe65fa10076940b57d91972550875, type: 2}
+  material: {fileID: 2100000, guid: 5c5223bb1a3733343930cfb912877af9, type: 2}
+  modules:
+  - 0.48825502
+  - 0.36161333
+  - -0.14249451
+  - 97.69137
+  - 1.0002332
+  - 3.461939
+  - 0.36161804
+  - -0.54439163
+  - 97.70244
+  - 1.0002332
+  - 6.4355474
+  - 0.3616227
+  - -0.94684714
+  - 97.71291
+  - 1.0002332
+  - 9.409079
+  - 0.36162734
+  - -1.3498303
+  - 97.722786
+  - 1.0002332
+  - 12.382544
+  - 0.36163205
+  - -1.7533103
+  - 97.732056
+  - 1.0002332
+  - 15.355942
+  - 0.3616367
+  - -2.1572556
+  - 97.74073
+  - 1.0002332
+  - 18.32928
+  - 0.36164135
+  - -2.5616353
+  - 97.7488
+  - 1.0002332
+  - 21.302565
+  - 0.361646
+  - -2.9664185
+  - 97.75629
+  - 1.0002332
+  - 24.275797
+  - 0.3616507
+  - -3.3715742
+  - 97.76316
+  - 1.0002332
+  - 27.24898
+  - 0.36165535
+  - -3.7770708
+  - 97.76945
+  - 1.0002332
+  - 30.22212
+  - 0.36166
+  - -4.182878
+  - 97.77512
+  - 1.0002332
+  - 33.195225
+  - 0.3616647
+  - -4.588964
+  - 97.78021
+  - 1.0002332
+  - 36.16829
+  - 0.36166936
+  - -4.995299
+  - 97.78469
+  - 1.0002332
+  - 39.141327
+  - 0.361674
+  - -5.4018507
+  - 97.788574
+  - 1.0002332
+  - 42.11434
+  - 0.36167866
+  - -5.808588
+  - 97.79187
+  - 1.0002332
+  - 45.08733
+  - 0.36168337
+  - -6.215481
+  - 97.794556
+  - 1.0002332
+  - 48.0603
+  - 0.36168802
+  - -6.622497
+  - 97.796646
+  - 1.0002332
+  detailDistance: 70
 --- !u!1 &5097871948851090011
 GameObject:
   m_ObjectHideFlags: 0
@@ -5696,6 +6603,7 @@ GameObject:
   - component: {fileID: 2454442009960332618}
   - component: {fileID: 3592806945836509352}
   - component: {fileID: 7243668787679157973}
+  - component: {fileID: 2985146572481150161}
   m_Layer: 0
   m_Name: Track_Left
   m_TagString: Untagged
@@ -5725,7 +6633,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5282906509858093082}
-  m_Mesh: {fileID: 4300000, guid: c5313f5abca99254991a10b3d1c28cbd, type: 2}
+  m_Mesh: {fileID: 4300000, guid: 7c75c1a3648f1e9488d7cfce680b899e, type: 2}
 --- !u!23 &7243668787679157973
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -5775,6 +6683,108 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &2985146572481150161
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5282906509858093082}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e159fcde022e7f469a9bf572ba5b5bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RailSklModules
+  main: {fileID: 4300000, guid: 6be742e1b4c5e1d40a9e08e5ea872a7c, type: 2}
+  detail: {fileID: 4300000, guid: e95fe65fa10076940b57d91972550875, type: 2}
+  material: {fileID: 2100000, guid: 5c5223bb1a3733343930cfb912877af9, type: 2}
+  modules:
+  - 0.48864597
+  - 0.36158288
+  - -0.14715049
+  - 97.47504
+  - 0.9997515
+  - 3.462408
+  - 0.36158794
+  - -0.537704
+  - 97.48873
+  - 0.9997515
+  - 6.4360747
+  - 0.36159295
+  - -0.92892694
+  - 97.500854
+  - 0.9997515
+  - 9.409663
+  - 0.361598
+  - -1.3207377
+  - 97.5114
+  - 0.9997515
+  - 12.383182
+  - 0.36160308
+  - -1.7130545
+  - 97.52037
+  - 0.9997515
+  - 15.356643
+  - 0.36160815
+  - -2.1057954
+  - 97.527756
+  - 0.9997515
+  - 18.330055
+  - 0.3616132
+  - -2.4988785
+  - 97.53357
+  - 0.9997515
+  - 21.303434
+  - 0.36161822
+  - -2.8922217
+  - 97.537796
+  - 0.9997515
+  - 24.276787
+  - 0.3616233
+  - -3.2857435
+  - 97.54044
+  - 0.9997515
+  - 27.250128
+  - 0.36162835
+  - -3.679362
+  - 97.54152
+  - 0.9997515
+  - 30.223467
+  - 0.36163342
+  - -4.072995
+  - 97.54101
+  - 0.9997515
+  - 33.196815
+  - 0.3616385
+  - -4.466561
+  - 97.538925
+  - 0.9997515
+  - 36.170185
+  - 0.36164355
+  - -4.859978
+  - 97.53526
+  - 0.9997515
+  - 39.14358
+  - 0.36164856
+  - -5.2531643
+  - 97.53003
+  - 0.9997515
+  - 42.117023
+  - 0.36165363
+  - -5.6460376
+  - 97.52321
+  - 0.9997515
+  - 45.090523
+  - 0.3616587
+  - -6.0385165
+  - 97.51481
+  - 0.9997515
+  - 48.064083
+  - 0.36166376
+  - -6.4305186
+  - 97.50483
+  - 0.9997515
+  detailDistance: 70
 --- !u!1 &5453066206764598066
 GameObject:
   m_ObjectHideFlags: 0
@@ -5907,6 +6917,7 @@ GameObject:
   - component: {fileID: 2320098928183124198}
   - component: {fileID: 8638755680752650609}
   - component: {fileID: 3534362114630753481}
+  - component: {fileID: 1156141429765194766}
   m_Layer: 0
   m_Name: Track_Left
   m_TagString: Untagged
@@ -5936,7 +6947,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5583909245495611391}
-  m_Mesh: {fileID: 4300000, guid: 60c64a4f364e8d74cb4395c967d43511, type: 2}
+  m_Mesh: {fileID: 4300000, guid: f50f2dd0ee98383428e168d2ecb032cc, type: 2}
 --- !u!23 &3534362114630753481
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -5986,6 +6997,113 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &1156141429765194766
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5583909245495611391}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e159fcde022e7f469a9bf572ba5b5bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RailSklModules
+  main: {fileID: 4300000, guid: 6be742e1b4c5e1d40a9e08e5ea872a7c, type: 2}
+  detail: {fileID: 4300000, guid: e95fe65fa10076940b57d91972550875, type: 2}
+  material: {fileID: 2100000, guid: 5c5223bb1a3733343930cfb912877af9, type: 2}
+  modules:
+  - -0.5066689
+  - 0.36165178
+  - -0.01413358
+  - 97.47352
+  - 0.9997837
+  - 2.467138
+  - 0.36164898
+  - -0.4047302
+  - 97.491554
+  - 0.9997837
+  - 5.440833
+  - 0.36164618
+  - -0.79620737
+  - 97.50744
+  - 0.9997837
+  - 8.414426
+  - 0.36164343
+  - -1.1884533
+  - 97.52118
+  - 0.9997837
+  - 11.387931
+  - 0.36164063
+  - -1.581356
+  - 97.53276
+  - 0.9997837
+  - 14.361364
+  - 0.36163783
+  - -1.9748039
+  - 97.54218
+  - 0.9997837
+  - 17.33474
+  - 0.36163503
+  - -2.3686852
+  - 97.54946
+  - 0.9997837
+  - 20.308077
+  - 0.3616323
+  - -2.7628882
+  - 97.55457
+  - 0.9997837
+  - 23.281382
+  - 0.3616295
+  - -3.157301
+  - 97.55755
+  - 0.9997837
+  - 26.254677
+  - 0.36162668
+  - -3.5518117
+  - 97.55835
+  - 0.9997837
+  - 29.227972
+  - 0.36162394
+  - -3.9463089
+  - 97.557014
+  - 0.9997837
+  - 32.201286
+  - 0.36162114
+  - -4.34068
+  - 97.55352
+  - 0.9997837
+  - 35.17463
+  - 0.36161834
+  - -4.7348146
+  - 97.54787
+  - 0.9997837
+  - 38.148018
+  - 0.36161554
+  - -5.1285996
+  - 97.54007
+  - 0.9997837
+  - 41.121468
+  - 0.3616128
+  - -5.521924
+  - 97.53011
+  - 0.9997837
+  - 44.094997
+  - 0.36161
+  - -5.9146748
+  - 97.518
+  - 0.9997837
+  - 47.06861
+  - 0.3616072
+  - -6.3067427
+  - 97.50373
+  - 0.9997837
+  - 50.042328
+  - 0.36160445
+  - -6.698013
+  - 97.48732
+  - 0.9997837
+  detailDistance: 70
 --- !u!1 &5643934747466120393
 GameObject:
   m_ObjectHideFlags: 0
@@ -5997,6 +7115,7 @@ GameObject:
   - component: {fileID: 6059305594741031031}
   - component: {fileID: 7841102826542931421}
   - component: {fileID: 7836415317381525473}
+  - component: {fileID: 4468355689895308323}
   m_Layer: 0
   m_Name: Track_Left
   m_TagString: Untagged
@@ -6026,7 +7145,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5643934747466120393}
-  m_Mesh: {fileID: 4300000, guid: 045da5d8bc8608c4992a8dce51cf13ae, type: 2}
+  m_Mesh: {fileID: 4300000, guid: 6061c109bae8309459ba53f758b22922, type: 2}
 --- !u!23 &7836415317381525473
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -6076,6 +7195,108 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &4468355689895308323
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5643934747466120393}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e159fcde022e7f469a9bf572ba5b5bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RailSklModules
+  main: {fileID: 4300000, guid: 6be742e1b4c5e1d40a9e08e5ea872a7c, type: 2}
+  detail: {fileID: 4300000, guid: e95fe65fa10076940b57d91972550875, type: 2}
+  material: {fileID: 2100000, guid: 5c5223bb1a3733343930cfb912877af9, type: 2}
+  modules:
+  - 0.4860241
+  - 0.36129022
+  - -0.14552847
+  - 97.65134
+  - 1.0000917
+  - 3.4595046
+  - 0.3612882
+  - -0.54564536
+  - 97.67583
+  - 1.0000917
+  - 6.4328203
+  - 0.36128616
+  - -0.94696856
+  - 97.697845
+  - 1.0000917
+  - 9.405992
+  - 0.36128414
+  - -1.3493705
+  - 97.71739
+  - 1.0000917
+  - 12.379031
+  - 0.3612821
+  - -1.7527223
+  - 97.734474
+  - 1.0000917
+  - 15.351958
+  - 0.36128008
+  - -2.156896
+  - 97.749084
+  - 1.0000917
+  - 18.324791
+  - 0.36127806
+  - -2.561764
+  - 97.76122
+  - 1.0000917
+  - 21.297544
+  - 0.36127603
+  - -2.967198
+  - 97.7709
+  - 1.0000917
+  - 24.27024
+  - 0.361274
+  - -3.373069
+  - 97.77809
+  - 1.0000917
+  - 27.242895
+  - 0.36127198
+  - -3.7792501
+  - 97.78283
+  - 1.0000917
+  - 30.215523
+  - 0.36126995
+  - -4.185612
+  - 97.78509
+  - 1.0000917
+  - 33.188145
+  - 0.36126792
+  - -4.5920277
+  - 97.784874
+  - 1.0000917
+  - 36.160774
+  - 0.36126596
+  - -4.9983683
+  - 97.782196
+  - 1.0000917
+  - 39.133434
+  - 0.36126393
+  - -5.4045057
+  - 97.77705
+  - 1.0000917
+  - 42.10614
+  - 0.3612619
+  - -5.810312
+  - 97.76943
+  - 1.0000917
+  - 45.078907
+  - 0.36125988
+  - -6.215659
+  - 97.75934
+  - 1.0000917
+  - 48.051754
+  - 0.36125785
+  - -6.620418
+  - 97.74678
+  - 1.0000917
+  detailDistance: 70
 --- !u!1 &5960428316853830509
 GameObject:
   m_ObjectHideFlags: 0
@@ -6177,6 +7398,7 @@ GameObject:
   - component: {fileID: 755975691171146939}
   - component: {fileID: 2690924466664507439}
   - component: {fileID: 9004008474395620049}
+  - component: {fileID: 939691198335702483}
   m_Layer: 0
   m_Name: Track_Left
   m_TagString: Untagged
@@ -6206,7 +7428,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6063623951574566401}
-  m_Mesh: {fileID: 4300000, guid: d4e88ff739feb8c4fb1b05d5a8302614, type: 2}
+  m_Mesh: {fileID: 4300000, guid: 56e48a6cddf1cb448a42362f8f016d79, type: 2}
 --- !u!23 &9004008474395620049
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -6256,6 +7478,103 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &939691198335702483
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6063623951574566401}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e159fcde022e7f469a9bf572ba5b5bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RailSklModules
+  main: {fileID: 4300000, guid: 6be742e1b4c5e1d40a9e08e5ea872a7c, type: 2}
+  detail: {fileID: 4300000, guid: e95fe65fa10076940b57d91972550875, type: 2}
+  material: {fileID: 2100000, guid: 5c5223bb1a3733343930cfb912877af9, type: 2}
+  modules:
+  - -46.09994
+  - 0.3627261
+  - 6.0797973
+  - 97.69527
+  - 0.9999068
+  - -43.127094
+  - 0.36271745
+  - 5.6788235
+  - 97.66854
+  - 0.9999068
+  - -40.154083
+  - 0.36270887
+  - 5.2791495
+  - 97.64524
+  - 0.9999068
+  - -37.180927
+  - 0.36270028
+  - 4.8805966
+  - 97.62535
+  - 0.9999068
+  - -34.207645
+  - 0.36269164
+  - 4.482988
+  - 97.60888
+  - 0.9999068
+  - -31.23427
+  - 0.36268306
+  - 4.0861454
+  - 97.59583
+  - 0.9999068
+  - -28.260815
+  - 0.36267447
+  - 3.689891
+  - 97.5862
+  - 0.9999068
+  - -25.287308
+  - 0.36266583
+  - 3.2940485
+  - 97.579994
+  - 0.9999068
+  - -22.31377
+  - 0.36265725
+  - 2.8984396
+  - 97.577194
+  - 0.9999068
+  - -19.340223
+  - 0.36264867
+  - 2.502887
+  - 97.57783
+  - 0.9999068
+  - -16.366695
+  - 0.36264002
+  - 2.1072125
+  - 97.58188
+  - 0.9999068
+  - -13.393204
+  - 0.36263144
+  - 1.7112392
+  - 97.58935
+  - 0.9999068
+  - -10.419775
+  - 0.3626228
+  - 1.3147895
+  - 97.600235
+  - 0.9999068
+  - -7.44643
+  - 0.3626142
+  - 0.9176855
+  - 97.61455
+  - 0.9999068
+  - -4.4731936
+  - 0.36260563
+  - 0.5197498
+  - 97.63227
+  - 0.9999068
+  - -1.5000881
+  - 0.362597
+  - 0.12080489
+  - 97.65341
+  - 0.9999068
+  detailDistance: 70
 --- !u!1 &6108707413635562764
 GameObject:
   m_ObjectHideFlags: 0
@@ -6357,6 +7676,7 @@ GameObject:
   - component: {fileID: 1261015630683973024}
   - component: {fileID: 279741020061678940}
   - component: {fileID: 5784972880117066403}
+  - component: {fileID: 4031820360439849161}
   m_Layer: 0
   m_Name: Track_Left
   m_TagString: Untagged
@@ -6386,7 +7706,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6198297667769543024}
-  m_Mesh: {fileID: 4300000, guid: 801d94875cb8e6b409f34e4481cb337a, type: 2}
+  m_Mesh: {fileID: 4300000, guid: 4106bf547ea89db40ae182b29a5aa327, type: 2}
 --- !u!23 &5784972880117066403
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -6436,6 +7756,108 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &4031820360439849161
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6198297667769543024}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e159fcde022e7f469a9bf572ba5b5bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RailSklModules
+  main: {fileID: 4300000, guid: 6be742e1b4c5e1d40a9e08e5ea872a7c, type: 2}
+  detail: {fileID: 4300000, guid: e95fe65fa10076940b57d91972550875, type: 2}
+  material: {fileID: 2100000, guid: 5c5223bb1a3733343930cfb912877af9, type: 2}
+  modules:
+  - 1.4768398
+  - 0.36165994
+  - -0.27861217
+  - 97.57261
+  - 0.9999108
+  - 4.450358
+  - 0.36165988
+  - -0.6743167
+  - 97.5874
+  - 0.9999108
+  - 7.4237833
+  - 0.36165982
+  - -1.0707384
+  - 97.600235
+  - 0.9999108
+  - 10.397125
+  - 0.36165977
+  - -1.467775
+  - 97.61111
+  - 0.9999108
+  - 13.370401
+  - 0.3616597
+  - -1.8653251
+  - 97.62001
+  - 0.9999108
+  - 16.34362
+  - 0.36165965
+  - -2.2632864
+  - 97.626945
+  - 0.9999108
+  - 19.316801
+  - 0.3616596
+  - -2.6615562
+  - 97.63192
+  - 0.9999108
+  - 22.289955
+  - 0.36165953
+  - -3.060034
+  - 97.63493
+  - 0.9999108
+  - 25.263092
+  - 0.36165947
+  - -3.4586165
+  - 97.63598
+  - 0.9999108
+  - 28.236233
+  - 0.3616594
+  - -3.8572028
+  - 97.63506
+  - 0.9999108
+  - 31.209383
+  - 0.36165935
+  - -4.25569
+  - 97.63217
+  - 0.9999108
+  - 34.18256
+  - 0.3616593
+  - -4.6539764
+  - 97.62733
+  - 0.9999108
+  - 37.15578
+  - 0.36165923
+  - -5.0519605
+  - 97.620514
+  - 0.9999108
+  - 40.129047
+  - 0.3616591
+  - -5.44954
+  - 97.61174
+  - 0.9999108
+  - 43.102386
+  - 0.36165905
+  - -5.8466125
+  - 97.60099
+  - 0.9999108
+  - 46.075806
+  - 0.361659
+  - -6.2430763
+  - 97.58828
+  - 0.9999108
+  - 49.04932
+  - 0.36165893
+  - -6.63883
+  - 97.57361
+  - 0.9999108
+  detailDistance: 70
 --- !u!1 &6330092898080551838
 GameObject:
   m_ObjectHideFlags: 0
@@ -6537,6 +7959,7 @@ GameObject:
   - component: {fileID: 1333020439624559975}
   - component: {fileID: 8546555896417063593}
   - component: {fileID: 1071502764018432447}
+  - component: {fileID: 2991263137944608396}
   m_Layer: 0
   m_Name: Track_Right
   m_TagString: Untagged
@@ -6566,7 +7989,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6470317082821241141}
-  m_Mesh: {fileID: 4300000, guid: 18c09dfd3f00cac4aa1b3d7375e5b6f6, type: 2}
+  m_Mesh: {fileID: 4300000, guid: 8908d190b0363274d9f9b94d362df52a, type: 2}
 --- !u!23 &1071502764018432447
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -6616,6 +8039,103 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &2991263137944608396
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6470317082821241141}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e159fcde022e7f469a9bf572ba5b5bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RailSklModules
+  main: {fileID: 4300000, guid: 6be742e1b4c5e1d40a9e08e5ea872a7c, type: 2}
+  detail: {fileID: 4300000, guid: e95fe65fa10076940b57d91972550875, type: 2}
+  material: {fileID: 2100000, guid: 5c5223bb1a3733343930cfb912877af9, type: 2}
+  modules:
+  - -47.090797
+  - 0.3617115
+  - 6.169653
+  - 97.543724
+  - 0.9998718
+  - -44.11714
+  - 0.36170614
+  - 5.775873
+  - 97.543106
+  - 0.9998718
+  - -41.14348
+  - 0.3617007
+  - 5.3821115
+  - 97.54302
+  - 0.9998718
+  - -38.169827
+  - 0.36169535
+  - 4.9883413
+  - 97.543465
+  - 0.9998718
+  - -35.19617
+  - 0.36168993
+  - 4.5945344
+  - 97.544426
+  - 0.9998718
+  - -32.222527
+  - 0.36168456
+  - 4.2006636
+  - 97.54591
+  - 0.9998718
+  - -29.248892
+  - 0.36167914
+  - 3.806702
+  - 97.54793
+  - 0.9998718
+  - -26.275276
+  - 0.36167377
+  - 3.4126217
+  - 97.55047
+  - 0.9998718
+  - -23.301678
+  - 0.36166835
+  - 3.0183964
+  - 97.553535
+  - 0.9998718
+  - -20.328102
+  - 0.36166298
+  - 2.6239982
+  - 97.55713
+  - 0.9998718
+  - -17.354555
+  - 0.36165762
+  - 2.2294
+  - 97.56125
+  - 0.9998718
+  - -14.381034
+  - 0.3616522
+  - 1.8345743
+  - 97.565895
+  - 0.9998718
+  - -11.407549
+  - 0.36164683
+  - 1.4394943
+  - 97.57106
+  - 0.9998718
+  - -8.4341
+  - 0.3616414
+  - 1.0441325
+  - 97.57675
+  - 0.9998718
+  - -5.460692
+  - 0.36163604
+  - 0.6484609
+  - 97.58297
+  - 0.9998718
+  - -2.4873278
+  - 0.36163062
+  - 0.25245342
+  - 97.58971
+  - 0.9998718
+  detailDistance: 70
 --- !u!1 &6477161770056750837
 GameObject:
   m_ObjectHideFlags: 0
@@ -7293,6 +8813,7 @@ GameObject:
   - component: {fileID: 147542511254939133}
   - component: {fileID: 3089422158585058439}
   - component: {fileID: 5776010517217834051}
+  - component: {fileID: 7301686825354758562}
   m_Layer: 0
   m_Name: Track_Right
   m_TagString: Untagged
@@ -7322,7 +8843,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7030933377809761317}
-  m_Mesh: {fileID: 4300000, guid: 4fadd7c55e44b0e4a9f96bf93c7865ba, type: 2}
+  m_Mesh: {fileID: 4300000, guid: dfac31f968af3e840b95a0f66bf6b63e, type: 2}
 --- !u!23 &5776010517217834051
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -7372,6 +8893,103 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &7301686825354758562
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7030933377809761317}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e159fcde022e7f469a9bf572ba5b5bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RailSklModules
+  main: {fileID: 4300000, guid: 6be742e1b4c5e1d40a9e08e5ea872a7c, type: 2}
+  detail: {fileID: 4300000, guid: e95fe65fa10076940b57d91972550875, type: 2}
+  material: {fileID: 2100000, guid: 5c5223bb1a3733343930cfb912877af9, type: 2}
+  modules:
+  - -46.09831
+  - 0.36173975
+  - 6.0534973
+  - 97.558495
+  - 0.999799
+  - -43.124973
+  - 0.36173177
+  - 5.658838
+  - 97.56309
+  - 0.999799
+  - -40.15166
+  - 0.36172372
+  - 5.2639537
+  - 97.56717
+  - 0.999799
+  - -37.17838
+  - 0.36171573
+  - 4.8688703
+  - 97.57074
+  - 0.999799
+  - -34.205116
+  - 0.3617077
+  - 4.4736137
+  - 97.573814
+  - 0.999799
+  - -31.231874
+  - 0.3616997
+  - 4.078212
+  - 97.57638
+  - 0.999799
+  - -28.258648
+  - 0.3616917
+  - 3.68269
+  - 97.57843
+  - 0.999799
+  - -25.285433
+  - 0.36168367
+  - 3.287074
+  - 97.57999
+  - 0.999799
+  - -22.312225
+  - 0.36167568
+  - 2.8913913
+  - 97.58103
+  - 0.999799
+  - -19.339025
+  - 0.3616677
+  - 2.4956672
+  - 97.58156
+  - 0.999799
+  - -16.365826
+  - 0.36165965
+  - 2.0999281
+  - 97.5816
+  - 0.999799
+  - -13.392626
+  - 0.36165166
+  - 1.7042011
+  - 97.581116
+  - 0.999799
+  - -10.419419
+  - 0.36164367
+  - 1.3085117
+  - 97.58013
+  - 0.999799
+  - -7.446205
+  - 0.36163563
+  - 0.91288656
+  - 97.57864
+  - 0.999799
+  - -4.47298
+  - 0.36162764
+  - 0.5173523
+  - 97.57665
+  - 0.999799
+  - -1.4997399
+  - 0.3616196
+  - 0.12193428
+  - 97.57414
+  - 0.999799
+  detailDistance: 70
 --- !u!1 &7044196281234007725
 GameObject:
   m_ObjectHideFlags: 0
@@ -7653,6 +9271,7 @@ GameObject:
   - component: {fileID: 7546058225993518376}
   - component: {fileID: 7220097833469688015}
   - component: {fileID: 6975924044000038793}
+  - component: {fileID: 1884770022630695983}
   m_Layer: 0
   m_Name: Track_Right
   m_TagString: Untagged
@@ -7682,7 +9301,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7415606109102906042}
-  m_Mesh: {fileID: 4300000, guid: 32f92d0239477ab498b66e5d40616554, type: 2}
+  m_Mesh: {fileID: 4300000, guid: 19a4f6c0530467044a208533edcb59ae, type: 2}
 --- !u!23 &6975924044000038793
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -7732,6 +9351,113 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &1884770022630695983
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7415606109102906042}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e159fcde022e7f469a9bf572ba5b5bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RailSklModules
+  main: {fileID: 4300000, guid: 6be742e1b4c5e1d40a9e08e5ea872a7c, type: 2}
+  detail: {fileID: 4300000, guid: e95fe65fa10076940b57d91972550875, type: 2}
+  material: {fileID: 2100000, guid: 5c5223bb1a3733343930cfb912877af9, type: 2}
+  modules:
+  - -0.5064737
+  - 0.36163014
+  - -0.013291512
+  - 97.47939
+  - 0.9998478
+  - 2.4674978
+  - 0.36163026
+  - -0.40414006
+  - 97.4945
+  - 0.9998478
+  - 5.4413695
+  - 0.36163044
+  - -0.7957303
+  - 97.50799
+  - 0.9998478
+  - 8.415155
+  - 0.36163056
+  - -1.1879789
+  - 97.51986
+  - 0.9998478
+  - 11.388865
+  - 0.36163074
+  - -1.5808012
+  - 97.53011
+  - 0.9998478
+  - 14.362512
+  - 0.36163086
+  - -1.9741144
+  - 97.53875
+  - 0.9998478
+  - 17.336102
+  - 0.36163098
+  - -2.367834
+  - 97.54578
+  - 0.9998478
+  - 20.309654
+  - 0.36163116
+  - -2.7618766
+  - 97.55119
+  - 0.9998478
+  - 23.283173
+  - 0.36163127
+  - -3.1561584
+  - 97.55499
+  - 0.9998478
+  - 26.25667
+  - 0.3616314
+  - -3.5505953
+  - 97.557175
+  - 0.9998478
+  - 29.23016
+  - 0.36163157
+  - -3.9451036
+  - 97.55775
+  - 0.9998478
+  - 32.20365
+  - 0.3616317
+  - -4.339599
+  - 97.5567
+  - 0.9998478
+  - 35.17715
+  - 0.3616318
+  - -4.733999
+  - 97.55404
+  - 0.9998478
+  - 38.150677
+  - 0.361632
+  - -5.1282187
+  - 97.54976
+  - 0.9998478
+  - 41.12424
+  - 0.3616321
+  - -5.5221744
+  - 97.54387
+  - 0.9998478
+  - 44.09785
+  - 0.36163223
+  - -5.9157834
+  - 97.53637
+  - 0.9998478
+  - 47.07151
+  - 0.3616324
+  - -6.3089595
+  - 97.527245
+  - 0.9998478
+  - 50.045246
+  - 0.36163253
+  - -6.7016215
+  - 97.51652
+  - 0.9998478
+  detailDistance: 70
 --- !u!1 &7568450453063714244
 GameObject:
   m_ObjectHideFlags: 0
@@ -8013,6 +9739,7 @@ GameObject:
   - component: {fileID: 4225034143612176404}
   - component: {fileID: 5952469752465759502}
   - component: {fileID: 7188195069710437136}
+  - component: {fileID: 3994255063509481131}
   m_Layer: 0
   m_Name: Track_Right
   m_TagString: Untagged
@@ -8042,7 +9769,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7774509046494614762}
-  m_Mesh: {fileID: 4300000, guid: 27b77ea2c6567ea43987bf468ee83311, type: 2}
+  m_Mesh: {fileID: 4300000, guid: 7bd8108fc4891a14a94e923f63d3d9c2, type: 2}
 --- !u!23 &7188195069710437136
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -8092,6 +9819,108 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &3994255063509481131
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7774509046494614762}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e159fcde022e7f469a9bf572ba5b5bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RailSklModules
+  main: {fileID: 4300000, guid: 6be742e1b4c5e1d40a9e08e5ea872a7c, type: 2}
+  detail: {fileID: 4300000, guid: e95fe65fa10076940b57d91972550875, type: 2}
+  material: {fileID: 2100000, guid: 5c5223bb1a3733343930cfb912877af9, type: 2}
+  modules:
+  - 1.4796491
+  - 0.3615173
+  - -0.27265114
+  - 97.55628
+  - 0.999818
+  - 4.453061
+  - 0.3615299
+  - -0.66727376
+  - 97.56347
+  - 0.999818
+  - 7.4264274
+  - 0.36154252
+  - -1.0622443
+  - 97.56969
+  - 0.999818
+  - 10.399751
+  - 0.3615551
+  - -1.4575123
+  - 97.574936
+  - 0.999818
+  - 13.373041
+  - 0.36156774
+  - -1.8530276
+  - 97.57922
+  - 0.999818
+  - 16.346304
+  - 0.36158037
+  - -2.24874
+  - 97.58254
+  - 0.999818
+  - 19.319548
+  - 0.36159295
+  - -2.6445994
+  - 97.58489
+  - 0.999818
+  - 22.292776
+  - 0.36160558
+  - -3.0405562
+  - 97.58628
+  - 0.999818
+  - 25.266
+  - 0.36161816
+  - -3.4365597
+  - 97.58671
+  - 0.999818
+  - 28.239223
+  - 0.3616308
+  - -3.8325598
+  - 97.58616
+  - 0.999818
+  - 31.212454
+  - 0.36164343
+  - -4.2285066
+  - 97.58464
+  - 0.999818
+  - 34.1857
+  - 0.361656
+  - -4.6243496
+  - 97.58216
+  - 0.999818
+  - 37.158966
+  - 0.36166865
+  - -5.0200396
+  - 97.57872
+  - 0.999818
+  - 40.13226
+  - 0.36168122
+  - -5.4155254
+  - 97.57431
+  - 0.999818
+  - 43.105587
+  - 0.36169386
+  - -5.810758
+  - 97.56893
+  - 0.999818
+  - 46.07896
+  - 0.36170644
+  - -6.2056856
+  - 97.562584
+  - 0.999818
+  - 49.05238
+  - 0.36171907
+  - -6.60026
+  - 97.555275
+  - 0.999818
+  detailDistance: 70
 --- !u!1 &8046291071511702875
 GameObject:
   m_ObjectHideFlags: 0
@@ -8553,6 +10382,7 @@ GameObject:
   - component: {fileID: 4024069901542509204}
   - component: {fileID: 1917536731292122035}
   - component: {fileID: 1527084938407919473}
+  - component: {fileID: 5866053414618826312}
   m_Layer: 0
   m_Name: Track_Left
   m_TagString: Untagged
@@ -8582,7 +10412,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8612184596159006154}
-  m_Mesh: {fileID: 4300000, guid: 0500c6d3937f74f40a2b56024bd28154, type: 2}
+  m_Mesh: {fileID: 4300000, guid: bba76d92a580f8e488460224662fa363, type: 2}
 --- !u!23 &1527084938407919473
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -8632,6 +10462,108 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &5866053414618826312
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8612184596159006154}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e159fcde022e7f469a9bf572ba5b5bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RailSklModules
+  main: {fileID: 4300000, guid: 6be742e1b4c5e1d40a9e08e5ea872a7c, type: 2}
+  detail: {fileID: 4300000, guid: e95fe65fa10076940b57d91972550875, type: 2}
+  material: {fileID: 2100000, guid: 5c5223bb1a3733343930cfb912877af9, type: 2}
+  modules:
+  - -48.08233
+  - 0.3616975
+  - 6.276286
+  - 97.551765
+  - 0.99974257
+  - -45.109093
+  - 0.361692
+  - 5.8822455
+  - 97.547005
+  - 0.99974257
+  - -42.13582
+  - 0.36168653
+  - 5.488446
+  - 97.54244
+  - 0.99974257
+  - -39.162514
+  - 0.3616811
+  - 5.094878
+  - 97.53809
+  - 0.99974257
+  - -36.18918
+  - 0.36167562
+  - 4.7015305
+  - 97.53396
+  - 0.99974257
+  - -33.21582
+  - 0.36167014
+  - 4.308392
+  - 97.53002
+  - 0.99974257
+  - -30.24243
+  - 0.36166465
+  - 3.9154522
+  - 97.5263
+  - 0.99974257
+  - -27.269016
+  - 0.36165923
+  - 3.5226998
+  - 97.52279
+  - 0.99974257
+  - -24.295578
+  - 0.36165375
+  - 3.1301246
+  - 97.519485
+  - 0.99974257
+  - -21.322119
+  - 0.36164826
+  - 2.7377155
+  - 97.51638
+  - 0.99974257
+  - -18.348639
+  - 0.36164278
+  - 2.3454616
+  - 97.51349
+  - 0.99974257
+  - -15.375137
+  - 0.36163735
+  - 1.9533519
+  - 97.51081
+  - 0.99974257
+  - -12.401619
+  - 0.36163187
+  - 1.5613759
+  - 97.50834
+  - 0.99974257
+  - -9.428083
+  - 0.3616264
+  - 1.1695225
+  - 97.50608
+  - 0.99974257
+  - -6.4545336
+  - 0.3616209
+  - 0.77778107
+  - 97.50403
+  - 0.99974257
+  - -3.4809716
+  - 0.36161548
+  - 0.38614115
+  - 97.50219
+  - 0.99974257
+  - -0.50739354
+  - 0.36161
+  - -0.005409209
+  - 97.50055
+  - 0.99974257
+  detailDistance: 70
 --- !u!1 &8642862632995668048
 GameObject:
   m_ObjectHideFlags: 0
@@ -9003,6 +10935,7 @@ GameObject:
   - component: {fileID: 4487194897427367505}
   - component: {fileID: 938608763332068675}
   - component: {fileID: 1338616680930381002}
+  - component: {fileID: 1825272119724014348}
   m_Layer: 0
   m_Name: Track_Right
   m_TagString: Untagged
@@ -9032,7 +10965,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8875383351373828014}
-  m_Mesh: {fileID: 4300000, guid: 6170de1b3bedd1942a9cd0d68e81042b, type: 2}
+  m_Mesh: {fileID: 4300000, guid: e92667ad250107c4e8ca88f878c7410d, type: 2}
 --- !u!23 &1338616680930381002
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -9082,6 +11015,103 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &1825272119724014348
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8875383351373828014}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e159fcde022e7f469a9bf572ba5b5bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RailSklModules
+  main: {fileID: 4300000, guid: 6be742e1b4c5e1d40a9e08e5ea872a7c, type: 2}
+  detail: {fileID: 4300000, guid: e95fe65fa10076940b57d91972550875, type: 2}
+  material: {fileID: 2100000, guid: 5c5223bb1a3733343930cfb912877af9, type: 2}
+  modules:
+  - -46.10036
+  - 0.36163014
+  - 6.076728
+  - 97.62745
+  - 0.99997133
+  - -43.126976
+  - 0.36163354
+  - 5.6786532
+  - 97.623314
+  - 0.99997133
+  - -40.153564
+  - 0.36163688
+  - 5.2807865
+  - 97.619484
+  - 0.99997133
+  - -37.180122
+  - 0.36164027
+  - 4.8831105
+  - 97.61595
+  - 0.99997133
+  - -34.20666
+  - 0.3616436
+  - 4.48561
+  - 97.612724
+  - 0.99997133
+  - -31.233177
+  - 0.361647
+  - 4.08827
+  - 97.60979
+  - 0.99997133
+  - -28.259674
+  - 0.36165035
+  - 3.6910744
+  - 97.60714
+  - 0.99997133
+  - -25.286154
+  - 0.36165375
+  - 3.294008
+  - 97.604805
+  - 0.99997133
+  - -22.31262
+  - 0.36165714
+  - 2.8970554
+  - 97.60276
+  - 0.99997133
+  - -19.33907
+  - 0.36166048
+  - 2.5002007
+  - 97.60102
+  - 0.99997133
+  - -16.36551
+  - 0.36166388
+  - 2.1034288
+  - 97.59957
+  - 0.99997133
+  - -13.391942
+  - 0.36166722
+  - 1.7067245
+  - 97.59843
+  - 0.99997133
+  - -10.418366
+  - 0.3616706
+  - 1.3100718
+  - 97.59758
+  - 0.99997133
+  - -7.444787
+  - 0.36167395
+  - 0.9134556
+  - 97.59702
+  - 0.99997133
+  - -4.4712024
+  - 0.36167735
+  - 0.51686
+  - 97.59677
+  - 0.99997133
+  - -1.4976174
+  - 0.36168075
+  - 0.12027004
+  - 97.59682
+  - 0.99997133
+  detailDistance: 70
 --- !u!1 &8960162502357167990
 GameObject:
   m_ObjectHideFlags: 0

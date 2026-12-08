@@ -150,6 +150,30 @@ public static class RayPipeline
                         BimRailColour.Run(step == "bimcolor");
                         Log(BimRailColour.LastReport);
                         break;
+                    case "zones":
+                        RailTrackUpgrade.UpgradeZonePrefabs();
+                        Log("xong zones:\n" + RailTrackUpgrade.LastReport);
+                        break;
+                    case "bimcatalog":
+                        BimRailColour.ColourCatalog();
+                        Log(BimRailColour.LastReport);
+                        break;
+                    case "catrecolour":
+                        BimRailColour.RecolourCatalogOverviews();
+                        Log(BimRailColour.LastReport);
+                        break;
+                    case "catshot":
+                        BimRailColour.CatalogShots(Path.Combine(Root, "Logs"));
+                        Log("ảnh: Logs/catalog_*.png");
+                        break;
+                    case "catprobe":
+                        BimRailColour.ProbeCatalogColours();
+                        Log(BimRailColour.LastReport);
+                        break;
+                    case "zoneshot":
+                        BimRailColour.ZoneShots(Path.Combine(Root, "Logs"), "Zone_012");
+                        Log("ảnh: Logs/zoneray_*.png");
+                        break;
                     case "bimshot":
                         BimRailColour.Shots(Path.Combine(Root, "Logs"));
                         Log("ảnh: Logs/bimray_*.png");

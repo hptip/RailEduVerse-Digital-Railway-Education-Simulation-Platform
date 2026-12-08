@@ -426,8 +426,11 @@ public static class RailPracticeSceneBuilder
 
         // --- Lưới tĩnh dùng chung cho mọi module (giảm đỉnh + gộp theo vật liệu) ---
         EditorUtility.DisplayProgressBar("Thực hành bảo trì", "Gộp phần tĩnh của module…", 0.5f);
+        // Gần: lưới gốc đầy đủ (đẹp, không vỡ hình). Xa: bản giảm đỉnh (LOD1) để nhẹ khi nhìn cả đoạn.
         var simplified = new Dictionary<Mesh, Mesh>();
         var groups = new Dictionary<Material, MeshBuffer>();
+        var groupsFar = new Dictionary<Material, MeshBuffer>();
+        var fine = new Dictionary<Mesh, Mesh>();
         int srcVerts = 0;
         foreach (var r in info.statics)
         {
@@ -435,11 +438,15 @@ public static class RailPracticeSceneBuilder
             srcVerts += src.vertexCount;
             var mat = StaticMaterial(r.gameObject.name, mats);
             if (!groups.TryGetValue(mat, out var buf)) groups[mat] = buf = new MeshBuffer();
-            buf.Append(Simplify(src, simplified), r.transform.localToWorldMatrix);
+            if (!groupsFar.TryGetValue(mat, out var bufFar)) groupsFar[mat] = bufFar = new MeshBuffer();
+            buf.Append(SimplifyFine(src, fine), r.transform.localToWorldMatrix);
+            bufFar.Append(Simplify(src, simplified), r.transform.localToWorldMatrix);
         }
         var staticMats = new List<Material>(groups.Keys);
         var staticMesh = MeshBuffer.Build("RailPractice_ModuleStatic", staticMats.ConvertAll(m => groups[m]));
         SaveMesh(staticMesh, "ModuleStatic");
+        var staticFar = MeshBuffer.Build("RailPractice_ModuleStatic_Xa", staticMats.ConvertAll(m => groupsFar[m]));
+        SaveMesh(staticFar, "ModuleStatic_Xa");
 
         // --- Lưới các chi tiết gây lỗi (dùng chung, theo biến thể tỉ lệ / đối xứng) ---
         var partCache = new Dictionary<string, Mesh>();
@@ -453,10 +460,10 @@ public static class RailPracticeSceneBuilder
             if (!partCache.TryGetValue(key, out var mesh))
             {
                 var b = new MeshBuffer();
-                // Phụ kiện: giảm đỉnh mạnh hơn phần tĩnh (đệm ray rất nặng nhưng chỉ là tấm cao su mỏng).
+                // Chi tiết thao tác (kẹp, bu lông, đệm): giảm đỉnh MỊN (ô lưới nhỏ) – giữ hình dáng, không vỡ như bản thô cũ.
                 string pn = r.gameObject.name;
-                int grid = pn.Contains("_DemRay_") ? 12 : pn.Contains("_KepSKL_") ? 18 : 14;
-                b.Append(SimplifyGrid(src, grid, 400), s);
+                int grid = pn.Contains("_DemRay_") ? 30 : pn.Contains("_KepSKL_") ? 48 : 40;
+                b.Append(SimplifyGrid(src, grid, 1200), s);
                 mesh = MeshBuffer.Build("RailPractice_Part_" + r.gameObject.name, new List<MeshBuffer> { b });
                 SaveMesh(mesh, "Part_" + partCache.Count + "_" + Regex.Replace(r.gameObject.name, @"_\d+$", ""));
                 partCache[key] = mesh;
@@ -487,6 +494,13 @@ public static class RailPracticeSceneBuilder
             var sr = st.AddComponent<MeshRenderer>();
             sr.sharedMaterials = staticMats.ToArray();
 
+            var stFar = new GameObject("PhanTinh_Xa");
+            stFar.transform.SetParent(go.transform, false);
+            stFar.AddComponent<MeshFilter>().sharedMesh = staticFar;
+            var srFar = stFar.AddComponent<MeshRenderer>();
+            srFar.sharedMaterials = staticMats.ToArray();
+            srFar.shadowCastingMode = ShadowCastingMode.Off;
+
             var mod = go.AddComponent<RailPracticeModule>();
             mod.index = tr * count + i;
             mod.track = tr;
@@ -505,7 +519,7 @@ public static class RailPracticeSceneBuilder
             lodGroup.SetLODs(new[]
             {
                 new LOD(0.10f, lod0.ToArray()),
-                new LOD(0.012f, new Renderer[] { sr }),
+                new LOD(0.012f, new Renderer[] { srFar }),
             });
             lodGroup.RecalculateBounds();
             modules.Add(mod);
@@ -642,6 +656,15 @@ public static class RailPracticeSceneBuilder
 
     // ------------------------------------------------------------------
     // Giảm đỉnh kiểu gom ô lưới, tách theo hướng mặt để giữ cạnh sắc.
+    /// <summary>Giảm đỉnh mịn cho phần nhìn gần (LOD0): ô lưới nhỏ gấp ~2,5 lần bản thô → giữ cạnh, chữ nổi, lỗ bu lông.</summary>
+    static Mesh SimplifyFine(Mesh src, Dictionary<Mesh, Mesh> cache)
+    {
+        if (cache.TryGetValue(src, out var done)) return done;
+        var result = SimplifyGrid(src, src.vertexCount > 9000 ? 60 : 44, 2500);
+        cache[src] = result;
+        return result;
+    }
+
     static Mesh Simplify(Mesh src, Dictionary<Mesh, Mesh> cache)
     {
         if (cache.TryGetValue(src, out var done)) return done;

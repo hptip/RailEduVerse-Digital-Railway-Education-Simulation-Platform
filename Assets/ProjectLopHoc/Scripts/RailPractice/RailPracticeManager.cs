@@ -841,6 +841,10 @@ public sealed partial class RailPracticeManager : MonoBehaviour
     /// </summary>
     bool ResolvePart(Vector3 p, out PartKey part)
     {
+        // Bước "kiểm tra lại": chi tiết vừa sửa không còn lỗi nên không được ưu tiên → bấm gần đó dễ trúng chi tiết bên cạnh.
+        // Bấm trong phạm vi vị trí xử lý thì luôn chọn đúng chi tiết đang nghiệm thu.
+        if (_proc != null && _proc.Cur != null && _proc.Cur.kind == StepKind.Verify && (p - _proc.rec.point).magnitude < 0.6f)
+        { part = _proc.rec.part; return true; }
         DefectRec snap = null; float sd = float.MaxValue;
         foreach (var d in _defects)
         {
@@ -1280,6 +1284,14 @@ public sealed partial class RailPracticeManager : MonoBehaviour
         {
             var cur = CurrentStep();
             if (cur == null) return;
+            if (rec == null && cur.repaired && Matches(cur, _pickPart))
+            {
+                // lưới an toàn: lỗi của bước này đã được sửa (quy trình bị ngắt giữa chừng) → qua bước, không để kẹt
+                RemoveMarksOf(cur);
+                Toast("<color=#3DDC97>Chi tiết đã được xử lý.</color> Chuyển sang bước tiếp theo.");
+                NextStep();
+                return;
+            }
             if (rec != cur) { Toast("Chi tiết này không cần xử lý. Hãy tới chỗ <color=#FFD77A>mũi tên vàng</color> chỉ."); return; }
             if (d - 1 != (int)cur.type)
             {

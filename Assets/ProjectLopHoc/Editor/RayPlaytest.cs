@@ -283,7 +283,31 @@ public static class RayPlaytest
                 Check((int)F(proc, "errors") == 1 && (int)F(proc, "idx") == 1, "Chuẩn bị thiếu dụng cụ: báo thiếu, tính thao tác sai, chưa qua bước");
                 Check(Txt("_procText").Contains("Quy trình xử lý") && Txt("_procText").Contains("Chuẩn bị"), "Bảng quy trình liệt kê các bước");
             }
-            Call("ProcSimulateAll");
+            // Làm từng bước; bước "kiểm tra lại" đi đúng đường người dùng: bấm chi tiết → bảng kiểm tra → dụng cụ
+            int g2 = 0;
+            while (Get("_proc") != null && g2++ < 40)
+            {
+                var pr = Get("_proc"); var stp = pr.GetType().GetProperty("Cur").GetValue(pr);
+                if (stp == null) break;
+                string kind = F(stp, "kind").ToString();
+                if (kind != "Verify") { Call("ProcSimulateStep"); continue; }
+                int idx0 = (int)F(pr, "idx");
+                var rec = F(pr, "rec");
+                if (guard == 2)
+                {
+                    // tình huống người dùng gặp: huỷ quy trình ở bước kiểm tra lại → bài hướng dẫn không được kẹt
+                    int stepBefore = (int)Get("_step");
+                    Call("CancelProcedure", true);
+                    Check(Get("_proc") == null && (int)Get("_step") == stepBefore + 1, "  Huỷ ở bước kiểm tra lại: kết thúc quy trình, bài hướng dẫn qua bước (không kẹt mũi tên)");
+                    break;
+                }
+                Call("ClosePick"); Pick(rec); Set("_pickOpen", false); Call("OpenPick", F(rec, "part"));
+                Check(GO("_inspectPanel").activeSelf, $"  Kiểm tra lại ({F(rec, "type")}): bấm chi tiết mở bảng kiểm tra");
+                Call("UseTool", (int)F(stp, "tool"));
+                bool moved = Get("_proc") == null || (int)F(pr, "idx") != idx0;
+                Check(moved, $"  Kiểm tra lại ({F(rec, "type")}): dùng đúng dụng cụ → qua bước");
+                if (!moved) { Call("ProcSimulateAll"); break; }
+            }
         }
         int repaired = 0; foreach (var d in Defects) if ((bool)F(d, "repaired")) repaired++;
         Check(repaired == 8, $"Bảo trì HD: sửa đủ 8/8 lỗi");

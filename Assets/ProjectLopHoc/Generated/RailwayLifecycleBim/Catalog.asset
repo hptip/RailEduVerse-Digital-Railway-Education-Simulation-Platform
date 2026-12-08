@@ -17,9 +17,10 @@ MonoBehaviour:
     name: Ray_Right
     type: Rail
     sourcePath: TamNenBetongRay49E1_001/connected_0
-    mesh: {fileID: 4300000, guid: 1b0e20f3d08a7bb4bae878da5ebe744a, type: 2}
+    mesh: {fileID: 4300000, guid: 4953f75806102e241ad36540f49a199f, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: 74f6237946ef9234eb3ba6fc6f937019, type: 2}
+    - {fileID: 2100000, guid: ff9162148faadef49a16a1d162875d88, type: 2}
     bounds:
       m_Center: {x: 0.8288671, y: 0.4494144, z: 1.4999999}
       m_Extent: {x: 0.06255999, y: 0.07528582, z: 1.4999999}
@@ -27,9 +28,10 @@ MonoBehaviour:
     name: Ray_Left
     type: Rail
     sourcePath: TamNenBetongRay49E1_001/connected_1
-    mesh: {fileID: 4300000, guid: e0f5aa22b80eb7544bff846e1a757ff1, type: 2}
+    mesh: {fileID: 4300000, guid: 9beb53b3fa983c04cad08805be1224f0, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: 74f6237946ef9234eb3ba6fc6f937019, type: 2}
+    - {fileID: 2100000, guid: ff9162148faadef49a16a1d162875d88, type: 2}
     bounds:
       m_Center: {x: -0.6818259, y: 0.44941422, z: 1.4999998}
       m_Extent: {x: 0.06256002, y: 0.07528582, z: 1.4999998}
@@ -39,7 +41,7 @@ MonoBehaviour:
     sourcePath: TamNenBetongRay49E1_001/connected_2
     mesh: {fileID: 4300000, guid: 3f137c9930128004f9269adc0c4ca827, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: b118e9428bc203b468e4953b95f25af6, type: 2}
     bounds:
       m_Center: {x: 0.07362062, y: 0.16050015, z: 1.4999999}
       m_Extent: {x: 1.2260001, y: 0.16050015, z: 1.4999999}
@@ -49,7 +51,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_001
     mesh: {fileID: 4300000, guid: 0f47e5f43c5b02c4fb14820261b59c11, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: 6b4e78b024ae8d0479b76525d2d1fc85, type: 2}
     bounds:
       m_Center: {x: 0.07353172, y: 0.26191133, z: 2.5388708}
       m_Extent: {x: 1.0259535, y: 0.061000116, z: 0.18450022}
@@ -59,7 +61,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_001_BuLongVit_001
     mesh: {fileID: 4300000, guid: 3be2719f3d7123744b3dd727a105a8b7, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: a273faefcd916bc449982ba2054601de, type: 2}
     bounds:
       m_Center: {x: -0.7679348, y: 0.36137673, z: 2.542089}
       m_Extent: {x: 0.02255544, y: 0.085323334, z: 0.022158623}
@@ -69,7 +71,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_001_BuLongVit_002
     mesh: {fileID: 4300000, guid: a13d1debad0205443ad43f4249a98bc9, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: a273faefcd916bc449982ba2054601de, type: 2}
     bounds:
       m_Center: {x: -0.5904348, y: 0.35450175, z: 2.5408392}
       m_Extent: {x: 0.02255544, y: 0.085323334, z: 0.022158623}
@@ -79,7 +81,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_001_BuLongVit_003
     mesh: {fileID: 4300000, guid: 022bb8756e495554d9b5d54d879b0e34, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: a273faefcd916bc449982ba2054601de, type: 2}
     bounds:
       m_Center: {x: 0.9149983, y: 0.35887694, z: 2.5420895}
       m_Extent: {x: 0.02255544, y: 0.085323334, z: 0.022158623}
@@ -89,7 +91,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_001_BuLongVit_004
     mesh: {fileID: 4300000, guid: 8c0f7f9b3f1135043aaa42589136f372, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: a273faefcd916bc449982ba2054601de, type: 2}
     bounds:
       m_Center: {x: 0.73749816, y: 0.35637692, z: 2.5408394}
       m_Extent: {x: 0.02255544, y: 0.085323334, z: 0.022158623}
@@ -99,7 +101,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_001_ChiTietThepNho_001
     mesh: {fileID: 4300000, guid: a1ea34c1f04afe24f81c3f011c4de8fe, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: cb4b93167c797a64582922680d9fb1bc, type: 2}
     bounds:
       m_Center: {x: -0.7679067, y: 0.3978095, z: 2.5416992}
       m_Extent: {x: 0.04221219, y: 0.022361651, z: 0.033750057}
@@ -109,7 +111,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_001_ChiTietThepNho_002
     mesh: {fileID: 4300000, guid: 306f57f7e611aaf49ad74d350d8d0045, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: cb4b93167c797a64582922680d9fb1bc, type: 2}
     bounds:
       m_Center: {x: -0.5946237, y: 0.39295253, z: 2.5416992}
       m_Extent: {x: 0.041072875, y: 0.024726331, z: 0.033750057}
@@ -119,7 +121,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_001_ChiTietThepNho_003
     mesh: {fileID: 4300000, guid: f09651295c9c1624ba3229e21399ded8, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: cb4b93167c797a64582922680d9fb1bc, type: 2}
     bounds:
       m_Center: {x: 0.914592, y: 0.3974972, z: 2.5416996}
       m_Extent: {x: 0.04221216, y: 0.022361636, z: 0.033750057}
@@ -129,7 +131,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_001_ChiTietThepNho_004
     mesh: {fileID: 4300000, guid: b9fe3e927fbca5e4793a49f52b6e7484, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: cb4b93167c797a64582922680d9fb1bc, type: 2}
     bounds:
       m_Center: {x: 0.74203134, y: 0.39264017, z: 2.5416996}
       m_Extent: {x: 0.041072875, y: 0.024726346, z: 0.033750057}
@@ -139,7 +141,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_001_ChotNhua_001
     mesh: {fileID: 4300000, guid: 9ea513001c00d274b8e5f9981bb17dc7, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: 33f8a99ea5bbd8c419941b7580edbbf7, type: 2}
     bounds:
       m_Center: {x: -0.7693146, y: 0.32867968, z: 2.540998}
       m_Extent: {x: 0.018533766, y: 0.05875039, z: 0.017251492}
@@ -149,7 +151,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_001_ChotNhua_002
     mesh: {fileID: 4300000, guid: 65c0a529cb09df84e9edc2df87a4c214, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: 33f8a99ea5bbd8c419941b7580edbbf7, type: 2}
     bounds:
       m_Center: {x: -0.59436625, y: 0.3249297, z: 2.540998}
       m_Extent: {x: 0.018533766, y: 0.05875039, z: 0.017251492}
@@ -159,7 +161,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_001_ChotNhua_003
     mesh: {fileID: 4300000, guid: 1723fa54137e9ca48b2258c9bf3fb40b, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: 33f8a99ea5bbd8c419941b7580edbbf7, type: 2}
     bounds:
       m_Center: {x: 0.9163779, y: 0.3286799, z: 2.5409985}
       m_Extent: {x: 0.018533766, y: 0.05875039, z: 0.017251492}
@@ -169,7 +171,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_001_ChotNhua_004
     mesh: {fileID: 4300000, guid: 889aa465205fa3a41bc0a0be63a32264, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: 33f8a99ea5bbd8c419941b7580edbbf7, type: 2}
     bounds:
       m_Center: {x: 0.7414297, y: 0.3249299, z: 2.5409982}
       m_Extent: {x: 0.018533766, y: 0.05875039, z: 0.017251492}
@@ -179,7 +181,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_001_DemRay_001
     mesh: {fileID: 4300000, guid: af94633590a52bc408f05bcfe27a783f, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: cc28f9e041348ac4e8392887ecdd14f0, type: 2}
     bounds:
       m_Center: {x: -0.6821284, y: 0.3694265, z: 2.5403197}
       m_Extent: {x: 0.066485494, y: 0.007643625, z: 0.091500044}
@@ -189,7 +191,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_001_DemRay_002
     mesh: {fileID: 4300000, guid: 4f7abf51a0c4c1e4b8186c234bf848bf, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: cc28f9e041348ac4e8392887ecdd14f0, type: 2}
     bounds:
       m_Center: {x: 0.8291917, y: 0.36942664, z: 2.54032}
       m_Extent: {x: 0.066485494, y: 0.00764364, z: 0.091500044}
@@ -199,7 +201,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_001_KepSKL_001
     mesh: {fileID: 4300000, guid: 3d601f8aa4237044f9d1ee57a04f47dd, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: 5f33f61db28553d429aed9e803a0998c, type: 2}
     bounds:
       m_Center: {x: -0.76968694, y: 0.3997605, z: 2.5458288}
       m_Extent: {x: 0.042797446, y: 0.023905724, z: 0.075508595}
@@ -209,7 +211,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_001_KepSKL_002
     mesh: {fileID: 4300000, guid: 8e24f80dada02074aae7bb989b2ee61e, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: 5f33f61db28553d429aed9e803a0998c, type: 2}
     bounds:
       m_Center: {x: -0.59333706, y: 0.39371812, z: 2.5458288}
       m_Extent: {x: 0.042359233, y: 0.025092274, z: 0.075508595}
@@ -219,7 +221,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_001_KepSKL_003
     mesh: {fileID: 4300000, guid: cc739ea4a4925714392d13e19bf72e48, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: 5f33f61db28553d429aed9e803a0998c, type: 2}
     bounds:
       m_Center: {x: 0.9164121, y: 0.39944822, z: 2.5458293}
       m_Extent: {x: 0.042797446, y: 0.02390571, z: 0.075508595}
@@ -229,7 +231,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_001_KepSKL_004
     mesh: {fileID: 4300000, guid: 380491df3d5b9924b9c1425ee020185d, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: 5f33f61db28553d429aed9e803a0998c, type: 2}
     bounds:
       m_Center: {x: 0.7407465, y: 0.3934058, z: 2.5458293}
       m_Extent: {x: 0.042359233, y: 0.025092274, z: 0.075508595}
@@ -239,7 +241,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_001_KhoiDo_001
     mesh: {fileID: 4300000, guid: e163b1475d083324b881b8ae7262816c, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: 6b4e78b024ae8d0479b76525d2d1fc85, type: 2}
     bounds:
       m_Center: {x: -0.6830731, y: 0.30990982, z: 2.538328}
       m_Extent: {x: 0.21539742, y: 0.078998625, z: 0.1256969}
@@ -249,7 +251,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_001_KhoiDo_002
     mesh: {fileID: 4300000, guid: 432c6a599ca81ba42902408fc46f0182, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: 6b4e78b024ae8d0479b76525d2d1fc85, type: 2}
     bounds:
       m_Center: {x: 0.82914555, y: 0.30991003, z: 2.5408394}
       m_Extent: {x: 0.21500003, y: 0.078998655, z: 0.125}
@@ -259,7 +261,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_001_TamDanHuong_001
     mesh: {fileID: 4300000, guid: 23459e3b2abeab24cb809833294604fa, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: 33f8a99ea5bbd8c419941b7580edbbf7, type: 2}
     bounds:
       m_Center: {x: -0.57849896, y: 0.37035498, z: 2.5414083}
       m_Extent: {x: 0.0405142, y: 0.019407809, z: 0.055000067}
@@ -269,7 +271,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_001_TamDanHuong_002
     mesh: {fileID: 4300000, guid: ed00dc74076ecf7439628e74f10ac2e0, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: 33f8a99ea5bbd8c419941b7580edbbf7, type: 2}
     bounds:
       m_Center: {x: -0.78515136, y: 0.37545335, z: 2.5414083}
       m_Extent: {x: 0.040394276, y: 0.018256992, z: 0.055000067}
@@ -279,7 +281,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_001_TamDanHuong_003
     mesh: {fileID: 4300000, guid: bfedb2f6375cd0841926d2dabe88f158, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: 33f8a99ea5bbd8c419941b7580edbbf7, type: 2}
     bounds:
       m_Center: {x: 0.72556233, y: 0.37035513, z: 2.5414088}
       m_Extent: {x: 0.0405142, y: 0.019407824, z: 0.055000067}
@@ -289,7 +291,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_001_TamDanHuong_004
     mesh: {fileID: 4300000, guid: bc38bfcf8b04a3849835663d24053e3d, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: 33f8a99ea5bbd8c419941b7580edbbf7, type: 2}
     bounds:
       m_Center: {x: 0.9322146, y: 0.37545353, z: 2.5414088}
       m_Extent: {x: 0.040394276, y: 0.018256977, z: 0.055000067}
@@ -299,7 +301,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_001_TamDe_001
     mesh: {fileID: 4300000, guid: 0ab3fb404cd40cd4e9e47319ed5162ed, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: cc28f9e041348ac4e8392887ecdd14f0, type: 2}
     bounds:
       m_Center: {x: 0.8268105, y: 0.2769114, z: 2.5392087}
       m_Extent: {x: 0.23778045, y: 0.046000034, z: 0.14778042}
@@ -309,7 +311,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_001_TamDe_002
     mesh: {fileID: 4300000, guid: 5896561f85e661544959ce783be19f76, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: cc28f9e041348ac4e8392887ecdd14f0, type: 2}
     bounds:
       m_Center: {x: -0.68068963, y: 0.27691123, z: 2.5392084}
       m_Extent: {x: 0.23778044, y: 0.046000034, z: 0.14778042}
@@ -319,7 +321,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_001_TamDe_003
     mesh: {fileID: 4300000, guid: 4aa75e28ca48934439dfe4b77d44e97e, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: cc28f9e041348ac4e8392887ecdd14f0, type: 2}
     bounds:
       m_Center: {x: -0.68193966, y: 0.27691123, z: 2.5392084}
       m_Extent: {x: 0.23778044, y: 0.046000034, z: 0.14778042}
@@ -329,7 +331,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_001_TamDemMong_001
     mesh: {fileID: 4300000, guid: 08eb5140a1c73154882d081ea366c706, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: cc28f9e041348ac4e8392887ecdd14f0, type: 2}
     bounds:
       m_Center: {x: -0.68377006, y: 0.23481122, z: 2.5336764}
       m_Extent: {x: 0.22250004, y: 0.0039000288, z: 0.13249993}
@@ -339,7 +341,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_001_TamDemMong_002
     mesh: {fileID: 4300000, guid: ac7dc0919b238f943870ec539dbf7084, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: cc28f9e041348ac4e8392887ecdd14f0, type: 2}
     bounds:
       m_Center: {x: 0.83083344, y: 0.2348114, z: 2.5336769}
       m_Extent: {x: 0.22250006, y: 0.0039000288, z: 0.13249993}
@@ -349,7 +351,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_001_VongDem_001
     mesh: {fileID: 4300000, guid: 618adff2a97800243a1c8174ca67a6b8, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: a273faefcd916bc449982ba2054601de, type: 2}
     bounds:
       m_Center: {x: -0.77661633, y: 0.2329112, z: 2.524589}
       m_Extent: {x: 0.023500025, y: 0.002000004, z: 0.022349834}
@@ -359,7 +361,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_001_VongDem_002
     mesh: {fileID: 4300000, guid: a0a713b26e174a943932ab5ac547f5cf, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: a273faefcd916bc449982ba2054601de, type: 2}
     bounds:
       m_Center: {x: 0.9236797, y: 0.23291141, z: 2.5245895}
       m_Extent: {x: 0.023500025, y: 0.002000004, z: 0.022349834}
@@ -369,7 +371,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_002
     mesh: {fileID: 4300000, guid: 4666ecf70230c3c44a91ae0861cc9773, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: 6b4e78b024ae8d0479b76525d2d1fc85, type: 2}
     bounds:
       m_Center: {x: 0.07353175, y: 0.26191133, z: 1.4888713}
       m_Extent: {x: 1.0259535, y: 0.061000116, z: 0.18450016}
@@ -379,7 +381,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_002_BuLongVit_001
     mesh: {fileID: 4300000, guid: c93b863d6db5f6045854a6dcfc8eae5b, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: a273faefcd916bc449982ba2054601de, type: 2}
     bounds:
       m_Center: {x: -0.7679348, y: 0.36137673, z: 1.4920894}
       m_Extent: {x: 0.02255544, y: 0.085323334, z: 0.022158623}
@@ -389,7 +391,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_002_BuLongVit_002
     mesh: {fileID: 4300000, guid: 43fe9edcb4f9b0744831405a02ad6064, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: a273faefcd916bc449982ba2054601de, type: 2}
     bounds:
       m_Center: {x: -0.5904348, y: 0.35450175, z: 1.4908394}
       m_Extent: {x: 0.02255544, y: 0.085323334, z: 0.022158623}
@@ -399,7 +401,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_002_BuLongVit_003
     mesh: {fileID: 4300000, guid: 4d7f8c8f876df3244a461cbe3b469115, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: a273faefcd916bc449982ba2054601de, type: 2}
     bounds:
       m_Center: {x: 0.9149983, y: 0.35887694, z: 1.4920896}
       m_Extent: {x: 0.02255544, y: 0.085323334, z: 0.022158623}
@@ -409,7 +411,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_002_BuLongVit_004
     mesh: {fileID: 4300000, guid: aa49ddbf708a4aa4db112fcb7487d041, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: a273faefcd916bc449982ba2054601de, type: 2}
     bounds:
       m_Center: {x: 0.73749816, y: 0.35637692, z: 1.4908396}
       m_Extent: {x: 0.02255544, y: 0.085323334, z: 0.022158623}
@@ -419,7 +421,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_002_ChiTietThepNho_001
     mesh: {fileID: 4300000, guid: ba7305237254adb45be174272e692316, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: cb4b93167c797a64582922680d9fb1bc, type: 2}
     bounds:
       m_Center: {x: -0.76790667, y: 0.3978095, z: 1.4916995}
       m_Extent: {x: 0.04221219, y: 0.022361651, z: 0.033749998}
@@ -429,7 +431,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_002_ChiTietThepNho_002
     mesh: {fileID: 4300000, guid: 23ada2b532728c9498b1720dc2fef368, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: cb4b93167c797a64582922680d9fb1bc, type: 2}
     bounds:
       m_Center: {x: -0.59462357, y: 0.39295253, z: 1.4916997}
       m_Extent: {x: 0.041072875, y: 0.024726331, z: 0.033749998}
@@ -439,7 +441,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_002_ChiTietThepNho_003
     mesh: {fileID: 4300000, guid: 5566a27d33dfeee419b47843a75cb230, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: cb4b93167c797a64582922680d9fb1bc, type: 2}
     bounds:
       m_Center: {x: 0.91459215, y: 0.3974972, z: 1.4916999}
       m_Extent: {x: 0.04221216, y: 0.022361636, z: 0.033749998}
@@ -449,7 +451,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_002_ChiTietThepNho_004
     mesh: {fileID: 4300000, guid: b022de6c4bb1179428a3f6ed36201a79, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: cb4b93167c797a64582922680d9fb1bc, type: 2}
     bounds:
       m_Center: {x: 0.74203134, y: 0.39264017, z: 1.4916997}
       m_Extent: {x: 0.041072875, y: 0.024726346, z: 0.033749998}
@@ -459,7 +461,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_002_ChotNhua_001
     mesh: {fileID: 4300000, guid: 5295b855286eaec4cae85c752b5cefa4, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: 33f8a99ea5bbd8c419941b7580edbbf7, type: 2}
     bounds:
       m_Center: {x: -0.7693145, y: 0.32867968, z: 1.4909981}
       m_Extent: {x: 0.018533766, y: 0.05875039, z: 0.01725161}
@@ -469,7 +471,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_002_ChotNhua_002
     mesh: {fileID: 4300000, guid: 453b8b3bb7417d048999123b2e6cc739, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: 33f8a99ea5bbd8c419941b7580edbbf7, type: 2}
     bounds:
       m_Center: {x: -0.5943662, y: 0.3249297, z: 1.4909983}
       m_Extent: {x: 0.018533766, y: 0.05875039, z: 0.01725161}
@@ -479,7 +481,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_002_ChotNhua_003
     mesh: {fileID: 4300000, guid: 3d6b0ddab1aea2a459f86ce2072dc6cd, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: 33f8a99ea5bbd8c419941b7580edbbf7, type: 2}
     bounds:
       m_Center: {x: 0.91637796, y: 0.3286799, z: 1.4909985}
       m_Extent: {x: 0.018533766, y: 0.05875039, z: 0.01725161}
@@ -489,7 +491,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_002_ChotNhua_004
     mesh: {fileID: 4300000, guid: d7e502fd26ba8f64c93f11453a4ca453, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: 33f8a99ea5bbd8c419941b7580edbbf7, type: 2}
     bounds:
       m_Center: {x: 0.74142975, y: 0.3249299, z: 1.4909985}
       m_Extent: {x: 0.018533766, y: 0.05875039, z: 0.01725161}
@@ -499,7 +501,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_002_DemRay_001
     mesh: {fileID: 4300000, guid: 5231263bcdf5dd24091092d8cff30d0f, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: cc28f9e041348ac4e8392887ecdd14f0, type: 2}
     bounds:
       m_Center: {x: -0.6821283, y: 0.3694265, z: 1.4903198}
       m_Extent: {x: 0.066485494, y: 0.007643625, z: 0.091500044}
@@ -509,7 +511,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_002_DemRay_002
     mesh: {fileID: 4300000, guid: 53eb237ef7d1bc24cab16e8f44106edb, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: cc28f9e041348ac4e8392887ecdd14f0, type: 2}
     bounds:
       m_Center: {x: 0.8291918, y: 0.36942664, z: 1.4903202}
       m_Extent: {x: 0.066485494, y: 0.00764364, z: 0.091500044}
@@ -519,7 +521,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_002_KepSKL_001
     mesh: {fileID: 4300000, guid: 8656f9bdb8321864b93fb26bcd014c44, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: 5f33f61db28553d429aed9e803a0998c, type: 2}
     bounds:
       m_Center: {x: -0.7696869, y: 0.3997605, z: 1.4958291}
       m_Extent: {x: 0.042797446, y: 0.023905724, z: 0.075508535}
@@ -529,7 +531,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_002_KepSKL_002
     mesh: {fileID: 4300000, guid: 633e4f1ed15c73f46abf1c7be32ea14c, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: 5f33f61db28553d429aed9e803a0998c, type: 2}
     bounds:
       m_Center: {x: -0.593337, y: 0.39371812, z: 1.4958291}
       m_Extent: {x: 0.042359233, y: 0.025092274, z: 0.075508535}
@@ -539,7 +541,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_002_KepSKL_003
     mesh: {fileID: 4300000, guid: d533c6adaefe7914fa5b8b288f2a1c2a, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: 5f33f61db28553d429aed9e803a0998c, type: 2}
     bounds:
       m_Center: {x: 0.9164122, y: 0.39944822, z: 1.4958296}
       m_Extent: {x: 0.042797446, y: 0.02390571, z: 0.075508535}
@@ -549,7 +551,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_002_KepSKL_004
     mesh: {fileID: 4300000, guid: 24d68465d5c3c4d4fa5294061466f3e7, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: 5f33f61db28553d429aed9e803a0998c, type: 2}
     bounds:
       m_Center: {x: 0.74074656, y: 0.3934058, z: 1.4958296}
       m_Extent: {x: 0.042359233, y: 0.025092274, z: 0.075508535}
@@ -559,7 +561,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_002_KhoiDo_001
     mesh: {fileID: 4300000, guid: 5c0bb84321aa1b645ab1afa455da310c, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: 6b4e78b024ae8d0479b76525d2d1fc85, type: 2}
     bounds:
       m_Center: {x: -0.68307304, y: 0.30990982, z: 1.4883283}
       m_Extent: {x: 0.21539742, y: 0.078998625, z: 0.12569678}
@@ -569,7 +571,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_002_KhoiDo_002
     mesh: {fileID: 4300000, guid: 59099cec7761e7749ae80e7ead3489cb, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: 6b4e78b024ae8d0479b76525d2d1fc85, type: 2}
     bounds:
       m_Center: {x: 0.82914555, y: 0.30991003, z: 1.4908397}
       m_Extent: {x: 0.215, y: 0.078998655, z: 0.125}
@@ -579,7 +581,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_002_TamDanHuong_001
     mesh: {fileID: 4300000, guid: 255a588fb0b6be440b304465c71e2f70, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: 33f8a99ea5bbd8c419941b7580edbbf7, type: 2}
     bounds:
       m_Center: {x: -0.57849884, y: 0.37035498, z: 1.4914086}
       m_Extent: {x: 0.0405142, y: 0.019407809, z: 0.054999948}
@@ -589,7 +591,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_002_TamDanHuong_002
     mesh: {fileID: 4300000, guid: dda3518fe1349394c8d7746faffcf481, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: 33f8a99ea5bbd8c419941b7580edbbf7, type: 2}
     bounds:
       m_Center: {x: -0.78515136, y: 0.37545335, z: 1.4914086}
       m_Extent: {x: 0.040394276, y: 0.018256992, z: 0.054999948}
@@ -599,7 +601,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_002_TamDanHuong_003
     mesh: {fileID: 4300000, guid: ec3344b8252d12c408bcdb11a4d6b841, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: 33f8a99ea5bbd8c419941b7580edbbf7, type: 2}
     bounds:
       m_Center: {x: 0.72556245, y: 0.37035513, z: 1.491409}
       m_Extent: {x: 0.0405142, y: 0.019407824, z: 0.054999948}
@@ -609,7 +611,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_002_TamDanHuong_004
     mesh: {fileID: 4300000, guid: 442d18887322d46488d1d59aaba17750, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: 33f8a99ea5bbd8c419941b7580edbbf7, type: 2}
     bounds:
       m_Center: {x: 0.93221474, y: 0.37545353, z: 1.491409}
       m_Extent: {x: 0.040394276, y: 0.018256977, z: 0.054999948}
@@ -619,7 +621,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_002_TamDe_001
     mesh: {fileID: 4300000, guid: 7fedeaa24f89afe4ebf93d07915c1cf5, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: cc28f9e041348ac4e8392887ecdd14f0, type: 2}
     bounds:
       m_Center: {x: 0.8268105, y: 0.2769114, z: 1.4892089}
       m_Extent: {x: 0.23778042, y: 0.046000034, z: 0.14778042}
@@ -629,7 +631,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_002_TamDe_002
     mesh: {fileID: 4300000, guid: bbbeae1593eda654bb6e30d49be72be7, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: cc28f9e041348ac4e8392887ecdd14f0, type: 2}
     bounds:
       m_Center: {x: -0.6806896, y: 0.27691123, z: 1.4892086}
       m_Extent: {x: 0.23778044, y: 0.046000034, z: 0.14778042}
@@ -639,7 +641,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_002_TamDe_003
     mesh: {fileID: 4300000, guid: dd0e30c3dbd15fd4a93741e70e2bb6c8, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: cc28f9e041348ac4e8392887ecdd14f0, type: 2}
     bounds:
       m_Center: {x: -0.6819396, y: 0.27691123, z: 1.4892086}
       m_Extent: {x: 0.23778044, y: 0.046000034, z: 0.14778042}
@@ -649,7 +651,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_002_TamDemMong_001
     mesh: {fileID: 4300000, guid: b8c0d4e205088094ca690ab00a097597, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: cc28f9e041348ac4e8392887ecdd14f0, type: 2}
     bounds:
       m_Center: {x: -0.68377, y: 0.23481122, z: 1.4836767}
       m_Extent: {x: 0.22250004, y: 0.0039000288, z: 0.13250005}
@@ -659,7 +661,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_002_TamDemMong_002
     mesh: {fileID: 4300000, guid: 46e48bb961f816d40aea02c3578c9dff, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: cc28f9e041348ac4e8392887ecdd14f0, type: 2}
     bounds:
       m_Center: {x: 0.8308335, y: 0.2348114, z: 1.483677}
       m_Extent: {x: 0.22250003, y: 0.0039000288, z: 0.13250005}
@@ -669,7 +671,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_002_VongDem_001
     mesh: {fileID: 4300000, guid: 092abbcd4c505684b85d8f8decd62138, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: a273faefcd916bc449982ba2054601de, type: 2}
     bounds:
       m_Center: {x: -0.7766163, y: 0.2329112, z: 1.4745893}
       m_Extent: {x: 0.023500025, y: 0.002000004, z: 0.022349834}
@@ -679,7 +681,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_002_VongDem_002
     mesh: {fileID: 4300000, guid: b0f780343e4a05045a824b08d3092c77, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: a273faefcd916bc449982ba2054601de, type: 2}
     bounds:
       m_Center: {x: 0.92367977, y: 0.23291141, z: 1.4745897}
       m_Extent: {x: 0.023500025, y: 0.002000004, z: 0.022349834}
@@ -689,7 +691,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_003
     mesh: {fileID: 4300000, guid: 9b20deb5c1ce71f47ac8fff10181f03d, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: 6b4e78b024ae8d0479b76525d2d1fc85, type: 2}
     bounds:
       m_Center: {x: 0.073531836, y: 0.26191133, z: 0.4388713}
       m_Extent: {x: 1.0259535, y: 0.061000116, z: 0.18450019}
@@ -699,7 +701,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_003_BuLongVit_001
     mesh: {fileID: 4300000, guid: ba2242a956a36f2479e510c9515d9cbc, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: a273faefcd916bc449982ba2054601de, type: 2}
     bounds:
       m_Center: {x: -0.7679347, y: 0.36137673, z: 0.44208944}
       m_Extent: {x: 0.02255544, y: 0.085323334, z: 0.022158623}
@@ -709,7 +711,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_003_BuLongVit_002
     mesh: {fileID: 4300000, guid: e4f3c90dd47876346bde027b6f5467fe, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: a273faefcd916bc449982ba2054601de, type: 2}
     bounds:
       m_Center: {x: -0.5904347, y: 0.35450175, z: 0.4408395}
       m_Extent: {x: 0.02255544, y: 0.085323334, z: 0.022158623}
@@ -719,7 +721,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_003_BuLongVit_003
     mesh: {fileID: 4300000, guid: 0862449757ede474fb03fb46ce66a96f, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: a273faefcd916bc449982ba2054601de, type: 2}
     bounds:
       m_Center: {x: 0.9149984, y: 0.35887694, z: 0.4420898}
       m_Extent: {x: 0.02255544, y: 0.085323334, z: 0.022158623}
@@ -729,7 +731,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_003_BuLongVit_004
     mesh: {fileID: 4300000, guid: e821f29ee53018a47ab474e81078532f, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: a273faefcd916bc449982ba2054601de, type: 2}
     bounds:
       m_Center: {x: 0.7374983, y: 0.35637692, z: 0.44083974}
       m_Extent: {x: 0.02255544, y: 0.085323334, z: 0.022158623}
@@ -739,7 +741,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_003_ChiTietThepNho_001
     mesh: {fileID: 4300000, guid: 5299cf7a69d70e044bfe73cfbebac73f, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: cb4b93167c797a64582922680d9fb1bc, type: 2}
     bounds:
       m_Center: {x: -0.76790655, y: 0.3978095, z: 0.44169965}
       m_Extent: {x: 0.04221219, y: 0.022361651, z: 0.033749998}
@@ -749,7 +751,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_003_ChiTietThepNho_002
     mesh: {fileID: 4300000, guid: 54e128658be252146846f5afb9c69588, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: cb4b93167c797a64582922680d9fb1bc, type: 2}
     bounds:
       m_Center: {x: -0.59462357, y: 0.39295253, z: 0.4416997}
       m_Extent: {x: 0.041072875, y: 0.024726331, z: 0.033749998}
@@ -759,7 +761,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_003_ChiTietThepNho_003
     mesh: {fileID: 4300000, guid: ea04344323c664b4dab5fa065ae1dcbc, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: cb4b93167c797a64582922680d9fb1bc, type: 2}
     bounds:
       m_Center: {x: 0.91459215, y: 0.3974972, z: 0.44169998}
       m_Extent: {x: 0.04221216, y: 0.022361636, z: 0.033749998}
@@ -769,7 +771,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_003_ChiTietThepNho_004
     mesh: {fileID: 4300000, guid: c120ce40f785e524b831f7e6b29938d7, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: cb4b93167c797a64582922680d9fb1bc, type: 2}
     bounds:
       m_Center: {x: 0.74203146, y: 0.39264017, z: 0.44169992}
       m_Extent: {x: 0.041072875, y: 0.024726346, z: 0.033749998}
@@ -779,7 +781,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_003_ChotNhua_001
     mesh: {fileID: 4300000, guid: 7950ec613d8cc7b4e94bcc66f8fe6955, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: 33f8a99ea5bbd8c419941b7580edbbf7, type: 2}
     bounds:
       m_Center: {x: -0.7693144, y: 0.32867968, z: 0.44099832}
       m_Extent: {x: 0.018533766, y: 0.05875039, z: 0.017251581}
@@ -789,7 +791,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_003_ChotNhua_002
     mesh: {fileID: 4300000, guid: fc233151b61945040b12c0a4016e787f, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: 33f8a99ea5bbd8c419941b7580edbbf7, type: 2}
     bounds:
       m_Center: {x: -0.59436613, y: 0.3249297, z: 0.44099835}
       m_Extent: {x: 0.018533766, y: 0.05875039, z: 0.017251581}
@@ -799,7 +801,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_003_ChotNhua_003
     mesh: {fileID: 4300000, guid: f2d993a0b3d4446418663d003956eb1d, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: 33f8a99ea5bbd8c419941b7580edbbf7, type: 2}
     bounds:
       m_Center: {x: 0.916378, y: 0.3286799, z: 0.4409986}
       m_Extent: {x: 0.018533766, y: 0.05875039, z: 0.017251581}
@@ -809,7 +811,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_003_ChotNhua_004
     mesh: {fileID: 4300000, guid: b0204fb5a9cd6f54b85a3d68242c8208, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: 33f8a99ea5bbd8c419941b7580edbbf7, type: 2}
     bounds:
       m_Center: {x: 0.74142987, y: 0.3249299, z: 0.44099858}
       m_Extent: {x: 0.018533766, y: 0.05875039, z: 0.017251581}
@@ -819,7 +821,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_003_DemRay_001
     mesh: {fileID: 4300000, guid: 11f693f584e12624ea6cb64d621ad562, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: cc28f9e041348ac4e8392887ecdd14f0, type: 2}
     bounds:
       m_Center: {x: -0.6821283, y: 0.3694265, z: 0.44032004}
       m_Extent: {x: 0.066485494, y: 0.007643625, z: 0.091500014}
@@ -829,7 +831,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_003_DemRay_002
     mesh: {fileID: 4300000, guid: d1fd25e339918634ba37f66296e4dcd2, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: cc28f9e041348ac4e8392887ecdd14f0, type: 2}
     bounds:
       m_Center: {x: 0.8291918, y: 0.36942664, z: 0.4403203}
       m_Extent: {x: 0.066485494, y: 0.00764364, z: 0.0915}
@@ -839,7 +841,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_003_KepSKL_001
     mesh: {fileID: 4300000, guid: fd02a39b97cd3114594b35739bf60b2e, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: 5f33f61db28553d429aed9e803a0998c, type: 2}
     bounds:
       m_Center: {x: -0.76968676, y: 0.3997605, z: 0.4458293}
       m_Extent: {x: 0.042797446, y: 0.023905724, z: 0.075508565}
@@ -849,7 +851,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_003_KepSKL_002
     mesh: {fileID: 4300000, guid: 9f97038261d55bf48a6af6c1d69ce605, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: 5f33f61db28553d429aed9e803a0998c, type: 2}
     bounds:
       m_Center: {x: -0.59333694, y: 0.39371812, z: 0.4458293}
       m_Extent: {x: 0.042359233, y: 0.025092274, z: 0.075508565}
@@ -859,7 +861,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_003_KepSKL_003
     mesh: {fileID: 4300000, guid: 46bd18191d39f9245b5e2ecf4a511530, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: 5f33f61db28553d429aed9e803a0998c, type: 2}
     bounds:
       m_Center: {x: 0.91641223, y: 0.39944822, z: 0.44582957}
       m_Extent: {x: 0.042797446, y: 0.02390571, z: 0.07550858}
@@ -869,7 +871,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_003_KepSKL_004
     mesh: {fileID: 4300000, guid: c783f0b3b613f794081a0a7237bcc91f, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: 5f33f61db28553d429aed9e803a0998c, type: 2}
     bounds:
       m_Center: {x: 0.7407466, y: 0.3934058, z: 0.44582957}
       m_Extent: {x: 0.042359233, y: 0.025092274, z: 0.07550858}
@@ -879,7 +881,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_003_KhoiDo_001
     mesh: {fileID: 4300000, guid: 4ea842d6a6967df4a9bcfec4b9255181, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: 6b4e78b024ae8d0479b76525d2d1fc85, type: 2}
     bounds:
       m_Center: {x: -0.683073, y: 0.30990982, z: 0.43832847}
       m_Extent: {x: 0.21539742, y: 0.078998625, z: 0.12569681}
@@ -889,7 +891,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_003_KhoiDo_002
     mesh: {fileID: 4300000, guid: 3e56aeb13c135a04bb7c5edfd4bb14ab, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: 6b4e78b024ae8d0479b76525d2d1fc85, type: 2}
     bounds:
       m_Center: {x: 0.82914567, y: 0.30991003, z: 0.44083977}
       m_Extent: {x: 0.21500003, y: 0.078998655, z: 0.12500004}
@@ -899,7 +901,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_003_TamDanHuong_001
     mesh: {fileID: 4300000, guid: e45801dbde881744a9b1fd921e97c31e, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: 33f8a99ea5bbd8c419941b7580edbbf7, type: 2}
     bounds:
       m_Center: {x: -0.57849884, y: 0.37035498, z: 0.44140878}
       m_Extent: {x: 0.0405142, y: 0.019407809, z: 0.055000007}
@@ -909,7 +911,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_003_TamDanHuong_002
     mesh: {fileID: 4300000, guid: 9bc27968154a7ab4a8fb466e764f7bdb, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: 33f8a99ea5bbd8c419941b7580edbbf7, type: 2}
     bounds:
       m_Center: {x: -0.78515124, y: 0.37545335, z: 0.4414087}
       m_Extent: {x: 0.040394276, y: 0.018256992, z: 0.055000007}
@@ -919,7 +921,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_003_TamDanHuong_003
     mesh: {fileID: 4300000, guid: ccdb3e7bb771d524da80e986a8cd271c, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: 33f8a99ea5bbd8c419941b7580edbbf7, type: 2}
     bounds:
       m_Center: {x: 0.7255626, y: 0.37035513, z: 0.44140896}
       m_Extent: {x: 0.0405142, y: 0.019407824, z: 0.055000007}
@@ -929,7 +931,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_003_TamDanHuong_004
     mesh: {fileID: 4300000, guid: 51238907f2424cb4795c2f53010c0813, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: 33f8a99ea5bbd8c419941b7580edbbf7, type: 2}
     bounds:
       m_Center: {x: 0.93221474, y: 0.37545353, z: 0.44140905}
       m_Extent: {x: 0.040394276, y: 0.018256977, z: 0.055000007}
@@ -939,7 +941,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_003_TamDe_001
     mesh: {fileID: 4300000, guid: 0d52d0e61b0c6c646821aecedde51b50, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: cc28f9e041348ac4e8392887ecdd14f0, type: 2}
     bounds:
       m_Center: {x: 0.8268106, y: 0.2769114, z: 0.43920898}
       m_Extent: {x: 0.23778045, y: 0.046000034, z: 0.14778043}
@@ -949,7 +951,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_003_TamDe_002
     mesh: {fileID: 4300000, guid: 5d80779d337009541bad51343bfb517a, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: cc28f9e041348ac4e8392887ecdd14f0, type: 2}
     bounds:
       m_Center: {x: -0.6806895, y: 0.27691123, z: 0.43920872}
       m_Extent: {x: 0.23778044, y: 0.046000034, z: 0.14778045}
@@ -959,7 +961,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_003_TamDe_003
     mesh: {fileID: 4300000, guid: b022c6a9a5f561441861183b33b140bf, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: cc28f9e041348ac4e8392887ecdd14f0, type: 2}
     bounds:
       m_Center: {x: -0.68193954, y: 0.27691123, z: 0.43920872}
       m_Extent: {x: 0.23778044, y: 0.046000034, z: 0.14778045}
@@ -969,7 +971,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_003_TamDemMong_001
     mesh: {fileID: 4300000, guid: 36f1954ed3806f9468c8c3333741ccaa, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: cc28f9e041348ac4e8392887ecdd14f0, type: 2}
     bounds:
       m_Center: {x: -0.68376994, y: 0.23481122, z: 0.43367687}
       m_Extent: {x: 0.22250004, y: 0.0039000288, z: 0.13250002}
@@ -979,7 +981,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_003_TamDemMong_002
     mesh: {fileID: 4300000, guid: 28e6935b09ef44041a84ae4520e26037, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: cc28f9e041348ac4e8392887ecdd14f0, type: 2}
     bounds:
       m_Center: {x: 0.83083355, y: 0.2348114, z: 0.43367714}
       m_Extent: {x: 0.22250006, y: 0.0039000288, z: 0.13250004}
@@ -989,7 +991,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_003_VongDem_001
     mesh: {fileID: 4300000, guid: 7066928775f58f84eaad0ead456f0c0e, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: a273faefcd916bc449982ba2054601de, type: 2}
     bounds:
       m_Center: {x: -0.7766162, y: 0.2329112, z: 0.42458946}
       m_Extent: {x: 0.023500025, y: 0.002000004, z: 0.022349834}
@@ -999,7 +1001,7 @@ MonoBehaviour:
     sourcePath: ThanhNgangBetongDucSan_003_VongDem_002
     mesh: {fileID: 4300000, guid: 09affd2ff4b02944f8fa8c5b2f6297b2, type: 2}
     materials:
-    - {fileID: 2100000, guid: b56502a5382f4bd46932272ef110c3cd, type: 2}
+    - {fileID: 2100000, guid: a273faefcd916bc449982ba2054601de, type: 2}
     bounds:
       m_Center: {x: 0.9236798, y: 0.23291141, z: 0.4245898}
       m_Extent: {x: 0.023500025, y: 0.002000004, z: 0.022349834}
