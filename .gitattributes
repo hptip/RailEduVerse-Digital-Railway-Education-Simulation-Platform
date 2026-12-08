@@ -11,3 +11,8 @@ UserData/QuanLyVongDoiTaiSan.Unified.db filter=lfs diff=lfs merge=lfs -text
 Assets/StreamingAssets/RailwayLifecycle/Initial.db filter=lfs diff=lfs merge=lfs -text
 Assets/ExternalBIM/InfrastructureG1/G1_CanonicalGeometry.asset filter=lfs diff=lfs merge=lfs -text
 Assets/ExternalBIM/InfrastructureG2Pilot/PilotGeometry.asset filter=lfs diff=lfs merge=lfs -text
+
+# Font TextMeshPro: không cho git tự trộn 2 phiên bản (gây hỏng font sau khi pull) – xung đột thì chọn nguyên 1 bản
+Assets/TextMesh[[:space:]]Pro/**/*.asset merge=binary
+Assets/TextMesh[[:space:]]Pro/**/*.mat merge=binary
+*.bat text eol=crlf
