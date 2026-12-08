@@ -1,0 +1,43 @@
+﻿Method,Task,Acceptance
+BRG/IfcBeam,Đo lặp lại và kiểm tra vùng gối theo hồ sơ nhịp,Xác nhận mốc đo và điều kiện tải
+BRG/IfcColumn,Làm sạch vùng quan sát và lập bản đồ vết nứt,Kiểm tra lại đủ mặt trụ theo hồ sơ
+BRG/IfcCovering,Đánh giá phục hồi lớp phủ theo hồ sơ,Đối chiếu phạm vi ảnh sau xử lý
+BRG/IfcEarthworksFill,Rà soát hướng thoát nước và bổ sung hồ sơ bề mặt,Quan sát lại đường dòng và dấu xói
+BRG/IfcFooting,Kiểm tra lại mốc và điều kiện đo,Có nhật ký đối chiếu mốc
+BRG/IfcPavement,Khoanh và đánh giá sửa bề mặt,Quan sát lại vùng đã xử lý
+BRG/IfcPile,Đối chiếu hồ sơ cọc và tổ chức kiểm bổ sung,Xác minh đúng mốc của cọc trong hồ sơ
+BRG/IfcPipeSegment,Thông đầu ống trong phạm vi được giao,Kiểm tra lại tuyến dòng tại đầu ống
+BRG/IfcSlab,Rà soát nguồn nước và ghi phạm vi cần xử lý,Ghi lại ảnh cùng mốc sau xử lý
+BRG/IfcWall,Kiểm tra thoát nước phía tường,Đối chiếu đường thoát và vùng thấm
+OCL/Clamp,Kiểm định vị kẹp theo cụm treo,Đối chiếu mốc kẹp sau xử lý
+OCL/Contact,Kiểm tra cụm treo và vị trí dây,Kiểm lại mốc và độ cao sau xử lý
+OCL/Dropper,Rà soát liên kết và chiều dài theo cụm,Quan sát lại hình tuyến trong nhịp
+OCL/Foundation,Xử lý dòng thoát nước cạnh bệ,Đối chiếu bề mặt đất quanh bệ
+OCL/Insulator,Đánh giá thay thế theo cụm treo,Đối chiếu ảnh và mẫu thay thế
+OCL/Mast,Đối chiếu điểm neo và kiểm tra lại chân cột,Ghi lại các mốc neo sau kiểm
+OCL/Messenger,Đánh giá thay đoạn dây theo phạm vi hệ,Đối chiếu lại đoạn đã kiểm
+OCL/OclAccessory,Rà soát lắp ghép của phụ kiện,Đối chiếu vị trí đã xác minh
+SBG/CableDuct,Khoanh vị trí và đánh giá phục hồi rãnh,Kiểm bề mặt rãnh sau xử lý
+SBG/Drain,Dọn vật cản và kiểm hướng thoát nước,Xác minh thông tuyến tại mốc
+SBG/FormationAccessory,Kiểm chi tiết và bố trí theo mặt cắt hồ sơ,Đối chiếu mặt cắt sau xử lý
+SBG/Slope,Kiểm và dọn dòng thoát nước trên mái,Quan sát lại sau một đợt kiểm tra
+SBG/SubgradeLayer,Đo kiểm lại và rà soát phạm vi lớp nền,Có kết quả kiểm mốc lún cùng đợt
+SBG/Wall,Rà soát mặt tường và điều kiện thoát nước,Ghi hiện trạng mốc tường sau kiểm
+STA/Station,Bố trí lại khu vực tiếp cận,Kiểm tra lại đường tiếp cận cấp nhà ga
+TRK/Anchor,Kiểm tra lắp ghép neo tại cụm,Đối chiếu trạng thái sau lắp lại với cụm tham chiếu
+TRK/BasePlate,Đánh giá và định vị lại bản đế nếu được phép,Ghi nhận vị trí theo mốc
+TRK/Bolt,Kiểm tra bộ liên kết theo quy cách mẫu,Kiểm lại dấu chuẩn và vị trí lắp
+TRK/Fastener,Kiểm tra và lắp lại bộ liên kết theo mẫu tương thích,Kiểm lại sự hiện diện và vị trí bộ liên kết
+TRK/GuidePlate,Đối chiếu tấm dẫn với mẫu cùng cụm,Kiểm lại mặt tiếp xúc và vị trí
+TRK/Pad,Kiểm lại và bố trí đúng tấm đệm tương thích,Xác nhận cạnh đệm nằm đúng vùng gối
+TRK/Rail,Kiểm tra lại biên dạng và chọn giải pháp chỉnh sửa trong bài tập,Đo lại đúng mốc sau xử lý
+TRK/Slab,Lập sơ đồ nứt và lên kế hoạch xử lý,Đối chiếu bản đồ quan sát sau kiểm tra
+TRK/Sleeper,Làm sạch và đánh giá lại vùng nứt,Đối chiếu ảnh và số đo tại cùng mốc
+TRK/SteelDetail,Đánh giá bề mặt và làm sạch theo quy cách mẫu,Lưu ảnh bề mặt sau xử lý
+TRK/Support,Đánh giá lại độ tựa của cụm,Kiểm tra vệt tiếp xúc theo mốc
+TRK/Washer,Đánh giá thay vòng đệm đúng bộ liên kết,Kiểm đúng vị trí vòng đệm
+TUN/Invert,Thông tuyến thoát nước và kiểm tra mặt đáy,Chụp mốc trước và sau vệ sinh
+TUN/Lining,Kiểm thoát nước và xử lý điểm thấm trong bài tập,Kiểm tra lại vòng hầm sau xử lý
+TUN/Portal,Khoanh vùng và lập hồ sơ xử lý bề mặt,Kiểm lại vùng xử lý theo mốc cửa
+TUN/TunnelAccessory,Đối chiếu chức năng chi tiết rồi kiểm lắp,Xác nhận vị trí và chức năng trước khi đóng việc
+TUN/TunnelBolt,Đánh giá cụm liên kết vòng hầm theo bản vẽ,Ghi nhận kiểm lại các vị trí tương ứng

@@ -1,0 +1,16 @@
+{
+  "output": null,
+  "diagnostics": [],
+  "success": true,
+  "result": {
+    "scenes": [
+      "Assets/ProjectLopHoc/Generated/RuntimeZones/Zone_018.unity",
+      "Assets/ProjectLopHoc/Scenes/YenTuHaLongXanh.unity"
+    ],
+    "sql": "3.50.1",
+    "work": "Completed",
+    "measurement": 1.25,
+    "cde": "Published",
+    "fk": 0
+  }
+}

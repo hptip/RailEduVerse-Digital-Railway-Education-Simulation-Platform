@@ -1,0 +1,10 @@
+﻿ID,Result,Scope,Seconds,Detail
+AIM-INTEGRITY,PASS,Windows native C# / SQLite clone,0,"SQLite v4, quick_check, FK and protected-table baseline"
+AIM-TECH,PASS,Windows native C# / SQLite clone,4.799,AIM-TECH/test.log; protected tables match
+AIM-INSPECTION,PASS,Windows native C# / SQLite clone,3.312,AIM-INSPECTION/test.log; protected tables match
+AIM-MAINTENANCE,PASS,Windows native C# / SQLite clone,3.577,AIM-MAINTENANCE/test.log; protected tables match
+AIM-SOURCE,PASS,Windows native C# / SQLite clone,0,Read-only source still matches
+AIM-EDITOR-POINTER,NOT_RUN,Unity Editor,0,Separate platform/GUI run required
+AIM-WINDOWS-PLAYER,NOT_RUN,Windows Player,0,Separate platform/GUI run required
+AIM-WEB,NOT_RUN,WebGL,0,Separate platform/GUI run required
+AIM-QUEST,NOT_RUN,Quest,0,Separate platform/GUI run required

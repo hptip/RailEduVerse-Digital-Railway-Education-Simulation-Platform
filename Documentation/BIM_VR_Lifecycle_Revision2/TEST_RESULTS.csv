@@ -1,0 +1,16 @@
+ID,Result,Scope,Evidence
+G1-REGISTRY,PASS,SQLite candidate,"106 representatives; 6561 type assignments remapped; unchanged asset registry bindings and model-envelope tables via EXCEPT"
+G1-TYPE-CROSSSECTION,PASS,Windows C# repository,"Common clamp field reached four sections; did not reach the rail type"
+G2-COVERAGE,PASS,SQLite,"Each representative has six lifecycle stages; 738 total records including preserved earlier records"
+G2-TECHNICAL-REVIEW,NOT TESTED,BIM specialist,"Technical depth and equivalence of unmerged variants still need review"
+G3-MEDIA-REPO,PASS,Windows C# repository,"Section Type Asset and record links; shared file; invalid target bad header path traversal missing file bad hash; unlink; portable reopen"
+G3-MEDIA-UI,PASS,Unity Game View,"Album at 1366×768 and decoded large image at 1920×1080; no headset"
+G4-PRACTICE,PASS,Windows C# repository and Unity Viewer,"Two sessions on a non-representative with retry identity and linked before/after fixtures; reopen and visible maintenance record"
+G5-UI,PASS,Unity Game View,"Eight correctly resolved model bindings; named lifecycle tabs; highlighted rail; album screenshots"
+G6-EXCEL-GUI,PASS,Unity Play Mode,"Ten-sheet workbook exported and opened in preview via both Viewer buttons"
+G6-EXCEL-MEDIA,PASS,Windows C# repository,"Edited caption imported on clean clone; stale revision rejected; portable file and DB reopened; After_Import.csv"
+G6-EXCEL-FULL,NOT TESTED,Revision 2 GUI,"Six-stage editing and full technical edit suite were not repeated via Unity GUI"
+G8-XR-INPUT,PASS,Unity Editor,"XRDeviceSimulator enabled; XRSimulatedHMD and two XRSimulatedController inputs"
+G8-XR-ENDTOEND,NOT TESTED,Unity Editor and Quest,"Native XRNode devices unavailable in run; ray and locomotion were not validated"
+G8-BROWSER,NOT TESTED,WebGL,"Editor and Web source compile passed; no new player build"
+G9-CLEANUP,PASS,Workspace controlled paths,CLEANUP_MANIFEST.csv

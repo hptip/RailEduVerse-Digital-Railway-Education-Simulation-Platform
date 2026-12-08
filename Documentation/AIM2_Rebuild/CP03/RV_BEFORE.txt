@@ -1,0 +1,55 @@
+test_RV01_negative_absolute_wear (__main__.ReviewRegressions.test_RV01_negative_absolute_wear) ... FAIL
+test_RV02_backdated_history_preserves_current (__main__.ReviewRegressions.test_RV02_backdated_history_preserves_current) ... FAIL
+test_RV03_future_work_assignment (__main__.ReviewRegressions.test_RV03_future_work_assignment) ... FAIL
+test_RV04_non_date_cde (__main__.ReviewRegressions.test_RV04_non_date_cde) ... FAIL
+
+======================================================================
+FAIL: test_RV01_negative_absolute_wear (__main__.ReviewRegressions.test_RV01_negative_absolute_wear)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "F:\GITHUB\UTTVR\Tools\BIM\test_aim2_regressions.py", line 24, in test_RV01_negative_absolute_wear
+    with self.assertRaises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_RV02_backdated_history_preserves_current (__main__.ReviewRegressions.test_RV02_backdated_history_preserves_current)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "F:\GITHUB\UTTVR\Tools\BIM\test_aim2_regressions.py", line 31, in test_RV02_backdated_history_preserves_current
+    self.assertEqual(self.current(),before)
+AssertionError: Tuples differ: ('PLAN:17873126e66d568c36f1f9ccc69ef24c:2026-02-01',) != ('PLAN:17873126e66d568c36f1f9ccc69ef24c:2026-08-12',)
+
+First differing element 0:
+'PLAN:17873126e66d568c36f1f9ccc69ef24c:2026-02-01'
+'PLAN:17873126e66d568c36f1f9ccc69ef24c:2026-08-12'
+
+- ('PLAN:17873126e66d568c36f1f9ccc69ef24c:2026-02-01',)
+?                                                ---
+
++ ('PLAN:17873126e66d568c36f1f9ccc69ef24c:2026-08-12',)
+?                                               +++
+
+
+======================================================================
+FAIL: test_RV03_future_work_assignment (__main__.ReviewRegressions.test_RV03_future_work_assignment)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "F:\GITHUB\UTTVR\Tools\BIM\test_aim2_regressions.py", line 35, in test_RV03_future_work_assignment
+    with self.assertRaises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_RV04_non_date_cde (__main__.ReviewRegressions.test_RV04_non_date_cde)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "F:\GITHUB\UTTVR\Tools\BIM\test_aim2_regressions.py", line 41, in test_RV04_non_date_cde
+    with self.assertRaises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.235s
+
+FAILED (failures=4)

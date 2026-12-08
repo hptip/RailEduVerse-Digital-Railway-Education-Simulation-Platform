@@ -1,0 +1,9 @@
+test_RV01_negative_absolute_wear (__main__.ReviewRegressions.test_RV01_negative_absolute_wear) ... ok
+test_RV02_backdated_history_preserves_current (__main__.ReviewRegressions.test_RV02_backdated_history_preserves_current) ... ok
+test_RV03_future_work_assignment (__main__.ReviewRegressions.test_RV03_future_work_assignment) ... ok
+test_RV04_non_date_cde (__main__.ReviewRegressions.test_RV04_non_date_cde) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.223s
+
+OK

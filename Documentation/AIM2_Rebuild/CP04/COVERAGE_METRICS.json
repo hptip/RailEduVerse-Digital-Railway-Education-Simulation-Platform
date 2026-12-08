@@ -1,0 +1,57 @@
+{
+  "registry": {
+    "count": 49208,
+    "total": 49208,
+    "percent": 100.0
+  },
+  "binding": {
+    "count": 49208,
+    "total": 49208,
+    "percent": 100.0
+  },
+  "geometry": {
+    "count": 47766,
+    "total": 47766,
+    "percent": 100.0
+  },
+  "technicalTypes": {
+    "count": 103,
+    "total": 103,
+    "percent": 100.0
+  },
+  "effectiveTechnical": {
+    "count": 101097,
+    "total": 150296,
+    "percent": 67.27
+  },
+  "individualInspection": {
+    "count": 873,
+    "total": 47766,
+    "percent": 1.83
+  },
+  "scopeInspection": {
+    "count": 10,
+    "total": 20,
+    "percent": 50.0
+  },
+  "lifecycle": {
+    "count": 49208,
+    "total": 49208,
+    "percent": 100.0
+  },
+  "published": {
+    "count": 40,
+    "total": 185,
+    "percent": 21.62
+  },
+  "technicalProvenance": {
+    "count": 778,
+    "total": 778,
+    "percent": 100.0
+  },
+  "minimumRequirementFulfillment": {
+    "count": 101097,
+    "total": 150296,
+    "percent": 67.27
+  }
+}

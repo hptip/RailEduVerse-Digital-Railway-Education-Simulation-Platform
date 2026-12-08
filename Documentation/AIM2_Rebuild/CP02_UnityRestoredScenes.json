@@ -1,0 +1,15 @@
+{
+  "output": null,
+  "diagnostics": [],
+  "success": true,
+  "result": [
+    {
+      "path": "Assets/ProjectLopHoc/Generated/RuntimeZones/Zone_018.unity",
+      "isActive": false
+    },
+    {
+      "path": "Assets/ProjectLopHoc/Scenes/YenTuHaLongXanh.unity",
+      "isActive": true
+    }
+  ]
+}

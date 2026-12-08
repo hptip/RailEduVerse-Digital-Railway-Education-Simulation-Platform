@@ -1,0 +1,13 @@
+{
+  "output": null,
+  "diagnostics": [],
+  "success": true,
+  "result": {
+    "selected": "Z021-TL-S001-B010-C002",
+    "highlighted": 1,
+    "profileMatches": true,
+    "persistedMeasurement": true,
+    "completed": true,
+    "sqlite": "3.50.1"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "output": null,
+  "diagnostics": [],
+  "success": true,
+  "result": {
+    "p": "Assets/ExternalBIM/ZoneBased/Resources/RouteBimZones/Zone_016.prefab",
+    "matches": [
+      {
+        "name": "Tunnel_C056_Pilot · Lining joint",
+        "guid": "e1919452e65ea024cafcbf9afd9d5379",
+        "fileId": 6094149815152969524,
+        "position": "(-10612.560000, -9.331662, 1598.864000)"
+      },
+      {
+        "name": "Tunnel_C056_Pilot · Portal face concrete",
+        "guid": "e1919452e65ea024cafcbf9afd9d5379",
+        "fileId": 6306753036893543694,
+        "position": "(-10612.560000, -9.331662, 1598.864000)"
+      }
+    ],
+    "bridgeDetailedIdentities": 196,
+    "bridgeDetailedDependencies": [
+      "Assets/ExternalBIM/BridgeDemo/Models/Bridge_SO201.dae"
+    ]
+  }
+}

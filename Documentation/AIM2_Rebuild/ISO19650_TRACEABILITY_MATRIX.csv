@@ -1,0 +1,7 @@
+Source,Application,Artifact,Status
+ISO1,Phạm vi định danh lớp mẫu occurrence và phiên bản,CURRENT_ARCHITECTURE.md,DRAFT
+ISO2,Yêu cầu thông tin và hồ sơ bàn giao,INFORMATION_REQUIREMENTS.csv,DRAFT
+ISO3,Sự kiện vận hành tạo yêu cầu cập nhật AIM,BUSINESS_WORKFLOWS.md,DRAFT
+ISO4,Kiểm tra gói trao đổi theo yêu cầu,BUSINESS_WORKFLOWS.md,DRAFT
+ISO5,Phân quyền theo nhiệm vụ phạm vi và lưu lịch sử,BUSINESS_WORKFLOWS.md,DRAFT
+ISO6,Hồ sơ rủi ro và thông tin an toàn theo sự kiện,INFORMATION_REQUIREMENTS.csv,DRAFT

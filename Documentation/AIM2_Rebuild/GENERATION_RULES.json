@@ -1,0 +1,30 @@
+{
+  "SCOPE": [
+    "CP01 registry",
+    "Định phạm vi theo đoạn và hệ trên registry"
+  ],
+  "TYPE": [
+    "Catalog CP01",
+    "Nhóm mẫu đào tạo theo lớp và bối cảnh catalog, chưa xác nhận tương đương chế tạo"
+  ],
+  "DELIVERY": [
+    "SIMULATION",
+    "Chuỗi gói thiết kế, cung ứng, thi công, chất lượng và bàn giao"
+  ],
+  "INSPECTION": [
+    "aim2_technical_v2.json",
+    "Giá trị giả lập theo phương pháp, độc lập với ngưỡng an toàn"
+  ],
+  "REPAIR": [
+    "aim2_technical_v2.json",
+    "Công việc và xác nhận từ hư hỏng đã ghi"
+  ],
+  "CDE": [
+    "ISO 19650 định hướng",
+    "Luồng chia sẻ phát hành và lưu trữ phục vụ đào tạo"
+  ],
+  "UPGRADE": [
+    "SIMULATION",
+    "Đề xuất tương lai giữ nguyên binding hiện tại"
+  ]
+}

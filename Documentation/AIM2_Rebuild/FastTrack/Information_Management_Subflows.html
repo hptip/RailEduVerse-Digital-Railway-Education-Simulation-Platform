@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RailEduVerse · Thiết kế các màn hình Quản lý thông tin</title>
+<style>
+:root{--ink:#142b40;--muted:#536d82;--line:#dce7ef;--navy:#122b43;--blue:#1261a6;--select:#e8f3ff;--bg:#f3f7fa;--warn:#7d4b0b;--ok:#21623d}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font:14px "Segoe UI",Arial,sans-serif}
+button,input,select,textarea{font:inherit}button,.button{display:inline-block;border:1px solid var(--line);border-radius:7px;padding:9px 12px;background:white;color:var(--ink);text-decoration:none;cursor:pointer}
+button:hover,.button:hover{border-color:#90b4d4;background:#eff6ff}button:disabled{opacity:.55;cursor:default}.primary{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:650}.primary:hover{background:#0b528f;color:#fff}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #3888cf;outline-offset:2px}
+header.app{height:64px;background:var(--navy);color:#fff;display:flex;align-items:center;gap:12px;padding:0 27px}.mark{width:34px;height:34px;border-radius:8px;background:#2377bd;display:grid;place-items:center;font-size:18px;font-weight:800}.brand{font-size:17px;font-weight:700}.app .secondary{color:#c3d9ec}.spacer{flex:1}.app a{color:#fff;background:#203e59;border-color:#476680}
+main{max-width:1550px;margin:auto;padding:23px 27px 30px}.breadcrumb{margin:0 0 10px;color:var(--muted);font-size:13px}.intro{display:flex;justify-content:space-between;align-items:start;gap:12px}.intro p{margin:6px 0 0;color:var(--muted)}h1,h2,h3,p{margin:0}h1{font-size:29px;letter-spacing:-.6px}h2{font-size:18px}h3{font-size:14px}.mock{font-size:12px;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:7px;padding:7px 10px}
+nav{display:flex;gap:23px;border-bottom:1px solid var(--line);margin:13px 0 17px;overflow:auto}nav a{white-space:nowrap;text-decoration:none;color:var(--muted);padding:11px 0;border-bottom:3px solid transparent}nav a[aria-current=page]{color:#0e528a;font-weight:700;border-bottom-color:var(--blue)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 305px;gap:14px;align-items:start}.card{background:white;border:1px solid var(--line);border-radius:11px;min-width:0;box-shadow:0 2px 5px #102b4310}.content{padding:18px 20px}.aside{padding:17px}.aside+ .aside{margin-top:13px}.section{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.muted,.hint{color:var(--muted)}.hint{font-size:13px;line-height:1.5;margin-top:8px}.chip{display:inline-block;padding:4px 9px;font-size:12px;font-weight:650;border-radius:20px;background:var(--select);color:#124b77}.chip.ok{background:#e5f4e9;color:var(--ok)}.chip.warn{background:#fff1d7;color:var(--warn)}.chip.neutral{background:#edf3f7;color:#476179}
+.row{display:flex;align-items:center;flex-wrap:wrap;gap:9px}.between{justify-content:space-between}.row+.row{margin-top:10px}.tabs{margin:0 0 13px}.tabs button[aria-pressed=true]{background:var(--select);border-color:#b5d2ee;color:#10497b;font-weight:700}
+form{margin:0}label.formfield{display:grid;gap:6px;min-width:0;font-weight:630;margin:11px 0}label.formfield input,label.formfield select,label.formfield textarea{width:100%}
+input:not([type=checkbox]),select,textarea{padding:9px 11px;background:#fff;border:1px solid var(--line);border-radius:7px;color:var(--ink);min-width:0}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 13px}.long{grid-column:1/-1}.search{display:flex;gap:9px;margin-top:11px}.search input{flex:1}.mono,code{font-family:Consolas,monospace;overflow-wrap:anywhere}.mono{font-size:13px}
+.assetBlock{border:1px solid var(--line);padding:13px;margin-top:13px;border-radius:8px;background:#f8fbfe}.assetBlock code{display:block;color:#43657e;margin-top:5px}.data{overflow:auto;margin-top:13px}
+table{border-collapse:collapse;width:100%;text-align:left}th,td{padding:11px 10px;border-bottom:1px solid #e5edf4;vertical-align:top}th{background:#edf4f9;color:#3a566d;font-size:12px}td{line-height:1.45}.link{color:#0b5290;font-weight:650;background:transparent;border:0;padding:0;text-align:left}.key{background:#eef5fa;color:#215679;font-weight:700;padding:3px 6px;border-radius:5px}
+.flow{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.flow span{padding:6px 9px;border-radius:6px;background:#edf3f7;color:var(--muted);font-size:12px}.flow .current{background:var(--select);color:#104a78;font-weight:700}
+dl{margin:10px 0 0}dt{font-size:12px;color:var(--muted);margin-top:10px}dd{margin:4px 0 8px;line-height:1.45}.note{margin-top:12px;border:1px solid #c7def3;background:#eef7ff;color:#1e4868;border-radius:8px;padding:10px 12px;line-height:1.5}.note.warn{border-color:#efcf97;background:#fff7e7;color:var(--warn)}
+.bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;padding-top:13px;border-top:1px solid var(--line)}
+dialog{width:min(560px,calc(100vw - 24px));border:1px solid var(--line);border-radius:12px;padding:0;color:var(--ink);box-shadow:0 20px 80px #17365255}dialog::backdrop{background:#122b4360}dialog .content{padding:20px}dialog p{margin:10px 0;line-height:1.45}dialog footer{padding:14px 20px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px}
+#toast{position:fixed;bottom:16px;right:22px;max-width:80vw;background:var(--navy);color:white;padding:10px 13px;border-radius:7px}
+@media(max-width:960px){.layout{grid-template-columns:minmax(0,1fr) 250px}main{padding:16px}.mock{display:none}}
+@media(max-width:680px){.layout{display:block}.side{margin-top:12px}.app .secondary{display:none}.fields{display:block}header.app{padding:0 12px}.search{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header class="app"><span class="mark" aria-hidden="true">R</span><span class="brand">RailEduVerse</span><span class="secondary">AIM · Tài sản đường sắt</span><span class="spacer"></span><a class="button" href="Information_Management_Design.html">Về cây BIM</a></header>
+<main>
+<p class="breadcrumb">Yên Tử – Hạ Long Xanh / Quản lý thông tin / <span id="trail"></span></p>
+<div class="intro"><div><h1 id="title"></h1><p id="description"></p></div><span class="mock">Mẫu thiết kế · Dữ liệu minh họa</span></div>
+<nav id="nav" aria-label="Chức năng Quản lý thông tin"></nav>
+<div class="layout"><section id="main" class="card content" aria-labelledby="title"></section><aside id="aside" class="side"></aside></div>
+</main>
+<dialog id="confirm"><div class="content"><h2 id="confirmTitle"></h2><p id="confirmText"></p></div><footer><button id="cancel">Quay lại</button><button id="accept" class="primary">Xác nhận</button></footer></dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+const $=id=>document.getElementById(id);
+const safe=value=>String(value).replace(/[&<>"']/g,s=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[s]));
+const assetId="YTHL-D06-TRK-TL-RAI-000020",legacy="Z021-TL-S001-B010-C002";
+const names={profile:"Hồ sơ",models:"Mẫu cấu kiện",journal:"Nhật ký",codes:"Danh mục mã",decode:"Giải mã AssetID",batch:"Sửa hàng loạt",excel:"Excel"};
+const descriptions={
+ profile:"Thông tin nhận diện, thông số và sáu giai đoạn vòng đời.",models:"Tra cứu mẫu và phạm vi tài sản kế thừa.",
+ journal:"Theo dõi kiểm tra, hư hỏng và công việc bảo trì.",codes:"Tra cứu và quản lý diễn giải, bí danh và trạng thái mã.",
+ decode:"Tra theo mã hiện hành hoặc bí danh để xem từng thành phần.",batch:"Xem giá trị trước và sau cho tập tài sản đã chọn.",
+ excel:"Chọn phạm vi, xem trước thay đổi và kiểm tra lịch sử nhập."
+};
+const button=(action,label,primary=false)=>'<button type="button" data-action="'+action+'"'+(primary?' class="primary"':'')+'>'+label+'</button>';
+const jump=(screen,label)=>'<a class="button" href="#'+screen+'">'+label+'</a>';
+const chip=(text,tone="")=>'<span class="chip '+tone+'">'+text+'</span>';
+const note=(text,warning=false)=>'<p class="note'+(warning?' warn':'')+'">'+text+'</p>';
+const tab=(key,label,current)=>'<button type="button" data-tab="'+key+'" aria-pressed="'+(key===current)+'">'+label+'</button>';
+const tabs=(items,current)=>'<div class="row tabs">'+items.map(([key,label])=>tab(key,label,current)).join("")+'</div>';
+const field=(label,control,full=false)=>'<label class="formfield'+(full?' long':'')+'">'+label+control+'</label>';
+const fields=items=>'<div class="fields">'+items.join("")+'</div>';
+const text=(value="",attrs="")=>'<input value="'+safe(value)+'" '+attrs+'>';
+const choose=items=>'<select>'+items.map(x=>'<option>'+x+'</option>').join("")+'</select>';
+const box=(title,html)=>'<section class="card aside"><h2>'+title+'</h2>'+html+'</section>';
+const dl=items=>'<dl>'+items.map(([label,value])=>'<dt>'+label+'</dt><dd>'+value+'</dd>').join("")+'</dl>';
+const table=(columns,rows)=>'<div class="data"><table><thead><tr>'+columns.map(c=>'<th scope="col">'+c+'</th>').join("")+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(cell=>'<td>'+cell+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';
+const bottom=(left,right)=>'<div class="bottom"><span class="muted">'+left+'</span><div class="row">'+right+'</div></div>';
+const flow=(steps,index)=>'<div class="flow">'+steps.map((s,i)=>'<span class="'+(i===index?'current':'')+'">'+(i+1)+' · '+s+'</span>').join("")+'</div>';
+const assetContext=()=>box("Ngữ cảnh tài sản",dl([["Phạm vi","D06 · Đường ray Z021 / TRK / TL"],["Tài sản","Thanh ray trái · khu 021 · 000020"],["AssetID",'<code>'+assetId+'</code>']])+bottom("",jump("profile","Mở hồ sơ")));
+let screen="decode",detailTab="overview",stage=3,journalTab="inspection",codesTab="catalog",excelTab="import",excelStep="preview",batchStep="preview",decodeValue=assetId,modelDetail=false,profileForm="",journalForm="",codeForm="",timer;
+const stageNames=["Quy hoạch","Thiết kế","Thi công","Vận hành","Bảo trì","Nâng cấp"];
+function render(){
+ screen=location.hash.slice(1).split("/")[0]||"decode";if(!names[screen])screen="decode";
+ $("trail").textContent=names[screen];$("title").textContent=names[screen];$("description").textContent=descriptions[screen];
+ $("nav").innerHTML=Object.entries(names).map(([id,label])=>'<a href="#'+id+'"'+(screen===id?' aria-current="page"':'')+'>'+label+'</a>').join("");
+ const content=({decode,profile,models,journal,codes,batch,excel})[screen]();
+ $("main").innerHTML=content[0];$("aside").innerHTML=content[1];
+}
+function decode(){
+ const value=decodeValue.trim(),alias=value.toUpperCase()===legacy;
+ const canonical=(alias?assetId:value).toUpperCase();
+ const exact=canonical===assetId;
+ const pieces=canonical.split("-");
+ const labels=["Dự án","Đoạn","Hệ thống","Vị trí","Loại cấu kiện","Số thứ tự"];
+ const known=[{YTHL:"Yên Tử – Hạ Long Xanh"},{D06:"Đường ray Z021"},{TRK:"Hệ đường ray",OCL:"Hệ điện tiếp xúc"},{TL:"Đường bên trái",TR:"Đường bên phải"},{RAI:"Thanh ray"}];
+ const sources=["Projects","Sections","Registry hệ thống","Registry vị trí","AssetClasses · TRK","AssetCounters"];
+ let result;
+ if(!value)result=note("Nhập mã tài sản hoặc dùng một ví dụ bên phải.");
+ else if(pieces.length!==6)result=note("Không tìm thấy bí danh trong mẫu hoặc mã không đủ sáu thành phần.",true);
+ else{
+  const mapped=pieces.map((token,i)=>{
+   const label=i===5?(/^[0-9]{6}$/.test(token)?"Số thứ tự định danh":null):known[i][token];
+   return [labels[i],'<code class="key">'+safe(token)+'</code>',label||chip("Chưa xác minh","warn"),label?sources[i]:"—"];
+  });
+  result='<div class="assetBlock"><div class="row between"><h3>'+(exact?"Thanh ray trái · khu 021 · 000020":"Kết quả phân tích mã")+'</h3>'+chip(exact?(alias?"Đã khớp bí danh":"Đã cấp"):"Chưa xác nhận đã cấp",exact?"ok":"warn")+'</div><code>'+safe(canonical)+'</code>'+(alias?'<p class="hint">Bí danh '+legacy+'</p>':'')+'</div>'+
+   table(["Thành phần","Token","Diễn giải","Nguồn"],mapped)+(exact?'<p class="hint">Tiền tố YTHL-D06-TRK-TL-RAI đã cấp đến 000334.</p>':'')+
+   bottom(exact?"Đã đối chiếu với bản ghi minh họa":"Hồ sơ chỉ mở khi tìm được đúng tài sản",button("copy","Sao chép mã")+(exact?jump("profile","Mở hồ sơ"):""));
+ }
+ return ['<h2>Tra cứu mã</h2><form id="decodeForm" class="search"><input id="lookup" aria-label="AssetID hoặc mã cũ" value="'+safe(decodeValue)+'" placeholder="Nhập AssetID hoặc mã cũ"><button class="primary">Tra cứu</button></form>'+result,
+  box("Thử các trường hợp",'<div class="row section">'+button("sample-id","Mã đã cấp")+button("sample-alias","Bí danh")+button("sample-unknown","Token TSW")+'</div>'+dl([["Mã đã cấp","Đối chiếu khóa ổn định trong registry."],["Bí danh","Hiện mã nhập và mã chính để đối chiếu."],["Token chưa rõ","Giải thích các token đã biết. TSW hiện chưa xác minh."]]))+
+  box("Phân biệt kết quả",'<p class="hint">Định dạng hợp lệ, token có diễn giải và tài sản đã cấp là ba trạng thái riêng.</p>')];
+}
+function profile(){
+ const basic='<div class="assetBlock"><h3>Thanh ray trái · khu 021 · 000020</h3><code>'+assetId+'</code></div>';
+ const content={
+  overview:table(["Nhận diện","Giá trị"],[["Đoạn","D06 · Đường ray Z021"],["Hệ thống","TRK · Hệ đường ray"],["Loại","RAI · Thanh ray"],["Vị trí","TL · Đường bên trái"]]),
+  technical:table(["Thông số","Giá trị","Nguồn"],[["Kích thước mô hình","Theo số đo đã xác minh",chip("Chỉ đọc","neutral")],["Thuộc tính cần nhập","Chưa có dữ liệu",chip("Áp dụng")],["Giá trị từ mẫu","Theo mẫu đang gán",chip("Kế thừa","neutral")]])+bottom("Định danh và phép đo được bảo vệ",button("fields","Quản lý thuộc tính")+button("edit","Sửa giá trị",true)),
+  lifecycle:tabs(stageNames.map((name,i)=>["stage"+i,(i+1)+" · "+name]),"stage"+stage)+dl([["Giai đoạn",stageNames[stage]],["Dữ liệu","Nội dung theo hồ sơ của tài sản và nguồn thực tế"]])+bottom("",jump("journal","Mở nhật ký")+button("edit","Mở form hồ sơ",true))
+ };
+ return [basic+'<div class="section">'+tabs([["overview","Tổng quan"],["technical","Thông số"],["lifecycle","Vòng đời"]],detailTab)+content[detailTab]+"</div>",
+  assetContext()+box(profileForm?"Chỉnh sửa hồ sơ":"Tác vụ hồ sơ",profileForm?profileEditor():bottom("",jump("decode","Giải mã AssetID")+button("locate","Định vị BIM")))];
+}
+function profileEditor(){
+ const isField=profileForm==="fields";
+ return '<p class="hint">Tài sản '+assetId+'</p>'+fields((isField?[field("Thao tác",choose(["Thêm","Đổi tên","Ngừng sử dụng","Khôi phục"])),field("Tên thuộc tính",text()),field("Kiểu dữ liệu",choose(["Văn bản","Số","Có / Không","Ngày"])),field("Đơn vị",text())]:
+  [field("Thuộc tính",choose(["Chọn trường có thể sửa"])),field("Giá trị",text())]).concat(field("Phạm vi",choose(["Tài sản đang chọn","Cùng loại","Đoạn tuyến"]),true)))+
+  bottom("",button("cancelProfile","Hủy")+button("confirmProfile","Xem tác động",true));
+}
+function models(){
+ const list=table(["Mẫu","Loại","Tài sản kế thừa"],[[button("model-detail","Mẫu thanh ray D06"),"TRK / Rail","Xem phạm vi"],[button("model-detail","Mẫu tấm nền"),"Theo AssetTypes","Xem phạm vi"]]);
+ const detail=table(["Thông số","Giá trị","Phạm vi"],[["Thuộc tính áp dụng","Theo định nghĩa mẫu","Các tài sản được gán mẫu"],["Override cá thể","Giữ theo chính sách","Chỉ tài sản có override"]]);
+ return ['<div class="row between"><h2>'+(modelDetail?"Hồ sơ mẫu":"Danh sách mẫu")+'</h2>'+(modelDetail?button("model-list","Quay lại"):"")+'</div>'+
+  (modelDetail?detail+bottom("Xác nhận phạm vi trước khi cập nhật",button("model-impact","Xem tác động",true)):'<div class="search">'+text("",'aria-label="Tìm mẫu" placeholder="Tìm theo tên hoặc mã mẫu"')+choose(["Mọi loại","Thanh ray","Tấm nền"])+'</div>'+list),
+  box("Phạm vi kế thừa",dl([["Nguồn","AssetTypes / AssetTypeAssignments"],["Giá trị mẫu","TypeProperties"],["Giá trị riêng","Xem override tại hồ sơ tài sản."]]))];
+}
+function journal(){
+ const repair=journalTab==="maintenance";
+ const list=repair?table(["Công việc","Trạng thái","Hành động"],[["Sửa chữa theo phát hiện kiểm tra",chip("Đang thực hiện"),button("repair","Ghi kết quả")]]):
+  table(["Ngày","Loại","Kết quả","Trạng thái"],[["01/11/2026","Đo hao mòn ngang","0,365 mm",chip("Đã ghi","ok")],["08/10/2026","Đo hao mòn ngang","0,285 mm",chip("Đã ghi","ok")]]);
+ const form=(journalForm==="repair"?fields([field("Công việc",choose(["Công việc đang thực hiện"])),field("Ngày",'<input type="date">'),field("Kết quả",'<textarea rows="3"></textarea>',true)]):
+  fields([field("Phương pháp",choose(["Chọn phương pháp đo"])),field("Ngày",'<input type="date">'),field("Giá trị đo",text()),field("Đơn vị",choose(["Theo phương pháp"])),field("Phát hiện",'<textarea rows="2"></textarea>',true)]))+
+  bottom("",button("cancelJournal","Hủy")+button("confirmJournal","Gửi xác nhận",true));
+ return [tabs([["inspection","Kiểm tra và hư hỏng"],["maintenance","Bảo trì"]],journalTab)+list+
+  bottom("Nhật ký theo tài sản được chọn",repair?"":button("inspectionForm","Ghi nhận kiểm tra",true)),assetContext()+
+  (journalForm?box(journalForm==="repair"?"Kết quả bảo trì":"Ghi nhận kiểm tra",form):box("Tình trạng hiện hành",'<p class="hint">Hồ sơ hiện hành liên kết đến sự kiện tạo ra tình trạng đang xem.</p>'))];
+}
+function codes(){
+ const list=table(["Mã","Nhóm / Namespace","Diễn giải","Trạng thái","Hành động"],[
+  ['<code class="key">RAI</code>',"Loại cấu kiện / TRK","Thanh ray",chip("Đang dùng","ok"),button("editCode","Chi tiết")],
+  ['<code class="key">OCL</code>',"Hệ thống","Điện tiếp xúc",chip("Đang dùng","ok"),button("editCode","Chi tiết")],
+  ['<code class="key">TSW</code>',"Chưa xác minh","Chưa xác minh",chip("Chưa xác minh","warn"),jump("decode","Giải mã")]
+ ]);
+ const aliases=table(["Bí danh","Mã hiện hành","Trạng thái"],[['<code>'+legacy+'</code>','<code>'+assetId+'</code>',chip("Đã khớp","ok")]]);
+ const form=codeForm==="alias"?fields([field("Bí danh",text()),field("Namespace",choose(["Legacy","Nguồn kỹ thuật"])),field("Mã hiện hành",text(assetId),true)]):
+  fields([field("Mã",text(codeForm==="new"?"":"RAI",codeForm==="new"?"":"readonly")),field("Namespace",text("TRK")),field("Diễn giải",text(codeForm==="new"?"":"Thanh ray"),true),field("Nguồn",text("AssetClasses")),field("Trạng thái",choose(["Đang dùng","Ngừng sử dụng","Chưa xác minh"]))]);
+ return [tabs([["catalog","Danh mục"],["aliases","Bí danh"],["rules","Quy tắc cấp mã"]],codesTab)+
+  (codesTab==="rules"?dl([["Cấu trúc","Dự án – Đoạn – Hệ thống – Vị trí – Loại – Số thứ tự"],["Bộ đếm","Đọc theo tiền tố trong AssetCounters"]]):
+   '<div class="search">'+text("",'placeholder="Tìm mã hoặc tên Việt" aria-label="Tìm mã"')+choose(["Mọi nhóm","Hệ thống","Loại cấu kiện","Vị trí"])+button(codesTab==="aliases"?"newAlias":"newCode",codesTab==="aliases"?"Thêm bí danh":"Thêm mã",true)+'</div>'+(codesTab==="aliases"?aliases:list))+
+  bottom("Mã đã cấp giữ nguyên định danh",jump("excel","Trao đổi Excel")+jump("decode","Giải mã")),
+  codeForm?box(codeForm==="alias"?"Thêm bí danh":codeForm==="new"?"Thêm mã":"Chi tiết mã",form+
+   note("Thay đổi diễn giải tác động đến tên hiển thị và tra cứu. Xem số tài sản liên quan trước khi xác nhận.")+
+   bottom("",button("cancelCode","Hủy")+button("confirmCode","Xem tác động",true))):box("Kiểm tra trước khi sửa",dl([["Phạm vi","Mã trùng chỉ được phép nếu thuộc namespace khác."],["Nguồn","Ghi nguồn diễn giải và mức xác minh."],["Tài sản liên quan","Hiện số đếm và đường dẫn lọc từ hệ thống thật."]]))];
+}
+function batch(){
+ const before=fields([field("Tập tài sản",choose(["Hai tài sản đã chọn","Theo cụm","Cùng loại","Đoạn tuyến"])),field("Thuộc tính",choose(["Thông tin nghiệp vụ"])),field("Giá trị đề xuất",text("Cập nhật sau rà soát"),true)]);
+ const preview=table(["Chọn","AssetID","Hiện tại","Đề xuất"],[
+  ['<input type="checkbox" checked aria-label="Chọn bản ghi một">','<code>'+assetId+'</code>',"Chưa có dữ liệu","Cập nhật sau rà soát"],
+  ['<input type="checkbox" checked aria-label="Chọn bản ghi hai">','<code>YTHL-D06-TRK-TL-RAI-000021</code>',"Chưa có dữ liệu","Cập nhật sau rà soát"]
+ ]);
+ return [flow(["Phạm vi và giá trị","Xem trước","Kết quả"],batchStep==="select"?0:batchStep==="preview"?1:2)+
+  (batchStep==="select"?before+bottom("",button("batchPreview","Xem trước",true)):
+   batchStep==="preview"?preview+bottom("Kiểm tra các dòng được chọn trước khi ghi",button("batchSelect","Sửa thiết lập")+button("confirmBatch","Xác nhận ghi",true)):
+   note("Ở ứng dụng, màn này báo số dòng đã ghi, bỏ qua và thất bại.")+bottom("",button("batchSelect","Tạo thao tác mới"))),
+  box("Bảo vệ dữ liệu",dl([["Được sửa","Các thuộc tính nghiệp vụ được quyền chỉnh."],["Kiểm tra tại lúc ghi","Revision và tính áp dụng của từng dòng."],["Giao dịch","Khi có lỗi chặn, trả về danh sách để sửa và thử lại."]]))];
+}
+function excel(){
+ const steps=["Chọn tệp","Ánh xạ","Xem trước","Kết quả"];
+ const current=["choose","mapping","preview","result"].indexOf(excelStep);
+ const exportForm=fields([field("Phạm vi",choose(["Toàn bộ kết quả lọc","Bảng đang quản lý","Các tài sản đã chọn","Phạm vi tùy chỉnh"])),
+  field("Nội dung",choose(["Danh mục tài sản","Hồ sơ theo đoạn","Hồ sơ theo loại","Hồ sơ theo mẫu","Hồ sơ nhiều giai đoạn","Kết quả kiểm tra","Bảo trì","Nhật ký","Báo cáo tổng hợp","Danh mục mã"]))])+
+  table(["Phạm vi hiện tại","Tài sản","Quyền"],[["D06 / TRK / RAI","668","Theo loại workbook"]])+bottom("Xác nhận số cột và số phần trước khi xuất",button("confirmExport","Xem cấu hình xuất",true));
+ const preview=table(["Chọn","Dòng / Trường","Lúc xuất","Hiện tại","Đề xuất","Trạng thái"],[
+  ['<input type="checkbox" aria-label="Chọn thay đổi xung đột">',"06_DanhMucMa / RAI","Thanh ray","Thanh ray đang hiệu chỉnh","Thanh ray chính tuyến",chip("Xung đột","warn")],
+  ['<input type="checkbox" checked aria-label="Chọn dòng phù hợp">',"Hồ sơ / Ghi chú","Chưa có dữ liệu","Chưa có dữ liệu","Bổ sung sau rà soát",chip("Hợp lệ","ok")]
+ ]);
+ const imports={
+  choose:field("Workbook XLSX",'<input type="file" accept=".xlsx">')+bottom("Bản mẫu minh họa luồng xác nhận",button("excelMapping","Xem ánh xạ",true)),
+  mapping:table(["Cột workbook","Đích nhập","Xử lý"],[["Tên hiển thị đã đổi","Giữ PropertyKey hiện hành",choose(["Ánh xạ trường hiện có","Tạo thuộc tính mới","Bỏ qua cột"])]])+bottom("",button("excelChoose","Quay lại")+button("excelPreview","Xem trước",true)),
+  preview:'<div class="row">'+chip("2 thay đổi minh họa")+chip("1 xung đột","warn")+choose(["Mọi trạng thái","Chỉ xung đột","Chỉ lỗi"])+'</div>'+preview+bottom("Xung đột mặc định bỏ chọn",button("excelMapping","Ánh xạ")+button("confirmImport","Xác nhận nhập",true)),
+  result:note("Màn kết quả hiển thị ID lần nhập và số dòng đã ghi, bỏ qua hoặc lỗi.")+bottom("",button("excelHistory","Mở lịch sử"))
+ };
+ const history=table(["Lần nhập","Loại","Trạng thái","Tác vụ"],[["Mẫu · #01","Danh mục mã",chip("Đã áp dụng","ok"),button("confirmUndo","Hoàn tác")],["Mẫu · #02","Hồ sơ kỹ thuật",chip("Đã hoàn tác","neutral"),"—"]]);
+ return [tabs([["export","Xuất"],["import","Nhập"],["history","Lịch sử"]],excelTab)+
+  (excelTab==="export"?exportForm:excelTab==="history"?history:flow(steps,current)+imports[excelStep]),
+  box("Quy tắc nhập liệu",dl([["Ô trắng","Giữ nguyên giá trị hiện tại."],["Cột đổi tên","Giữ khóa thuộc tính sau khi xác nhận ánh xạ."],["Xung đột","So sánh lúc xuất, hiện tại và đề xuất."],["Hoàn tác","Kiểm tra revision của các dòng đã ghi."]]))];
+}
+function toast(text){clearTimeout(timer);$("toast").textContent=text;$("toast").hidden=false;timer=setTimeout(()=>$("toast").hidden=true,2600);}
+let confirmAction;
+function confirm(title,detail,done){$("confirmTitle").textContent=title;$("confirmText").textContent=detail;confirmAction=done;$("confirm").showModal();}
+document.addEventListener("submit",event=>{if(event.target.id==="decodeForm"){event.preventDefault();decodeValue=$("lookup").value;render();$("lookup").focus();}});
+document.addEventListener("click",event=>{
+ const button=event.target.closest("button");if(!button)return;
+ const d=button.dataset;
+ if(d.tab){
+  if(screen==="profile"){if(d.tab.startsWith("stage"))stage=Number(d.tab.slice(5));else detailTab=d.tab;}
+  if(screen==="journal"){journalTab=d.tab;journalForm="";}
+  if(screen==="codes"){codesTab=d.tab;codeForm="";}
+  if(screen==="excel")excelTab=d.tab;
+  render();return;
+ }
+ if(!d.action)return;
+ const actions={
+  "sample-id":()=>decodeValue=assetId,"sample-alias":()=>decodeValue=legacy,"sample-unknown":()=>decodeValue=assetId.replace("-RAI-","-TSW-"),
+  copy:()=>{const value=decodeValue.toUpperCase()===legacy?assetId:decodeValue;navigator.clipboard?.writeText(value).then(()=>toast("Đã sao chép mã."),()=>toast("Có thể chọn và sao chép mã trực tiếp."));},
+  fields:()=>profileForm="fields",edit:()=>profileForm="edit",cancelProfile:()=>profileForm="",
+  locate:()=>confirm("Định vị trong BIM","Ứng dụng sẽ tìm liên kết mô hình của tài sản sau khi Zone sẵn sàng."),
+  confirmProfile:()=>confirm("Xác nhận phạm vi cập nhật","Trong ứng dụng, xem giá trị cũ, giá trị mới và số tài sản bị ảnh hưởng."),
+  "model-detail":()=>modelDetail=true,"model-list":()=>modelDetail=false,"model-impact":()=>confirm("Cập nhật mẫu","Kiểm tra tập tài sản sẽ kế thừa thay đổi và các override."),
+  inspectionForm:()=>journalForm="inspection",repair:()=>journalForm="repair",cancelJournal:()=>journalForm="",
+  confirmJournal:()=>confirm("Lưu sự kiện","Trong ứng dụng, sự kiện được ghi bằng khóa riêng và xuất hiện trong nhật ký."),
+  editCode:()=>codeForm="edit",newCode:()=>codeForm="new",newAlias:()=>codeForm="alias",cancelCode:()=>codeForm="",
+  confirmCode:()=>confirm("Xác nhận thay đổi mã","Ứng dụng kiểm tra trùng theo namespace và giữ nguyên AssetID."),
+  batchPreview:()=>batchStep="preview",batchSelect:()=>batchStep="select",
+  confirmBatch:()=>confirm("Xác nhận cập nhật nhiều tài sản","Ứng dụng kiểm tra lại revision và áp dụng trong một giao dịch.",()=>{batchStep="result";render();}),
+  excelChoose:()=>excelStep="choose",excelMapping:()=>excelStep="mapping",excelPreview:()=>excelStep="preview",excelHistory:()=>excelTab="history",
+  confirmExport:()=>confirm("Kiểm tra cấu hình xuất","Trong ứng dụng, hiển thị số hàng, cột, file và phạm vi trước khi tạo XLSX."),
+  confirmImport:()=>confirm("Áp dụng các dòng đã chọn","Xung đột chỉ được ghi khi có xác nhận riêng.",()=>{excelStep="result";render();}),
+  confirmUndo:()=>confirm("Hoàn tác lần nhập","Ứng dụng kiểm tra các sửa đổi phát sinh trước khi hoàn tác.")
+ };
+ actions[d.action]?.();render();
+});
+$("cancel").onclick=()=>$("confirm").close();
+$("accept").onclick=()=>{$("confirm").close();confirmAction?.();toast("Đã xem bước xác nhận trong mẫu thiết kế.");};
+window.addEventListener("hashchange",()=>{const key=location.hash.slice(1);if(key==="excel/choose")excelStep="choose";render();});
+if(location.hash==="#excel/choose")excelStep="choose";
+render();
+</script>
+</body></html>

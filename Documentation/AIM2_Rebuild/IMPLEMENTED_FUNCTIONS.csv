@@ -1,0 +1,9 @@
+Function,ExistingImplementation,AIM2Status
+Tree và tìm kiếm,RailwayBimTree và RailwayBimExplorer,Giữ hiện hành
+Định vị và highlight,RailwayBimController và RailwayBimZoneViewer,Chưa hồi quy kho AIM 2.0
+Visual và Detailed,RailwayBimZoneViewer và InfrastructureDetailedLoader,Kiểm catalog cùng Unity
+Thuộc tính và sáu giai đoạn,RailwayBimDashboard và Unified store,Shadow chưa nối UI
+Excel B/C/I,UttUnifiedBimWorkbook,Chưa chuyển hợp đồng AIM 2.0
+Persist Web,UttWebLinker và SQLite VFS,Chưa thử AIM 2.0 trên Web
+CDE nhận xét duyệt và phát hành,Chưa có đường AIM 2.0 trong runtime,Chưa triển khai
+Phiếu bảo trì và chi phí,Chưa có đường AIM 2.0 trong runtime,Chưa triển khai

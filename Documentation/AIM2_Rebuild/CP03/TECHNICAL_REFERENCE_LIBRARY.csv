@@ -1,0 +1,17 @@
+﻿SourceId,Document,Publisher,URL,Use,AuthorityForYTHL
+ISO1,ISO 19650-1:2018,ISO,https://www.iso.org/standard/68078.html,Nguyên tắc tổ chức trao đổi và phiên bản thông tin,Định hướng
+ISO2,ISO 19650-2:2018,ISO,https://www.iso.org/standard/19650-2,Bàn giao,Định hướng
+ISO3,ISO 19650-3:2020,ISO,https://www.iso.org/standard/19650-3,Cập nhật hồ sơ từ sự kiện vận hành,Định hướng
+ISO4,ISO 19650-4:2022,ISO,https://www.iso.org/standard/19650-4,Kiểm tra trao đổi thông tin,Định hướng
+ISO5,ISO 19650-5:2020,ISO,https://www.iso.org/standard/74206.html,Giới hạn truy cập theo phạm vi,Định hướng
+ISO6,ISO 19650-6:2025,ISO,https://www.iso.org/standard/82705.html,Thông tin an toàn trong vòng đời,Định hướng
+RB-TRACK,Railway Superstructure - Track,RB Rail AS,https://railbaltica.org/wp-content/uploads/2025/07/RBDG-MAN-014-0108_RailwaySuperstructure-Track.pdf,Tương tác ray và kết cấu đỡ,Tham khảo
+RB-CIVIL,RBDG-MAN-017-0114,RB Rail AS,https://www.railbaltica.org/wp-content/uploads/2026/05/RBDG-MAN-017-0114_RailwaySubstructurePart3-BridgesOverpassesTunnelsAndSimilarStructures.pdf,Biến dạng cầu và chống thấm hầm,Tham khảo
+RB-DESIGN,Design guidelines,RB Rail AS,https://www.railbaltica.org/documentation/,Nguồn nền thoát nước OCL và nhà ga,Tham khảo
+NR-TRACK,Track,Network Rail,https://www.networkrail.co.uk/our-work/looking-after-the-railway/track/,Hình học đường và bảo trì,Tham khảo
+NR-BRIDGE,Bridge maintenance,Network Rail,https://www.networkrail.co.uk/our-work/living-by-the-railway/bridge-maintenance/,Kiểm tra và sửa chữa cầu,Tham khảo
+NR-DRAIN,Flooding and drainage,Network Rail,https://www.networkrail.co.uk/rail-travel/delays-explained/flooding/,Thoát nước và hư hại do nước,Tham khảo
+NR-INSPECT,Track fault detection,Network Rail,https://www.networkrail.co.uk/rail-travel/delays-explained/broken-rail/,Bối cảnh phát hiện khuyết tật và theo dõi ray,Tham khảo
+NR-EQUIPMENT,Our fleet machines and vehicles,Network Rail,https://www.networkrail.co.uk/our-work/looking-after-the-railway/our-fleet-machines-and-vehicles/,Bối cảnh quan sát thiết bị điện trên cao và rãnh thoát nước,Tham khảo
+RB-RAIL,RBDG-MAN-014A-0101,RB Rail AS,https://www.railbaltica.org/wp-content/uploads/2021/06/RBDG-MAN-014A-0101_TS_Rails.pdf,Tài liệu tham khảo về yêu cầu tiết diện và ray; chưa chọn EN 60E2 cho YTHL,Tham khảo
+RB-OCL,RBDG-MAN-019-0104,RB Rail AS,https://www.railbaltica.org/wp-content/uploads/2025/05/RBDG-MAN-019-0104_DG_RailwayEnergyPart2-OverheadContactLineSystem.pdf,Tham khảo cấu tạo hệ treo và dây; chưa chọn trị số điện hoặc lực căng,Tham khảo

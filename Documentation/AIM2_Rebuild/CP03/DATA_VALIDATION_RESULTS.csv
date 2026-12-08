@@ -1,0 +1,15 @@
+﻿Check,Violations,Status
+Asset type is applicable,0,PASS
+Scope corresponds to section and system,0,PASS
+Installation follows availability and belongs to design scope,0,PASS
+Installation asset and batch type agree,0,PASS
+Design precedes work,0,PASS
+Quality then acceptance then handover then service,0,PASS
+Inspection matches an applicable method and operating period,0,PASS
+Inspection has only one measurement with correct units/type and attribution,0,PASS
+Defects use the inspection method,0,PASS
+Completed maintenance has independent verification,0,PASS
+Costs occur once at the work order scope,0,PASS
+Approval actor and scope are valid,0,PASS
+Published or archived revisions have approval,0,PASS
+Every simulated property traces to its source measurement,0,PASS

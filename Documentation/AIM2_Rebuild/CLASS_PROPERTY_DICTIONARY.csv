@@ -1,0 +1,281 @@
+﻿TypeKey,PropertyKey,Stage,Label,ValueType,Unit,ManagementLevel,Reference
+BRG/Assembly,P-bc94d469173f046ad708,Construction,Lô vật tư theo hạng mục,Text,,Lô / gói,DELIVERY
+BRG/Assembly,P-1ce789ff01f565beead9,Construction,Mã gói lắp kết cấu nhịp hoặc cụm đỡ,Text,,Cụm,RB-CIVIL
+BRG/Assembly,P-7de2d99b8f19c7e0ed6c,Technical,Phân nhóm mẫu theo catalog,Text,,Mẫu,SCOPE
+BRG/Facility,P-13a0c22da5248bff5831,Design,Hồ sơ bản vẽ theo gói,Text,,Gói thiết kế,DELIVERY
+BRG/Facility,P-09ff9deb667fdcb88067,Maintenance,Hồ sơ kiểm định sau sửa chữa,Text,,Công trình,NR-BRIDGE
+BRG/Facility,P-f3b34eef25a6443a9720,Planning,Phạm vi hồ sơ theo đoạn / hệ,Text,,Đoạn / hệ,DELIVERY
+BRG/Facility,P-e8acb2b3f5e0166728bc,Technical,Phân nhóm mẫu theo catalog,Text,,Mẫu,SCOPE
+BRG/Facility,P-88f70caf642a26d49550,Upgrade,Kế hoạch nâng cấp theo phạm vi,Text,,Đoạn / hệ,DELIVERY
+BRG/IfcBeam,P-62df316bc4d7275482a8,Maintenance,Công việc sửa chữa theo hư hỏng,Text,,Công việc,DELIVERY
+BRG/IfcBeam,P-42b9b78dd2ea98382f7b,Operation,Chênh cao tại điểm quan sát,Number,mm,Phép đo,RB-CIVIL
+BRG/IfcBeam,P-8be2f655cb8297b37842,Operation,Hồ sơ kiểm tra theo phương pháp áp dụng,Text,,Cấu kiện / đại diện,DELIVERY
+BRG/IfcBeam,P-52f2895ae8b1f5903412,Operation,Độ võng tại mốc và trạng thái tải ghi nhận,Number,mm,Phép đo,RB-CIVIL
+BRG/IfcBeam,P-1b6aeea897403c465d33,Technical,Phân nhóm mẫu theo catalog,Text,,Mẫu,SCOPE
+BRG/IfcColumn,P-56fe55562860bac65ede,Maintenance,Công việc sửa chữa theo hư hỏng,Text,,Công việc,DELIVERY
+BRG/IfcColumn,P-b3dfe6a3ab090cf4257c,Operation,Dấu hiệu nứt nhìn thấy,Boolean,,Phép đo,NR-BRIDGE
+BRG/IfcColumn,P-473791a1ff3db1216d72,Operation,Hồ sơ kiểm tra theo phương pháp áp dụng,Text,,Cấu kiện / đại diện,DELIVERY
+BRG/IfcColumn,P-e40199ff56c3f9d43d0b,Operation,Vị trí quan sát vết nứt thân trụ,Text,,Kiểm tra,NR-BRIDGE
+BRG/IfcColumn,P-a75c0e5a63dac90ff23f,Technical,Phân nhóm mẫu theo catalog,Text,,Mẫu,SCOPE
+BRG/IfcCovering,P-45c157467fb66f7cb2b7,Maintenance,Công việc sửa chữa theo hư hỏng,Text,,Công việc,DELIVERY
+BRG/IfcCovering,P-56284ffc908ae68e6599,Operation,Bong lớp phủ quan sát được,Boolean,,Phép đo,RB-CIVIL
+BRG/IfcCovering,P-64a09d928f793bb05d18,Operation,Hồ sơ kiểm tra theo phương pháp áp dụng,Text,,Cấu kiện / đại diện,DELIVERY
+BRG/IfcCovering,P-b1b45bb5a5419ccdeeb1,Operation,Vùng bong tách lớp phủ bề mặt,Text,,Kiểm tra,RB-CIVIL
+BRG/IfcCovering,P-f2ab866cbf9e63f8e37b,Technical,Phân nhóm mẫu theo catalog,Text,,Mẫu,SCOPE
+BRG/IfcEarthworksFill,P-1b284f71b78ca6a69309,Construction,Mã lớp đắp trong hồ sơ hoàn công,Text,,Cấu kiện,RB-CIVIL
+BRG/IfcEarthworksFill,P-67cb55358dc80d8b7b19,Maintenance,Công việc sửa chữa theo hư hỏng,Text,,Công việc,DELIVERY
+BRG/IfcEarthworksFill,P-a32e7ca065e4eff60974,Operation,Hồ sơ kiểm tra theo phương pháp áp dụng,Text,,Cấu kiện / đại diện,DELIVERY
+BRG/IfcEarthworksFill,P-c2b2e31fd0a353cafa3b,Operation,Xói tại mặt phần đắp,Boolean,,Phép đo,RB-CIVIL
+BRG/IfcEarthworksFill,P-e35a2117a57b885c6331,Technical,Phân nhóm mẫu theo catalog,Text,,Mẫu,SCOPE
+BRG/IfcFooting,P-b409ab0579e64c60e8f8,Maintenance,Công việc sửa chữa theo hư hỏng,Text,,Công việc,DELIVERY
+BRG/IfcFooting,P-19b90bef7d3e0c3b5a34,Operation,Bất thường tại mốc theo dõi móng,Boolean,,Phép đo,RB-CIVIL
+BRG/IfcFooting,P-c1394e9a9dbe0c2b53d7,Operation,Cao độ mốc theo dõi lún móng,Number,mm,Phép đo,RB-CIVIL
+BRG/IfcFooting,P-ff41ece13bf84fcc2498,Operation,Hồ sơ kiểm tra theo phương pháp áp dụng,Text,,Cấu kiện / đại diện,DELIVERY
+BRG/IfcFooting,P-b1ef99d7035568a0d513,Technical,Phân nhóm mẫu theo catalog,Text,,Mẫu,SCOPE
+BRG/IfcPavement,P-2f61654de139276983b2,Maintenance,Công việc sửa chữa theo hư hỏng,Text,,Công việc,DELIVERY
+BRG/IfcPavement,P-4be01a7a413127750b0e,Maintenance,Vị trí sửa bề mặt đường công trình,Text,,Kết quả bảo trì,NR-BRIDGE
+BRG/IfcPavement,P-935d069109e7dabe3507,Operation,Bong bề mặt đường công trình,Boolean,,Phép đo,NR-BRIDGE
+BRG/IfcPavement,P-9d7382217437b3e5dcda,Operation,Hồ sơ kiểm tra theo phương pháp áp dụng,Text,,Cấu kiện / đại diện,DELIVERY
+BRG/IfcPavement,P-de77e468bd403240e897,Technical,Phân nhóm mẫu theo catalog,Text,,Mẫu,SCOPE
+BRG/IfcPile,P-5e4361cf871950cac3bd,Construction,Mã nhật ký thi công cọc,Text,,Cấu kiện,RB-CIVIL
+BRG/IfcPile,P-daa035d663d52f6bcf0a,Maintenance,Công việc sửa chữa theo hư hỏng,Text,,Công việc,DELIVERY
+BRG/IfcPile,P-945f8d808adf278dc3c8,Operation,Hồ sơ kiểm tra theo phương pháp áp dụng,Text,,Cấu kiện / đại diện,DELIVERY
+BRG/IfcPile,P-d6a3de25e1d7368832ea,Operation,Mốc theo dõi cọc bất thường,Boolean,,Phép đo,RB-CIVIL
+BRG/IfcPile,P-47c9e7ac5e35dd34754b,Technical,Phân nhóm mẫu theo catalog,Text,,Mẫu,SCOPE
+BRG/IfcPipeSegment,P-3ce7bb3fbf89f21d212f,Maintenance,Công việc sửa chữa theo hư hỏng,Text,,Công việc,DELIVERY
+BRG/IfcPipeSegment,P-b676c455e0a653f47f46,Maintenance,Tắc nghẽn đường ống quan sát được,Boolean,,Kiểm tra,NR-DRAIN
+BRG/IfcPipeSegment,P-46bbbf961d5d5f48e37f,Operation,Dấu hiệu ống bị cản dòng,Boolean,,Phép đo,NR-DRAIN
+BRG/IfcPipeSegment,P-a7e759ee1c7054fd1e0d,Operation,Hồ sơ kiểm tra theo phương pháp áp dụng,Text,,Cấu kiện / đại diện,DELIVERY
+BRG/IfcPipeSegment,P-6446806fa261ea79b49f,Technical,Phân nhóm mẫu theo catalog,Text,,Mẫu,SCOPE
+BRG/IfcSlab,P-6f7cc7f488f400ceaa9a,Maintenance,Công việc sửa chữa theo hư hỏng,Text,,Công việc,DELIVERY
+BRG/IfcSlab,P-c1ad4a15fdfb78e60a3c,Operation,Dấu hiệu thấm mặt bản,Boolean,,Phép đo,RB-CIVIL
+BRG/IfcSlab,P-4fd58483b14fb2277534,Operation,Hồ sơ kiểm tra theo phương pháp áp dụng,Text,,Cấu kiện / đại diện,DELIVERY
+BRG/IfcSlab,P-6b091669d36d5b48ed48,Operation,Vị trí vết nứt mặt bản,Text,,Kiểm tra,NR-BRIDGE
+BRG/IfcSlab,P-282c7c0858e9e3289cb1,Technical,Phân nhóm mẫu theo catalog,Text,,Mẫu,SCOPE
+BRG/IfcWall,P-b80232adfb7cf6e9e1f9,Maintenance,Công việc sửa chữa theo hư hỏng,Text,,Công việc,DELIVERY
+BRG/IfcWall,P-8bea6f407082e28cab42,Operation,Dấu hiệu nghiêng lệch tường,Text,,Kiểm tra,RB-CIVIL
+BRG/IfcWall,P-aecb31c33fb12633b884,Operation,Hồ sơ kiểm tra theo phương pháp áp dụng,Text,,Cấu kiện / đại diện,DELIVERY
+BRG/IfcWall,P-76e91f71397e6e3fe33c,Operation,Vệt thấm bề mặt tường,Boolean,,Phép đo,RB-CIVIL
+BRG/IfcWall,P-4a4c4c01583f1c60052b,Technical,Phân nhóm mẫu theo catalog,Text,,Mẫu,SCOPE
+GEN/Route,P-290cd17c90da5f5bdcab,Design,Hồ sơ bản vẽ theo gói,Text,,Gói thiết kế,DELIVERY
+GEN/Route,P-62f171b0e0aaa6ef68bc,Planning,Mục tiêu khai thác tuyến,Text,,Tuyến,ISO1
+GEN/Route,P-d94b600c4ed1686db42d,Planning,Phạm vi hồ sơ theo đoạn / hệ,Text,,Đoạn / hệ,DELIVERY
+GEN/Route,P-46236bf1c1ddd6faa9f7,Technical,Phân nhóm mẫu theo catalog,Text,,Mẫu,SCOPE
+GEN/Route,P-35f50c07e9243ad6f638,Upgrade,Kế hoạch nâng cấp theo phạm vi,Text,,Đoạn / hệ,DELIVERY
+GEN/Section,P-771eb91207c12fe4361a,Design,Hồ sơ bản vẽ theo gói,Text,,Gói thiết kế,DELIVERY
+GEN/Section,P-95595c16dfa6f42d0c3d,Planning,Căn cứ phân đoạn quản lý,Text,,Đoạn,ISO1
+GEN/Section,P-3d853935d9215a7a8979,Planning,Phạm vi hồ sơ theo đoạn / hệ,Text,,Đoạn / hệ,DELIVERY
+GEN/Section,P-078f407920de458dc944,Technical,Phân nhóm mẫu theo catalog,Text,,Mẫu,SCOPE
+GEN/Section,P-cc85bd18b9181398845e,Upgrade,Kế hoạch nâng cấp theo phạm vi,Text,,Đoạn / hệ,DELIVERY
+OCL/Assembly,P-96b0c9040d522273a0e3,Construction,Lô vật tư theo hạng mục,Text,,Lô / gói,DELIVERY
+OCL/Assembly,P-9f295cf399a3cae9f489,Construction,Mã bản ghi lắp đặt cụm treo,Text,,Cụm,RB-DESIGN
+OCL/Assembly,P-62e6d4f4442239350fd9,Technical,Phân nhóm mẫu theo catalog,Text,,Mẫu,SCOPE
+OCL/Clamp,P-c773938964a1c4c08819,Maintenance,Công việc sửa chữa theo hư hỏng,Text,,Công việc,DELIVERY
+OCL/Clamp,P-55d4516f8391759b371e,Operation,Dấu hiệu trượt vị trí kẹp,Boolean,,Kiểm tra,RB-DESIGN
+OCL/Clamp,P-a7e0339fc16cec06430f,Operation,Hồ sơ kiểm tra theo phương pháp áp dụng,Text,,Cấu kiện / đại diện,DELIVERY
+OCL/Clamp,P-08a824365e4fb5656c46,Operation,Vết trượt tại kẹp,Boolean,,Phép đo,RB-DESIGN
+OCL/Clamp,P-ea3331f4255883dc46ba,Technical,Phân nhóm mẫu theo catalog,Text,,Mẫu,SCOPE
+OCL/Contact,P-b3452be87aa69c6b77c3,Construction,Lô vật tư theo hạng mục,Text,,Lô / gói,DELIVERY
+OCL/Contact,P-b28e0860daed23f0f284,Maintenance,Công việc sửa chữa theo hư hỏng,Text,,Công việc,DELIVERY
+OCL/Contact,P-5e732cf04c7bb0ec5ddc,Operation,Cao độ dây tiếp xúc so với mặt ray tại mốc,Number,mm,Phép đo,RB-DESIGN
+OCL/Contact,P-a96c34fc37d31cb61812,Operation,Hồ sơ kiểm tra theo phương pháp áp dụng,Text,,Cấu kiện / đại diện,DELIVERY
+OCL/Contact,P-a489c765997484bd4a53,Operation,Sai lệch cao độ dây tại mốc,Number,mm,Phép đo,RB-DESIGN
+OCL/Contact,P-cf376b6bcd6a09e954f8,Technical,Phân nhóm mẫu theo catalog,Text,,Mẫu,SCOPE
+OCL/Dropper,P-590ac084e9dd25d7aedb,Maintenance,Công việc sửa chữa theo hư hỏng,Text,,Công việc,DELIVERY
+OCL/Dropper,P-5287d131ef1d887a71dd,Operation,Dây treo võng bất thường,Boolean,,Phép đo,RB-DESIGN
+OCL/Dropper,P-182d0cb55558319c5098,Operation,Hồ sơ kiểm tra theo phương pháp áp dụng,Text,,Cấu kiện / đại diện,DELIVERY
+OCL/Dropper,P-8d8eb8180bfefa028a3e,Operation,Tình trạng dây treo tại điểm kẹp,Text,,Kiểm tra,RB-DESIGN
+OCL/Dropper,P-f3887b2db30230d766df,Technical,Phân nhóm mẫu theo catalog,Text,,Mẫu,SCOPE
+OCL/Foundation,P-3041f0681812a4999940,Maintenance,Công việc sửa chữa theo hư hỏng,Text,,Công việc,DELIVERY
+OCL/Foundation,P-879bed1ee212f5305970,Operation,Dấu hiệu lún quanh đế cột,Text,,Kiểm tra,RB-DESIGN
+OCL/Foundation,P-11f5e7a8773781f4e4a2,Operation,Hồ sơ kiểm tra theo phương pháp áp dụng,Text,,Cấu kiện / đại diện,DELIVERY
+OCL/Foundation,P-cd26e548a9f53fb54a59,Operation,Xói cạnh bệ móng cột,Boolean,,Phép đo,RB-DESIGN
+OCL/Foundation,P-a3427fc0fa6c0b3e1be1,Technical,Phân nhóm mẫu theo catalog,Text,,Mẫu,SCOPE
+OCL/Insulator,P-b1ae30d1b6ea23da1740,Maintenance,Công việc sửa chữa theo hư hỏng,Text,,Công việc,DELIVERY
+OCL/Insulator,P-f9b910ae46fcf80ab0d4,Operation,Dấu hiệu nứt bề mặt,Boolean,,Phép đo,RB-DESIGN
+OCL/Insulator,P-cdb6d5b20bcd44d40ee5,Operation,Dấu hiệu nứt bề mặt cách điện,Boolean,,Kiểm tra,RB-DESIGN
+OCL/Insulator,P-b4bbe92796b88b87c8e6,Operation,Hồ sơ kiểm tra theo phương pháp áp dụng,Text,,Cấu kiện / đại diện,DELIVERY
+OCL/Insulator,P-d16e719325f5b456f361,Technical,Phân nhóm mẫu theo catalog,Text,,Mẫu,SCOPE
+OCL/Mast,P-2670a29681b7b5bd558f,Maintenance,Công việc sửa chữa theo hư hỏng,Text,,Công việc,DELIVERY
+OCL/Mast,P-3f581f3e8f87a95c9ea4,Operation,Dấu hiệu dịch chân cột,Boolean,,Phép đo,RB-DESIGN
+OCL/Mast,P-e1822091e098e85cb0b1,Operation,Hồ sơ kiểm tra theo phương pháp áp dụng,Text,,Cấu kiện / đại diện,DELIVERY
+OCL/Mast,P-40a54f2af1c58235343b,Operation,Độ nghiêng cột tại mốc,Number,deg,Phép đo,RB-DESIGN
+OCL/Mast,P-e42ee06ae8b59e8a65e6,Technical,Phân nhóm mẫu theo catalog,Text,,Mẫu,SCOPE
+OCL/Messenger,P-99ae0c2782de5c5b0e9e,Maintenance,Công việc sửa chữa theo hư hỏng,Text,,Công việc,DELIVERY
+OCL/Messenger,P-43307223209e6768390f,Operation,Dấu hiệu đứt tao dây chịu lực,Boolean,,Kiểm tra,RB-DESIGN
+OCL/Messenger,P-27dd5e5a26551556caf0,Operation,Hồ sơ kiểm tra theo phương pháp áp dụng,Text,,Cấu kiện / đại diện,DELIVERY
+OCL/Messenger,P-aeb10a713ab59d5fdaa7,Operation,Tao dây có dấu hiệu hỏng,Boolean,,Phép đo,RB-DESIGN
+OCL/Messenger,P-c197e37bd062ef7e83c9,Technical,Phân nhóm mẫu theo catalog,Text,,Mẫu,SCOPE
+OCL/OclAccessory,P-bc65656b1d62c8d9bd76,Design,Chức năng phụ kiện theo bản vẽ cụm treo,Text,,Mẫu,RB-DESIGN
+OCL/OclAccessory,P-9ec8b1174377063e89b2,Maintenance,Công việc sửa chữa theo hư hỏng,Text,,Công việc,DELIVERY
+OCL/OclAccessory,P-31bac76194a974ef28c4,Operation,Hồ sơ kiểm tra theo phương pháp áp dụng,Text,,Cấu kiện / đại diện,DELIVERY
+OCL/OclAccessory,P-d93f63d188a822e467ca,Operation,Phụ kiện lệch vị trí theo cụm,Boolean,,Phép đo,RB-DESIGN
+OCL/OclAccessory,P-0d24fd65820f4459e878,Technical,Phân nhóm mẫu theo catalog,Text,,Mẫu,SCOPE
+OCL/System,P-ed5ed418c4b8499e0f2e,Design,Hồ sơ bản vẽ theo gói,Text,,Gói thiết kế,DELIVERY
+OCL/System,P-81abf5ace81f30cf0592,Design,Điện áp danh định được xác nhận trong hồ sơ,Number,kV,Hệ thống,RB-DESIGN
+OCL/System,P-ddbf46c7da29bc396fbb,Planning,Phạm vi hồ sơ theo đoạn / hệ,Text,,Đoạn / hệ,DELIVERY
+OCL/System,P-f0753227ed98afb01c17,Technical,Phân nhóm mẫu theo catalog,Text,,Mẫu,SCOPE
+OCL/System,P-b09b38b0a9cac7c89bbe,Upgrade,Kế hoạch nâng cấp theo phạm vi,Text,,Đoạn / hệ,DELIVERY
+RDW/System,P-19e08de4315920def56f,Design,Hồ sơ bản vẽ theo gói,Text,,Gói thiết kế,DELIVERY
+RDW/System,P-397096feae39fac834ea,Planning,Phạm vi hồ sơ theo đoạn / hệ,Text,,Đoạn / hệ,DELIVERY
+RDW/System,P-8d001dfe07f97743f08b,Planning,Phạm vi đường phụ trợ phục vụ tiếp cận,Text,,Hệ thống,RB-DESIGN
+RDW/System,P-823e8f321b4c0193b17e,Technical,Phân nhóm mẫu theo catalog,Text,,Mẫu,SCOPE
+RDW/System,P-bb711f2fd019ce012319,Upgrade,Kế hoạch nâng cấp theo phạm vi,Text,,Đoạn / hệ,DELIVERY
+SBG/Assembly,P-fcefff9e8301938897f6,Construction,Lô vật tư theo hạng mục,Text,,Lô / gói,DELIVERY
+SBG/Assembly,P-4182bb7b56a5f2701b4b,Construction,Mã đoạn thi công nền được nghiệm thu,Text,,Cụm,RB-DESIGN
+SBG/Assembly,P-98a3942bb04ad17dcc07,Technical,Phân nhóm mẫu theo catalog,Text,,Mẫu,SCOPE
+SBG/CableDuct,P-0fcc3730075f88e84f83,Maintenance,Công việc sửa chữa theo hư hỏng,Text,,Công việc,DELIVERY
+SBG/CableDuct,P-39176b36491795d01237,Operation,Hồ sơ kiểm tra theo phương pháp áp dụng,Text,,Cấu kiện / đại diện,DELIVERY
+SBG/CableDuct,P-2777bd99dc910f0e1572,Operation,Vết hư hỏng phần rãnh cáp,Boolean,,Phép đo,RB-DESIGN
+SBG/CableDuct,P-f8fcfb48ea165e5b52b7,Operation,Vị trí hư hỏng tuyến rãnh hoặc ống cáp,Text,,Kiểm tra,RB-DESIGN
+SBG/CableDuct,P-26fba023dc9370945ccf,Technical,Phân nhóm mẫu theo catalog,Text,,Mẫu,SCOPE
+SBG/Drain,P-99ae817a11e7e9d5f0dc,Maintenance,Công việc sửa chữa theo hư hỏng,Text,,Công việc,DELIVERY
+SBG/Drain,P-616fe1e95f5230e87707,Maintenance,Tắc nghẽn quan sát trong lòng rãnh,Boolean,,Kiểm tra,NR-DRAIN
+SBG/Drain,P-e80db56287ed754f8f3e,Operation,Hồ sơ kiểm tra theo phương pháp áp dụng,Text,,Cấu kiện / đại diện,DELIVERY
+SBG/Drain,P-788827b90f8b2e3d8e36,Operation,Rãnh có tắc nghẽn,Boolean,,Phép đo,NR-DRAIN
+SBG/Drain,P-4bafbff892afcaa553a8,Technical,Phân nhóm mẫu theo catalog,Text,,Mẫu,SCOPE
+SBG/FormationAccessory,P-abfb2edd5eb94244c6d7,Design,Công dụng chi tiết theo mặt cắt nền,Text,,Mẫu,RB-DESIGN
+SBG/FormationAccessory,P-edce702ad56a9086d424,Maintenance,Công việc sửa chữa theo hư hỏng,Text,,Công việc,DELIVERY
+SBG/FormationAccessory,P-bd249fbb9e92eb67c415,Operation,Chi tiết nền lệch theo mặt cắt,Boolean,,Phép đo,RB-DESIGN
+SBG/FormationAccessory,P-c4f7893c96ba58c8f876,Operation,Hồ sơ kiểm tra theo phương pháp áp dụng,Text,,Cấu kiện / đại diện,DELIVERY
+SBG/FormationAccessory,P-4306041717e1aaf46c08,Technical,Phân nhóm mẫu theo catalog,Text,,Mẫu,SCOPE
+SBG/Slope,P-a674667eeb5218c47dc6,Maintenance,Công việc sửa chữa theo hư hỏng,Text,,Công việc,DELIVERY
+SBG/Slope,P-fd91b1da74cef4303a03,Operation,Dấu vết xói bề mặt,Boolean,,Phép đo,NR-DRAIN
+SBG/Slope,P-5dab1416d8e248d41ff0,Operation,Hồ sơ kiểm tra theo phương pháp áp dụng,Text,,Cấu kiện / đại diện,DELIVERY
+SBG/Slope,P-447199aec1fa352d6514,Operation,Vị trí xói mái sau mưa,Text,,Kiểm tra,NR-DRAIN
+SBG/Slope,P-11e95e64830bf461e0ae,Technical,Phân nhóm mẫu theo catalog,Text,,Mẫu,SCOPE
+SBG/SubgradeLayer,P-35f80e708b52ce1f49e4,Construction,Lô vật tư theo hạng mục,Text,,Lô / gói,DELIVERY
+SBG/SubgradeLayer,P-bca64549dd2bffa3290d,Construction,Mã kết quả kiểm tra độ đầm chặt,Text,,Lớp nền,RB-DESIGN
+SBG/SubgradeLayer,P-1fa41d078a25f36edfca,Maintenance,Công việc sửa chữa theo hư hỏng,Text,,Công việc,DELIVERY
+SBG/SubgradeLayer,P-a69adff72ab10cbaf648,Operation,Dấu hiệu lún theo mốc lớp nền,Boolean,,Phép đo,RB-DESIGN
+SBG/SubgradeLayer,P-53aba791057e168490ad,Operation,Hồ sơ kiểm tra theo phương pháp áp dụng,Text,,Cấu kiện / đại diện,DELIVERY
+SBG/SubgradeLayer,P-6b3049749af4c877ed57,Technical,Phân nhóm mẫu theo catalog,Text,,Mẫu,SCOPE
+SBG/System,P-4acd1be889fe9ab89cc7,Design,Hồ sơ bản vẽ theo gói,Text,,Gói thiết kế,DELIVERY
+SBG/System,P-7cc6dee76ad92dd7180a,Design,Tham chiếu mặt cắt điển hình nền,Text,,Hệ thống,RB-DESIGN
+SBG/System,P-3b844765cd4d1809b1c1,Planning,Phạm vi hồ sơ theo đoạn / hệ,Text,,Đoạn / hệ,DELIVERY
+SBG/System,P-2fb7e8b5915d821c87e2,Technical,Phân nhóm mẫu theo catalog,Text,,Mẫu,SCOPE
+SBG/System,P-586612122cfcd416a28c,Upgrade,Kế hoạch nâng cấp theo phạm vi,Text,,Đoạn / hệ,DELIVERY
+SBG/Wall,P-22bf64c7053613f645ea,Maintenance,Công việc sửa chữa theo hư hỏng,Text,,Công việc,DELIVERY
+SBG/Wall,P-38ca6a1c5bfff592dd60,Operation,Dấu hiệu nghiêng tường chắn,Boolean,,Phép đo,RB-CIVIL
+SBG/Wall,P-18d4a2045d4cf5527b47,Operation,Hồ sơ kiểm tra theo phương pháp áp dụng,Text,,Cấu kiện / đại diện,DELIVERY
+SBG/Wall,P-59622b44ef3976018d2c,Operation,Điểm quan sát chuyển vị tường chắn,Text,,Kiểm tra,RB-CIVIL
+SBG/Wall,P-9dfe0ed99d8b6e4851e0,Technical,Phân nhóm mẫu theo catalog,Text,,Mẫu,SCOPE
+STA/Station,P-f2babf100077f3901829,Construction,Lô vật tư theo hạng mục,Text,,Lô / gói,DELIVERY
+STA/Station,P-b0fc12092c9c42381faf,Design,Hồ sơ bản vẽ theo gói,Text,,Gói thiết kế,DELIVERY
+STA/Station,P-1f6df3af01b543f1a15a,Maintenance,Công việc sửa chữa theo hư hỏng,Text,,Công việc,DELIVERY
+STA/Station,P-40f560aa7ac23ac6aaeb,Operation,Hồ sơ kiểm tra theo phương pháp áp dụng,Text,,Cấu kiện / đại diện,DELIVERY
+STA/Station,P-d8bd45478d8c715d8b56,Operation,Tuyến tiếp cận thông thoáng,Boolean,,Phép đo,RB-DESIGN
+STA/Station,P-0068b47ac4796af833f0,Planning,Phạm vi hồ sơ theo đoạn / hệ,Text,,Đoạn / hệ,DELIVERY
+STA/Station,P-7914c8217617b6f9ad2e,Planning,Phạm vi phục vụ nhà ga,Text,,Công trình,RB-DESIGN
+STA/Station,P-409a79e9e5b31ad17295,Technical,Phân nhóm mẫu theo catalog,Text,,Mẫu,SCOPE
+STA/Station,P-2173c63c4c177e7a4277,Upgrade,Kế hoạch nâng cấp theo phạm vi,Text,,Đoạn / hệ,DELIVERY
+TRK/Anchor,P-bedb0b60be22a6467b5b,Construction,Chiều sâu neo kiểm chứng,Number,mm,Phép đo,RB-TRACK
+TRK/Anchor,P-c027d657a4668a2ef096,Maintenance,Công việc sửa chữa theo hư hỏng,Text,,Công việc,DELIVERY
+TRK/Anchor,P-53e79327ed7db8e5f0b2,Operation,Dấu hiệu nhấc neo,Boolean,,Phép đo,NR-TRACK
+TRK/Anchor,P-bb4fb71ad073d84973e8,Operation,Hồ sơ kiểm tra theo phương pháp áp dụng,Text,,Cấu kiện / đại diện,DELIVERY
+TRK/Anchor,P-db0dd36b2408f99924d5,Technical,Phân nhóm mẫu theo catalog,Text,,Mẫu,SCOPE
+TRK/Assembly,P-8f0e4f69c0f95f90d5af,Construction,Biên bản lắp đặt bộ liên kết,Text,,Cụm,RB-TRACK
+TRK/Assembly,P-52b73b82b6e077948967,Construction,Lô vật tư theo hạng mục,Text,,Lô / gói,DELIVERY
+TRK/Assembly,P-097d9dea5b4d67a690e2,Technical,Phân nhóm mẫu theo catalog,Text,,Mẫu,SCOPE
+TRK/BasePlate,P-4ab70f54a5f86f946637,Maintenance,Công việc sửa chữa theo hư hỏng,Text,,Công việc,DELIVERY
+TRK/BasePlate,P-8c7cf131956e8fc369ac,Operation,Bản đế xê dịch,Boolean,,Phép đo,RB-TRACK
+TRK/BasePlate,P-364f60246413fe0133ec,Operation,Dấu hiệu dịch chuyển bản đế,Boolean,,Kiểm tra,NR-TRACK
+TRK/BasePlate,P-2b7b4b6f63214ce423d4,Operation,Hồ sơ kiểm tra theo phương pháp áp dụng,Text,,Cấu kiện / đại diện,DELIVERY
+TRK/BasePlate,P-a84c34e02c93490f8f56,Technical,Phân nhóm mẫu theo catalog,Text,,Mẫu,SCOPE
+TRK/Bolt,P-10495c125f29a9422597,Design,Mã quy cách bu lông được phê duyệt,Text,,Mẫu,RB-TRACK
+TRK/Bolt,P-0cd2eabf39fe25505658,Maintenance,Công việc sửa chữa theo hư hỏng,Text,,Công việc,DELIVERY
+TRK/Bolt,P-2db3ba84b44bfa9b1f39,Operation,Dấu hiệu xoay bu lông,Boolean,,Phép đo,RB-TRACK
+TRK/Bolt,P-be6326e17d5576dbfea3,Operation,Hồ sơ kiểm tra theo phương pháp áp dụng,Text,,Cấu kiện / đại diện,DELIVERY
+TRK/Bolt,P-514dc5841c8ba3320eb3,Technical,Phân nhóm mẫu theo catalog,Text,,Mẫu,SCOPE
+TRK/Fastener,P-8268700eeebae9f062d5,Design,Mã bộ liên kết tương thích,Text,,Mẫu,RB-TRACK
+TRK/Fastener,P-abb5bbb596a093d1ba93,Maintenance,Công việc sửa chữa theo hư hỏng,Text,,Công việc,DELIVERY
+TRK/Fastener,P-c2fb7305fdf5d98a302d,Operation,Hồ sơ kiểm tra theo phương pháp áp dụng,Text,,Cấu kiện / đại diện,DELIVERY
+TRK/Fastener,P-728ec9451cbc2a45ae91,Operation,Lỏng hoặc thiếu chi tiết,Boolean,,Phép đo,NR-TRACK
+TRK/Fastener,P-bafbed69ca850909ae13,Technical,Phân nhóm mẫu theo catalog,Text,,Mẫu,SCOPE
+TRK/GuidePlate,P-21b21aa8482e496c9dcc,Maintenance,Công việc sửa chữa theo hư hỏng,Text,,Công việc,DELIVERY
+TRK/GuidePlate,P-036ae995472b73160e20,Operation,Hồ sơ kiểm tra theo phương pháp áp dụng,Text,,Cấu kiện / đại diện,DELIVERY
+TRK/GuidePlate,P-b2b8f2cfef879ac76d3c,Operation,Mòn mặt dẫn nhìn thấy,Boolean,,Phép đo,RB-TRACK
+TRK/GuidePlate,P-0845dcd4a9e20247f6e4,Operation,Mòn mặt dẫn tại vị trí tiếp xúc,Number,mm,Phép đo,NR-TRACK
+TRK/GuidePlate,P-6475b1444f1822e2e257,Technical,Phân nhóm mẫu theo catalog,Text,,Mẫu,SCOPE
+TRK/Pad,P-b722d5ae7832e2ce648e,Design,Độ cứng tĩnh danh định tấm đệm,Number,kN/mm,Mẫu,RB-TRACK
+TRK/Pad,P-41abb24f939fbf41861c,Maintenance,Công việc sửa chữa theo hư hỏng,Text,,Công việc,DELIVERY
+TRK/Pad,P-43b72d046ead593213e1,Operation,Hồ sơ kiểm tra theo phương pháp áp dụng,Text,,Cấu kiện / đại diện,DELIVERY
+TRK/Pad,P-a556c9f41c69191cdc61,Operation,Tấm đệm lệch khỏi gối,Boolean,,Phép đo,RB-TRACK
+TRK/Pad,P-c2587591de679f88dafb,Technical,Phân nhóm mẫu theo catalog,Text,,Mẫu,SCOPE
+TRK/Rail,P-0de5c66c08b7422b4176,Construction,Lô vật tư theo hạng mục,Text,,Lô / gói,DELIVERY
+TRK/Rail,P-4c4091cb1b87d3e91961,Design,Tiết diện ray được duyệt,Text,,Mẫu,RB-TRACK
+TRK/Rail,P-6839ed5240315dab9978,Maintenance,Công việc sửa chữa theo hư hỏng,Text,,Công việc,DELIVERY
+TRK/Rail,P-2442da5507d5b4671cce,Operation,Hao mòn đứng đầu ray,Number,mm,Phép đo,NR-TRACK
+TRK/Rail,P-58aab673963f7d16b817,Operation,Hồ sơ kiểm tra theo phương pháp áp dụng,Text,,Cấu kiện / đại diện,DELIVERY
+TRK/Rail,P-4937074ef853b482a3c8,Technical,Phân nhóm mẫu theo catalog,Text,,Mẫu,SCOPE
+TRK/Slab,P-6831f5d8e4bc68302b75,Maintenance,Công việc sửa chữa theo hư hỏng,Text,,Công việc,DELIVERY
+TRK/Slab,P-721769fd13c83a327650,Operation,Dấu hiệu nứt mặt bản,Boolean,,Phép đo,RB-TRACK
+TRK/Slab,P-f1bbd19dee3586570ccb,Operation,Hồ sơ kiểm tra theo phương pháp áp dụng,Text,,Cấu kiện / đại diện,DELIVERY
+TRK/Slab,P-08b59d798e3fc7897356,Operation,Mốc theo dõi chuyển vị bản đường,Text,,Kiểm tra,NR-TRACK
+TRK/Slab,P-b870e0d5aefc43c1cab2,Technical,Phân nhóm mẫu theo catalog,Text,,Mẫu,SCOPE
+TRK/Sleeper,P-5b5ee057207d5b7a1c21,Maintenance,Công việc sửa chữa theo hư hỏng,Text,,Công việc,DELIVERY
+TRK/Sleeper,P-420f62bc7067307ac6aa,Operation,Bề rộng nứt vùng gối,Number,mm,Phép đo,RB-TRACK
+TRK/Sleeper,P-3b6a6af897c5857bb7dd,Operation,Bề rộng vết nứt tại gối ray,Number,mm,Phép đo,RB-TRACK
+TRK/Sleeper,P-9a6b9b515321214c0764,Operation,Hồ sơ kiểm tra theo phương pháp áp dụng,Text,,Cấu kiện / đại diện,DELIVERY
+TRK/Sleeper,P-1550de6c91cc3e37e8f1,Technical,Phân nhóm mẫu theo catalog,Text,,Mẫu,SCOPE
+TRK/SteelDetail,P-a4ea9d361212f7dcb577,Design,Vai trò chi tiết theo bản vẽ lắp,Text,,Mẫu,RB-TRACK
+TRK/SteelDetail,P-9d21cb8c480192d5351e,Maintenance,Công việc sửa chữa theo hư hỏng,Text,,Công việc,DELIVERY
+TRK/SteelDetail,P-8c719aefb70948b48e43,Operation,Hồ sơ kiểm tra theo phương pháp áp dụng,Text,,Cấu kiện / đại diện,DELIVERY
+TRK/SteelDetail,P-6b48a6366a2649f6b34b,Operation,Ăn mòn bề mặt chi tiết,Boolean,,Phép đo,RB-TRACK
+TRK/SteelDetail,P-d0e8ea06ada38bd576e2,Technical,Phân nhóm mẫu theo catalog,Text,,Mẫu,SCOPE
+TRK/Support,P-70ab5b73ca6d13535b3f,Maintenance,Công việc sửa chữa theo hư hỏng,Text,,Công việc,DELIVERY
+TRK/Support,P-7ffb20b8e769bc0adeec,Operation,Dấu hiệu mất tiếp xúc tại vị trí đỡ,Boolean,,Kiểm tra,NR-TRACK
+TRK/Support,P-d0dbfc0b3daa9e43577b,Operation,Hồ sơ kiểm tra theo phương pháp áp dụng,Text,,Cấu kiện / đại diện,DELIVERY
+TRK/Support,P-f33942c7bcd0a7d1d3d0,Operation,Khe bất thường tại mặt đỡ,Boolean,,Phép đo,RB-TRACK
+TRK/Support,P-ee9886694880b041bced,Technical,Phân nhóm mẫu theo catalog,Text,,Mẫu,SCOPE
+TRK/System,P-0bee48bd2883a06a2cfa,Design,Hồ sơ bản vẽ theo gói,Text,,Gói thiết kế,DELIVERY
+TRK/System,P-6104f4c83dfc03e1a387,Design,Khổ ray danh định,Number,mm,Hệ thống,RB-TRACK
+TRK/System,P-1572db79a1acde3b2e57,Planning,Phạm vi hồ sơ theo đoạn / hệ,Text,,Đoạn / hệ,DELIVERY
+TRK/System,P-6feea5f735c01236a25d,Technical,Phân nhóm mẫu theo catalog,Text,,Mẫu,SCOPE
+TRK/System,P-1cdd2127ff1757a70dce,Upgrade,Kế hoạch nâng cấp theo phạm vi,Text,,Đoạn / hệ,DELIVERY
+TRK/TrackSegment,P-1610c4a997cdd8221a2f,Operation,Vị trí đo sai lệch hình học đường,Text,,Kiểm tra,NR-TRACK
+TRK/TrackSegment,P-444cc5da62fb8fbcbc0d,Technical,Phân nhóm mẫu theo catalog,Text,,Mẫu,SCOPE
+TRK/Washer,P-a7badedf190fe3d7c5c2,Maintenance,Công việc sửa chữa theo hư hỏng,Text,,Công việc,DELIVERY
+TRK/Washer,P-557b0abab3c70c7fb3b8,Operation,Hồ sơ kiểm tra theo phương pháp áp dụng,Text,,Cấu kiện / đại diện,DELIVERY
+TRK/Washer,P-119e0d91f9c35c3046cf,Operation,Tình trạng biến dạng vòng đệm,Text,,Kiểm tra,NR-TRACK
+TRK/Washer,P-7f2d27a1395a617f485c,Operation,Vòng đệm biến dạng thấy được,Boolean,,Phép đo,RB-TRACK
+TRK/Washer,P-a78f22b3e00bfb96d093,Technical,Phân nhóm mẫu theo catalog,Text,,Mẫu,SCOPE
+TUN/Assembly,P-7336be56ecdf360a0f51,Construction,Lô vật tư theo hạng mục,Text,,Lô / gói,DELIVERY
+TUN/Assembly,P-03d2416f39b284f71c4a,Construction,Mã vòng lắp đặt ghi trong hoàn công,Text,,Cụm,RB-CIVIL
+TUN/Assembly,P-288528502c1ed6a583dc,Technical,Phân nhóm mẫu theo catalog,Text,,Mẫu,SCOPE
+TUN/Facility,P-cc24c348a9062213f501,Design,Hồ sơ bản vẽ theo gói,Text,,Gói thiết kế,DELIVERY
+TUN/Facility,P-8cba2730b781a0225304,Planning,Giới hạn quản lý công trình hầm,Text,,Công trình,RB-CIVIL
+TUN/Facility,P-b69bd7366b57469b8bbe,Planning,Phạm vi hồ sơ theo đoạn / hệ,Text,,Đoạn / hệ,DELIVERY
+TUN/Facility,P-7ec74c21687469cc8628,Technical,Phân nhóm mẫu theo catalog,Text,,Mẫu,SCOPE
+TUN/Facility,P-0b557b05267a59e0ca82,Upgrade,Kế hoạch nâng cấp theo phạm vi,Text,,Đoạn / hệ,DELIVERY
+TUN/Invert,P-1c127aa10fa0b0f3d4f7,Maintenance,Công việc sửa chữa theo hư hỏng,Text,,Công việc,DELIVERY
+TUN/Invert,P-0c711ece2e8f3a32f2dc,Operation,Hồ sơ kiểm tra theo phương pháp áp dụng,Text,,Cấu kiện / đại diện,DELIVERY
+TUN/Invert,P-9604f923259acb0a32d0,Operation,Vị trí xuất hiện đọng nước phần đáy hầm,Text,,Kiểm tra,RB-CIVIL
+TUN/Invert,P-ef2e8b60ccbb27475838,Operation,Đọng nước tại mặt quan sát,Boolean,,Phép đo,RB-CIVIL
+TUN/Invert,P-202eac0ae60a7f67a124,Technical,Phân nhóm mẫu theo catalog,Text,,Mẫu,SCOPE
+TUN/Lining,P-9cc22eebeae8156c2e2c,Construction,Lô vật tư theo hạng mục,Text,,Lô / gói,DELIVERY
+TUN/Lining,P-1208c41a7cfa96b1eaec,Maintenance,Công việc sửa chữa theo hư hỏng,Text,,Công việc,DELIVERY
+TUN/Lining,P-5b8c47e50e5b5bd2e20f,Operation,Hồ sơ kiểm tra theo phương pháp áp dụng,Text,,Cấu kiện / đại diện,DELIVERY
+TUN/Lining,P-655f7d21361558c7d82e,Operation,Vùng thấm quan sát được,Boolean,,Phép đo,RB-CIVIL
+TUN/Lining,P-fec51d8cf6283377a361,Operation,Vị trí nước thấm tại mạch nối,Text,,Kiểm tra,RB-CIVIL
+TUN/Lining,P-88a7a98975944ba22ccf,Technical,Phân nhóm mẫu theo catalog,Text,,Mẫu,SCOPE
+TUN/Portal,P-02cb74beb975edd7edc6,Maintenance,Công việc sửa chữa theo hư hỏng,Text,,Công việc,DELIVERY
+TUN/Portal,P-736df65ad89a0a1b11f8,Operation,Dấu hiệu hư hại quanh cửa hầm,Text,,Kiểm tra,RB-CIVIL
+TUN/Portal,P-1ff8255bf599a40b0bac,Operation,Hồ sơ kiểm tra theo phương pháp áp dụng,Text,,Cấu kiện / đại diện,DELIVERY
+TUN/Portal,P-301863892479769ff2b1,Operation,Nứt hoặc bong tại cửa hầm,Boolean,,Phép đo,RB-CIVIL
+TUN/Portal,P-6346c55e49b0556b123c,Technical,Phân nhóm mẫu theo catalog,Text,,Mẫu,SCOPE
+TUN/System,P-92471c2c561513fba7e3,Design,Hồ sơ bản vẽ theo gói,Text,,Gói thiết kế,DELIVERY
+TUN/System,P-c4e995cf027f04669e71,Design,Tham chiếu bản vẽ giải pháp hệ hầm,Text,,Hệ thống,RB-CIVIL
+TUN/System,P-6d39196d08fc496abf7c,Planning,Phạm vi hồ sơ theo đoạn / hệ,Text,,Đoạn / hệ,DELIVERY
+TUN/System,P-45fc7e2cc6e58ee46c52,Technical,Phân nhóm mẫu theo catalog,Text,,Mẫu,SCOPE
+TUN/System,P-998d5ea9e92295d9aa9a,Upgrade,Kế hoạch nâng cấp theo phạm vi,Text,,Đoạn / hệ,DELIVERY
+TUN/TunnelAccessory,P-d83bf4bc671703c2a1db,Design,Công dụng chi tiết theo bản vẽ hầm,Text,,Mẫu,RB-CIVIL
+TUN/TunnelAccessory,P-ed48aafd1e232d7e1678,Maintenance,Công việc sửa chữa theo hư hỏng,Text,,Công việc,DELIVERY
+TUN/TunnelAccessory,P-9306c70fc955e0252757,Operation,Chi tiết không còn đúng vị trí catalog,Boolean,,Phép đo,RB-CIVIL
+TUN/TunnelAccessory,P-2ade785596a66b4906f2,Operation,Hồ sơ kiểm tra theo phương pháp áp dụng,Text,,Cấu kiện / đại diện,DELIVERY
+TUN/TunnelAccessory,P-7499bed68bb92d44a966,Technical,Phân nhóm mẫu theo catalog,Text,,Mẫu,SCOPE
+TUN/TunnelBolt,P-6b68aab60c007f212d79,Maintenance,Công việc sửa chữa theo hư hỏng,Text,,Công việc,DELIVERY
+TUN/TunnelBolt,P-cd66e4b7ec5b7862ba8d,Operation,Hồ sơ kiểm tra theo phương pháp áp dụng,Text,,Cấu kiện / đại diện,DELIVERY
+TUN/TunnelBolt,P-a92481df4be92923707a,Operation,Liên kết nhìn thấy bị lỏng,Boolean,,Phép đo,RB-CIVIL
+TUN/TunnelBolt,P-220b4d23e2f88faed646,Operation,Mất hoặc lỏng liên kết vỏ hầm,Boolean,,Kiểm tra,RB-CIVIL
+TUN/TunnelBolt,P-e0c69d8d00a8856211fc,Technical,Phân nhóm mẫu theo catalog,Text,,Mẫu,SCOPE

@@ -48,7 +48,7 @@ public sealed class RailwayBimVrPresentation:MonoBehaviour
         if(dashboard.leftNav!=null)desktopLeft=new RectState((RectTransform)dashboard.leftNav.transform);desktopAsset=new RectState((RectTransform)dashboard.assetPanel.transform);
     }
     IEnumerator Start(){while(!controller.Ready&&controller.enabled)yield return null;if(WantsHeadset())SetVrMode(true);}
-    bool WantsHeadset()=>!UttWebPresentation.Active && (Application.platform==RuntimePlatform.Android||XRSettings.isDeviceActive||FindFirstObjectByType<XROrigin>()!=null);
+    internal bool WantsHeadset()=>!UttWebPresentation.Active && (Application.platform==RuntimePlatform.Android||XRSettings.isDeviceActive);
     void RequestView(){if(IsVr)pendingView=true;}
     static bool Typing()=>EventSystem.current?.currentSelectedGameObject?.GetComponent<TMP_InputField>()?.isFocused==true;
     void Update()
@@ -113,6 +113,12 @@ public sealed class RailwayBimVrPresentation:MonoBehaviour
                 ray.uiScrollInput=new XRInputValueReader<Vector2>("Cuộn bảng",XRInputValueReader.InputSourceMode.InputAction){inputAction=scroll};ray.interactionManager=manager;ray.enableUIInteraction=true;ray.maxRaycastDistance=1500;
             }
             foreach(var target in controller.overviewRoot.GetComponentsInChildren<XRSimpleInteractable>(true))target.interactionManager=manager;foreach(var target in controller.GetComponentsInChildren<XRSimpleInteractable>(true))target.interactionManager=manager;
+            if (dashboard.ExplorerPanel is { } explorerPanel)
+            {
+                AddPane("BIM VR · Khám phá", explorerPanel, new Vector2(608,900), new Vector3(-.88f,-.12f,panelDistance));
+            }
+            else
+            {
             leftPane=AddPane("BIM VR · Danh sách",dashboard.leftNav!=null?(RectTransform)dashboard.leftNav.transform:null,new Vector2(520,920),new Vector3(-.88f,-.12f,panelDistance));
             assetPane=AddPane("BIM VR · Hồ sơ",(RectTransform)dashboard.assetPanel.transform,new Vector2(760,1080),new Vector3(1.02f,-.12f,panelDistance));
             var commandPane=AddPane("BIM VR · Thao tác",dashboard.commandPanel,new Vector2(1040,320),new Vector3(0,.52f,panelDistance+.06f));
@@ -122,7 +128,9 @@ public sealed class RailwayBimVrPresentation:MonoBehaviour
                 var statusPanel=(RectTransform)dashboard.status.transform.parent;
                 statusOriginal=new RectState(statusPanel);statusPanel.SetParent(commandPane.canvas.transform,false);Fill(statusPanel);statusPanel.anchorMin=new Vector2(0,.72f);
             }
-            dashboardCanvas.gameObject.SetActive(false);pendingView=true;SetPanelVisible(visible);ApplySidebar(false);ApplySidebar(true);
+            ApplySidebar(false);ApplySidebar(true);
+            }
+            dashboardCanvas.gameObject.SetActive(false);pendingView=true;SetPanelVisible(visible);
             controller.Message("VR · Cò: chọn · X: giao diện · Y: đổi không gian · Ẩn UI để di chuyển và quay nấc. A/B/nắm phải để trống.");
         }
         else
@@ -155,6 +163,7 @@ public sealed class RailwayBimVrPresentation:MonoBehaviour
     public void ToggleSidebar(bool asset){if(asset)AssetCollapsed=!AssetCollapsed;else LeftCollapsed=!LeftCollapsed;ApplySidebar(asset);}
     void ApplySidebar(bool asset)
     {
+        if (dashboard.ExplorerPanel != null) return;
         bool collapsed=asset?AssetCollapsed:LeftCollapsed;var body=asset?dashboard.assetBody:dashboard.leftBody;var button=asset?dashboard.collapseAssetButton:dashboard.collapseNavButton;
         if(body!=null)body.SetActive(!collapsed);if(button!=null){button.GetComponentInChildren<TMP_Text>().text=collapsed?(asset?"Mở hồ sơ":"Mở danh sách"):"Thu gọn";var r=(RectTransform)button.transform;r.anchorMin=collapsed?new Vector2(.035f,.06f):new Vector2(.80f,.936f);r.anchorMax=collapsed?new Vector2(.965f,.94f):new Vector2(.98f,.995f);r.offsetMin=r.offsetMax=Vector2.zero;}
         var pane=asset?assetPane:leftPane;if(IsVr&&pane!=null){((RectTransform)pane.canvas.transform).sizeDelta=new Vector2(pane.size.x,collapsed?64:pane.size.y);PlacePanel(true);}

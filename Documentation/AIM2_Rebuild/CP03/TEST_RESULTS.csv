@@ -1,0 +1,28 @@
+﻿Case,Result,Evidence
+test_S01_rail_delivery,PASS,TEST_RUN.txt
+test_S02_rail_inspection_to_work,PASS,TEST_RUN.txt
+test_S03_bridge,PASS,TEST_RUN.txt
+test_S04_tunnel,PASS,TEST_RUN.txt
+test_S05_overhead,PASS,TEST_RUN.txt
+test_S06_subgrade,PASS,TEST_RUN.txt
+test_S07_station_facilities,PASS,TEST_RUN.txt
+test_S08_replacement_preserves_binding,PASS,TEST_RUN.txt
+test_S09_cost_no_duplicates,PASS,TEST_RUN.txt
+test_S10_cde_history,PASS,TEST_RUN.txt
+test_S11_wrong_permissions_and_state,PASS,TEST_RUN.txt
+test_S12_conflict_and_rollback,PASS,TEST_RUN.txt
+test_S13_regeneration,PASS,TEST_RUN.txt
+test_S14_backup_restore,PASS,TEST_RUN.txt
+test_S15_typed_states,PASS,TEST_RUN.txt
+test_S16_provenance,PASS,TEST_RUN.txt
+test_inspection_review_projection,PASS,TEST_RUN.txt
+test_negative_inputs,PASS,TEST_RUN.txt
+test_xlsx_conflict_and_invalid_workbook,PASS,TEST_RUN.txt
+test_xlsx_native_roundtrip_reorder_and_rollback,PASS,TEST_RUN.txt
+RV01–RV04,PASS,CP03_REGRESSION_TESTS.csv
+"Unity D01–D06 resolve, highlight, render",PASS,UNITY_PLAY.tsv
+"SQLite reopen, Unity/Python workflow CDE",PASS,UNITY_CONTRACT.json; UNITY_REOPEN.json
+Lookup route and both station assets without detail load,PASS,UNITY_SCOPE_LOOKUP.json
+Unity player full GUI and geometry regression,NOT TESTED,UNITY_TEST_REPORT.md
+PC / WebGL / IndexedDB / Quest,NOT TESTED,WEB_TEST_REPORT.md
+XLSX v3 inside Unity,NOT TESTED,EXCEL_TEST_REPORT.md

@@ -1,0 +1,50 @@
+{
+  "output": null,
+  "diagnostics": [],
+  "success": true,
+  "result": {
+    "scene": "QuanLyVongDoiTaiSan",
+    "controllers": 1,
+    "integrity": "ok",
+    "fk": 0,
+    "work": "Completed",
+    "profiles": [
+      {
+        "id": "YTHL-D01-SBG-00-CDT-000001",
+        "text": "Nắp rãnh cáp · khu 011 · 000001\r\nYTHL-D01-SBG-00-CDT-000001\r\nĐoạn D01 · Hệ SBG · Cấp Physical\r\nCấp cha YTHL-D01-SBG-00-ASM-000001\r\nMẫu đào tạo SBG/CableDuct|InfrastructureCatalog|D01\r\n\r\nKích thước bao mô hình\r\nX = 19872.07 mm\r\nY = 44.999 mm\r\nZ = 3007.446 mm\r\n\r\nThông số và quan sát\r\nChưa có bản ghi trong phạm vi hồ sơ.\r\n\r\nVòng đời theo phạm vi\r\nThiết kế 2024-10-18 · Bàn giao 2025-11-21 · Vận hành 2026-01-12\r\n\r\nNhật ký cấu kiện\r\nChưa có bản ghi trong phạm vi hồ sơ.\r\n\r\nHư hỏng và bảo trì\r\nChưa có bản ghi trong phạm vi hồ sơ.\r\n"
+      },
+      {
+        "id": "YTHL-D02-OCL-00-CLP-000001",
+        "text": "Kẹp dây · khu 012 · 000001\r\nYTHL-D02-OCL-00-CLP-000001\r\nĐoạn D02 · Hệ OCL · Cấp Physical\r\nCấp cha YTHL-D02-OCL-00-ASM-000001\r\nMẫu đào tạo OCL/Clamp|InfrastructureCatalog|D02\r\n\r\nKích thước bao mô hình\r\nX = 205.078 mm\r\nY = 104.0 mm\r\nZ = 121.399 mm\r\n\r\nThông số và quan sát\r\nChưa có bản ghi trong phạm vi hồ sơ.\r\n\r\nVòng đời theo phạm vi\r\nThiết kế 2024-10-18 · Bàn giao 2025-11-21 · Vận hành 2026-01-12\r\n\r\nNhật ký cấu kiện\r\nChưa có bản ghi trong phạm vi hồ sơ.\r\n\r\nHư hỏng và bảo trì\r\nChưa có bản ghi trong phạm vi hồ sơ.\r\n"
+      },
+      {
+        "id": "YTHL-D03-OCL-00-CLP-000001",
+        "text": "Kẹp dây · khu 014 · 000001\r\nYTHL-D03-OCL-00-CLP-000001\r\nĐoạn D03 · Hệ OCL · Cấp Physical\r\nCấp cha YTHL-D03-OCL-00-ASM-000001\r\nMẫu đào tạo OCL/Clamp|InfrastructureCatalog|D03\r\n\r\nKích thước bao mô hình\r\nX = 205.566 mm\r\nY = 104.002 mm\r\nZ = 120.605 mm\r\n\r\nThông số và quan sát\r\nChưa có bản ghi trong phạm vi hồ sơ.\r\n\r\nVòng đời theo phạm vi\r\nThiết kế 2024-10-18 · Bàn giao 2025-11-21 · Vận hành 2026-01-12\r\n\r\nNhật ký cấu kiện\r\nChưa có bản ghi trong phạm vi hồ sơ.\r\n\r\nHư hỏng và bảo trì\r\nChưa có bản ghi trong phạm vi hồ sơ.\r\n"
+      },
+      {
+        "id": "YTHL-D04-OCL-00-CLP-000001",
+        "text": "Kẹp dây · khu 016 · 000001\r\nYTHL-D04-OCL-00-CLP-000001\r\nĐoạn D04 · Hệ OCL · Cấp Physical\r\nCấp cha YTHL-D04-OCL-00-ASM-000017\r\nMẫu đào tạo OCL/Clamp|InfrastructureCatalog|D04\r\n\r\nKích thước bao mô hình\r\nX = 205.566 mm\r\nY = 104.0 mm\r\nZ = 120.911 mm\r\n\r\nThông số và quan sát\r\nChưa có bản ghi trong phạm vi hồ sơ.\r\n\r\nVòng đời theo phạm vi\r\nThiết kế 2024-10-18 · Bàn giao 2025-11-21 · Vận hành 2026-01-12\r\n\r\nNhật ký cấu kiện\r\nChưa có bản ghi trong phạm vi hồ sơ.\r\n\r\nHư hỏng và bảo trì\r\nChưa có bản ghi trong phạm vi hồ sơ.\r\n"
+      },
+      {
+        "id": "YTHL-D05-BRG-00-BCV-000001",
+        "text": "Lớp chống thấm · khu 018 · 000001\r\nYTHL-D05-BRG-00-BCV-000001\r\nĐoạn D05 · Hệ BRG · Cấp Physical\r\nCấp cha YTHL-D05-BRG-00-ASM-000001\r\nMẫu đào tạo BRG/IfcCovering|SO201_SevenSpan_Catalog|D05\r\n\r\nKích thước bao mô hình\r\nX = 21000.294 mm\r\nY = 792.096 mm\r\nZ = 8864.631 mm\r\n\r\nThông số và quan sát\r\nBong lớp phủ quan sát được · Không\r\n\r\nVòng đời theo phạm vi\r\nThiết kế 2024-10-18 · Bàn giao 2025-11-21 · Vận hành 2026-01-12\r\n\r\nNhật ký cấu kiện\r\n2026-08-12 · Kiểm tra theo kế hoạch\r\n\r\nHư hỏng và bảo trì\r\nChưa có bản ghi trong phạm vi hồ sơ.\r\n"
+      },
+      {
+        "id": "YTHL-D06-TRK-TL-RAI-000020",
+        "text": "Thanh ray trái · khu 021 · 000020\r\nYTHL-D06-TRK-TL-RAI-000020\r\nĐoạn D06 · Hệ TRK · Cấp Physical\r\nCấp cha YTHL-D06-TRK-TL-ASM-000010\r\nMẫu đào tạo TRK/Rail|Catalog|D06\r\n\r\nKích thước bao mô hình\r\nX = 125.12 mm\r\nY = 150.572 mm\r\nZ = 3000.0 mm\r\n\r\nThông số và quan sát\r\nHao mòn đứng đầu ray · 1.25 mm\r\n\r\nVòng đời theo phạm vi\r\nThiết kế 2024-10-18 · Bàn giao 2025-11-21 · Vận hành 2026-01-12\r\n\r\nNhật ký cấu kiện\r\n2026-08-26 · Kiểm tra lại biên dạng và chọn giải pháp chỉnh sửa trong bài tập\r\n2026-08-22 · Kiểm tra theo kế hoạch\r\n2026-08-12 · Kiểm tra theo kế hoạch\r\n\r\nHư hỏng và bảo trì\r\nMòn cục bộ đầu ray · Đã hoàn thành · Kiểm tra lại biên dạng và chọn giải pháp chỉnh sửa trong bài tập · Đo lại đúng mốc sau xử lý\r\nMòn cục bộ đầu ray · Chờ xác nhận · Kiểm tra lại biên dạng và chọn giải pháp chỉnh sửa trong bài tập\r\n"
+      },
+      {
+        "id": "YTHL-D00-STA-BE-STA-000001",
+        "text": "Ga đầu\r\nYTHL-D00-STA-BE-STA-000001\r\nĐoạn D00 · Hệ STA · Cấp Facility\r\nCấp cha YTHL-D00-GEN-00-RTE-000001\r\nMẫu đào tạo STA/Station|Zone_010|D00\r\n\r\nKích thước bao mô hình\r\nChưa có bản ghi trong phạm vi hồ sơ.\r\n\r\nThông số và quan sát\r\nTuyến tiếp cận thông thoáng · Có\r\n\r\nVòng đời theo phạm vi\r\nThiết kế 2024-10-18 · Bàn giao 2025-11-21 · Vận hành 2026-01-12\r\n\r\nNhật ký cấu kiện\r\n2026-08-12 · Kiểm tra theo kế hoạch\r\n2025-11-21 · Bàn giao phạm vi đã nghiệm thu\r\n\r\nHư hỏng và bảo trì\r\nChưa có bản ghi trong phạm vi hồ sơ.\r\n"
+      },
+      {
+        "id": "YTHL-D00-STA-EN-STA-000001",
+        "text": "Ga cuối\r\nYTHL-D00-STA-EN-STA-000001\r\nĐoạn D00 · Hệ STA · Cấp Facility\r\nCấp cha YTHL-D00-GEN-00-RTE-000001\r\nMẫu đào tạo STA/Station|Zone_026|D00\r\n\r\nKích thước bao mô hình\r\nChưa có bản ghi trong phạm vi hồ sơ.\r\n\r\nThông số và quan sát\r\nTuyến tiếp cận thông thoáng · Có\r\n\r\nVòng đời theo phạm vi\r\nThiết kế 2024-10-18 · Bàn giao 2025-11-21 · Vận hành 2026-01-12\r\n\r\nNhật ký cấu kiện\r\n2026-08-12 · Kiểm tra theo kế hoạch\r\n\r\nHư hỏng và bảo trì\r\nChưa có bản ghi trong phạm vi hồ sơ.\r\n"
+      },
+      {
+        "id": "YTHL-D00-GEN-00-RTE-000001",
+        "text": "Tuyến Yên Tử – Hạ Long Xanh\r\nYTHL-D00-GEN-00-RTE-000001\r\nĐoạn D00 · Hệ GEN · Cấp Route\r\nCấp cha —\r\nMẫu đào tạo GEN/Route|YenTuHaLongXanh|D00\r\n\r\nKích thước bao mô hình\r\nChưa có bản ghi trong phạm vi hồ sơ.\r\n\r\nThông số và quan sát\r\nChưa có bản ghi trong phạm vi hồ sơ.\r\n\r\nVòng đời theo phạm vi\r\nThiết kế 2024-10-18 · Bàn giao 2025-11-21 · Vận hành 2026-01-12\r\n\r\nNhật ký cấu kiện\r\n2025-11-21 · Bàn giao phạm vi đã nghiệm thu\r\n\r\nHư hỏng và bảo trì\r\nChưa có bản ghi trong phạm vi hồ sơ.\r\n"
+      }
+    ]
+  }
+}

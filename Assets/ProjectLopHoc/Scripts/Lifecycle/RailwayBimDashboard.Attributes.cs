@@ -206,14 +206,15 @@ public sealed partial class RailwayBimDashboard
         return matches[0];
     }
 
-    RectTransform OpenAttributeDialog(string heading)
+    RectTransform OpenAttributeDialog(string heading, bool keepVisibleAcrossTabs = false)
     {
         CloseAttributeDialog();
-        var parent = fieldsContent.GetComponentInParent<ScrollRect>(true).transform.parent;
-        attributeDialog = RailwayBimExplorer.Rect("BimAttributeDialog", parent);
+        var parent = informationCanvas!=null?informationCanvas:fieldsContent.GetComponentInParent<ScrollRect>(true).transform.parent;
+        attributeDialog = RailwayBimExplorer.Rect("BimAttributeDialog", keepVisibleAcrossTabs && explorer != null ? parent.parent : parent);
         attributeDialogContext = EditingContext;
         attributeDialog.SetAsLastSibling();
         Place(attributeDialog, .025f, .09f, .975f, .86f);
+        if(informationCanvas!=null)Place(attributeDialog,0,0,1,1);
         attributeDialog.gameObject.AddComponent<Image>().color = new Color32(19, 35, 54, 255);
         DialogText(attributeDialog, heading, .86f, .99f, 26);
         return attributeDialog;
@@ -221,8 +222,16 @@ public sealed partial class RailwayBimDashboard
 
     void CloseAttributeDialog()
     {
+        if(trainingMediaTexture!=null)Destroy(trainingMediaTexture);
+        trainingMediaTexture=null;
+        informationBody = null;
+        RestoreInformationCamera();
         if (attributeDialog != null)
         {
+            var eventSystem=UnityEngine.EventSystems.EventSystem.current;
+            var selected=eventSystem!=null?eventSystem.currentSelectedGameObject:null;
+            if(selected!=null&&selected.transform.IsChildOf(attributeDialog))
+                eventSystem.SetSelectedGameObject(null);
             attributeDialog.gameObject.SetActive(false);
             Destroy(attributeDialog.gameObject);
         }
@@ -238,6 +247,12 @@ public sealed partial class RailwayBimDashboard
         input.gameObject.SetActive(true);
         input.text = "";
         if (input.placeholder is TMP_Text placeholder) placeholder.text = prompt;
+        if (informationBody != null && panel == informationBody)
+        {
+            if (input.targetGraphic != null) input.targetGraphic.color = InformationSurface;
+            input.textComponent.color = InformationInk;
+            if (input.placeholder != null) input.placeholder.color = InformationMuted;
+        }
         return input;
     }
 
@@ -246,6 +261,7 @@ public sealed partial class RailwayBimDashboard
         var text = RailwayBimExplorer.Text("Nội dung", panel, itemTemplate, size);
         Place(text.rectTransform, .04f, y, .96f, top);
         text.text = value;
+        if (informationBody != null && panel == informationBody) text.color = InformationInk;
         return text;
     }
 
@@ -266,6 +282,7 @@ public sealed partial class RailwayBimDashboard
         button.onClick = new Button.ButtonClickedEvent();
         button.onClick.AddListener(() => Run(action));
         SetAttributeButton(button, caption);
+        if (informationBody != null && panel == informationBody) StyleInformationButton(button, false);
         return button;
     }
 

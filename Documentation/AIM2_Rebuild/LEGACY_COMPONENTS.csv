@@ -1,0 +1,6 @@
+Item,Disposition,Reason
+SQLite legacy BIM,KEEP_FOR_ROLLBACK,Active Viewer vẫn có đường đọc
+Unified definitions và giá trị mẫu,EXCLUDE_FROM_NEW_SEED,Nguồn nghiệp vụ AIM 2.0 được xây dựng lại
+Unified registry bindings aliases,REUSE,Bảo toàn identity liên kết model
+Pilot CDE Python,KEEP_OUTSIDE_RUNTIME,Chưa nối xác thực và kiến trúc SQLite Unity
+Classroom SQLite,OUT_OF_SCOPE,Chứa nghiệp vụ tài khoản và lớp học

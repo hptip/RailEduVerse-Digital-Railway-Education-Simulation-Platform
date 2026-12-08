@@ -5,6 +5,8 @@ using UnityEngine.InputSystem;
 
 public sealed class RailwayBimCamera:MonoBehaviour
 {
+    internal bool UseExplorerLayout { get; set; }
+    internal bool ExplorerControls => UseExplorerLayout || UttWebPresentation.Active;
     public event System.Action ViewRequested;
     [Header("Orbit zoom")]
     [SerializeField, Min(.01f)] float zoomSensitivity = .18f;
@@ -97,9 +99,9 @@ public sealed class RailwayBimCamera:MonoBehaviour
             }
         }
         var camera = GetComponent<Camera>();
-        float aspect = UttWebPresentation.Active ? camera.pixelWidth / (float)Mathf.Max(1, camera.pixelHeight) : camera.aspect;
+        float aspect = ExplorerControls ? camera.pixelWidth / (float)Mathf.Max(1, camera.pixelHeight) : camera.aspect;
         float width = frame == BridgeFrame.Zone ? .74f : frame == BridgeFrame.Structure ? .9f : .82f;
-        if (!UttWebPresentation.Active) width *= .62f;
+        if (!ExplorerControls) width *= .62f;
         float distance = FitDistance(projected, Quaternion.identity, camera.fieldOfView, aspect, width, .83f);
         mode = 0;
         FocusBounds = world;
@@ -134,7 +136,7 @@ public sealed class RailwayBimCamera:MonoBehaviour
         current.min=newMode==0?.6f:newMode==1?.4f:detailMinimumDistance;current.max=newMode==0?1600:newMode==1?180:30;
         var camera=GetComponent<Camera>();
         if (xrPresentation) camera.nearClipPlane = .01f;
-        bool fullView = xrPresentation || UttWebPresentation.Active;
+        bool fullView = xrPresentation || ExplorerControls;
         current.distance=Mathf.Clamp(FitDistance(bounds,Quaternion.Euler(current.pitch,current.yaw,0),camera.fieldOfView,camera.aspect,fullView?1:.40f,fullView?1:.72f)*focusDistanceMultiplier,current.min,current.max);
         if (!initialized || Vector3.Distance(smoothCenter, bounds.center) > Mathf.Max(60, bounds.size.magnitude * 1.5f))
         {
@@ -202,7 +204,7 @@ public sealed class RailwayBimCamera:MonoBehaviour
     void Update()
     {
         if(xrPresentation||Typing()||SceneQuickMenu.IsOpen)return;var mouse=Mouse.current;
-        if(!UttWebPresentation.Active&&mouse!=null)
+        if(!ExplorerControls&&mouse!=null)
         {
             bool overView = GetComponent<Camera>().pixelRect.Contains(mouse.position.ReadValue()) &&
                 (EventSystem.current == null || !EventSystem.current.IsPointerOverGameObject());

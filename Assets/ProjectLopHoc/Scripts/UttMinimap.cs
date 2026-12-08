@@ -304,13 +304,15 @@ public sealed class UttMinimap : MonoBehaviour
         var kb = Keyboard.current;
         if (kb == null || IsTyping() || SceneQuickMenu.IsOpen) return;
 
+        // Bài thực hành bảo trì đang mở bảng của nó (nhiệm vụ, sổ tay, ra đề…): không mở chồng bản đồ lên.
+        bool practiceUi = RailPracticeManager.UiOpen;
         if (kb.mKey.wasPressedThisFrame && !UttProfilePanel.IsOpen)
         {
-            if (WorldMapOpen) CloseWorldMap(); else OpenWorldMap();
+            if (WorldMapOpen) CloseWorldMap(); else if (!practiceUi) OpenWorldMap();
         }
         else if (WorldMapOpen && kb.escapeKey.wasPressedThisFrame) CloseWorldMap();
 
-        if (UttProfilePanel.IsOpen || WorldMapOpen) return;
+        if (UttProfilePanel.IsOpen || WorldMapOpen || practiceUi) return;
 
         if (kb.equalsKey.wasPressedThisFrame || kb.numpadPlusKey.wasPressedThisFrame) Zoom(-1f);
         if (kb.minusKey.wasPressedThisFrame || kb.numpadMinusKey.wasPressedThisFrame) Zoom(1f);

@@ -1,0 +1,33 @@
+﻿ID,Test,Status,Platform,Evidence
+RV01,Giới hạn hao mòn tuyệt đối,PASS,Python,RV01_04.txt
+RV02,Nhập lịch sử giữ giá trị mới,PASS,Python,RV01_04.txt
+RV03,Ngày giao việc sau hiện trạng,PASS,Python,RV01_04.txt
+RV04,Ngày CDE sai ISO,PASS,Python,RV01_04.txt
+RV05,Xuất từ v4 nguyên trạng,PASS,Python,V4_TEST_RUN.txt
+RV06,Xuất/nhập chọn một thay đổi rồi hoàn tác,PASS,Unity Play Mode,UNITY_ROUNDTRIP.json
+RV07,Bảo vệ projection,PASS,Python,V4_TEST_RUN.txt
+RV08,Nhiều phương pháp cho cùng tài sản,PASS,Python,V4_TEST_RUN.txt
+RV09,Sửa/hủy phép đo và tính lại,PASS,Python,V4_TEST_RUN.txt
+RV10,Không ghi đè revision,PASS,Python,V4_TEST_RUN.txt
+RV11,Từ chối vai trò sai,PASS,Python,V4_TEST_RUN.txt
+RV12,Nạp đúng v4 trên WebGL,BLOCKED,WebGL,WEB_TEST_REPORT.md
+RV13,Lưu và reload cùng origin,NOT TESTED,WebGL,WEB_TEST_REPORT.md
+RV14,Cài lại candidate giữ dữ liệu,NOT TESTED,Player,BACKUP_RESTORE_GUIDE.md
+RV15,Xuất danh mục 49.208 dòng,PASS,Unity Play Mode,UNITY_FULL_WORKBOOK.json
+RV16,Cây và model đọc cùng hồ sơ,NOT TESTED,Unity/Player,UNITY_TEST_REPORT.md
+S01_rail_delivery,S01_rail_delivery,PASS,Python v4,V4_TEST_RUN.txt
+S02_rail_inspection_to_work,S02_rail_inspection_to_work,PASS,Python v4,V4_TEST_RUN.txt
+S03_bridge,S03_bridge,PASS,Python v4,V4_TEST_RUN.txt
+S04_tunnel,S04_tunnel,PASS,Python v4,V4_TEST_RUN.txt
+S05_overhead,S05_overhead,PASS,Python v4,V4_TEST_RUN.txt
+S06_subgrade,S06_subgrade,PASS,Python v4,V4_TEST_RUN.txt
+S07_station_facilities,S07_station_facilities,PASS,Python v4,V4_TEST_RUN.txt
+S08_replacement_preserves_binding,S08_replacement_preserves_binding,PASS,Python v4,V4_TEST_RUN.txt
+S09_cost_no_duplicates,S09_cost_no_duplicates,PASS,Python v4,V4_TEST_RUN.txt
+S10_cde_history,S10_cde_history,PASS,Python v4,V4_TEST_RUN.txt
+S11_wrong_permissions_and_state,S11_wrong_permissions_and_state,PASS,Python v4,V4_TEST_RUN.txt
+S12_conflict_and_rollback,S12_conflict_and_rollback,PASS,Python v4,V4_TEST_RUN.txt
+S13_regeneration,S13_regeneration,PASS,Python v4,V4_TEST_RUN.txt
+S14_backup_restore,S14_backup_restore,PASS,Python v4,V4_TEST_RUN.txt
+S15_typed_states,S15_typed_states,PASS,Python v4,V4_TEST_RUN.txt
+S16_provenance,S16_provenance,PASS,Python v4,V4_TEST_RUN.txt

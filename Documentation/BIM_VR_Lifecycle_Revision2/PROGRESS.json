@@ -1,0 +1,20 @@
+{
+  "tested": [
+    "SQLite registry integrity",
+    "cross-section common fields",
+    "portable media and metadata",
+    "practice retries and persistence",
+    "Unity selection and album",
+    "Unity Excel preview"
+  ],
+  "representatives": 106,
+  "pending": [
+    "BIM specialist review",
+    "immersive ray and locomotion",
+    "Quest and WebGL player verification",
+    "external survey integration"
+  ],
+  "remapped_assets": 6561,
+  "lifecycle_records": 738,
+  "status": "CANDIDATE"
+}

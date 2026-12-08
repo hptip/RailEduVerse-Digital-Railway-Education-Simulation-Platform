@@ -1,0 +1,5 @@
+Error: Pipeline server returned 400 Bad Request: Runtime Error. SQLiteException: Could not open database file: F:\GITHUB\UTTVR\Backups\AIM2_Local\AIM2_IdentityShadow_v1.sqlite (CannotOpen)
+  at SQLite.SQLiteConnection..ctor (SQLite.SQLiteConnectionString connectionString) [0x00170] in .\Library\PackageCache\com.gilzoide.sqlite-net@08248bd5884d\Runtime\sqlite-net\SQLite.cs:434  
+  at SQLite.SQLiteConnection..ctor (System.String databasePath, SQLite.SQLiteOpenFlags openFlags, System.Boolean storeDateTimeAsTicks) [0x00000] in .\Library\PackageCache\com.gilzoide.sqlite-net@08248bd5884d\Runtime\sqlite-net\SQLite.cs:372  
+  at Script+<<Initialize>>d__0.MoveNext () [0x00026] in eval.cs:5  
+  at Unity.Pipeline.Compilation.EvalCodeCompiler.Run (Unity.Pipeline.Compilation.CompilationResult compilation, System.Boolean dryRun, System.Diagnostics.Stopwatch stopwatch, Unity.Pipeline.Telemetry.EvalAnalyticsDetails details) [0x00117] in .\Library\PackageCache\com.unity.pipeline@303cb578aa66\Runtime\Compilation\EvalCodeCompiler.cs:129 

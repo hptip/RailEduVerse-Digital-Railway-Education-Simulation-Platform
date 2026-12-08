@@ -1,0 +1,6 @@
+Scope,Status,KnownEvidence,OutstandingCheck
+Ray ngoài Z021,UNVERIFIED,Microchunk runtime có hình học,Chưa có mapping từng occurrence vật lý
+OCL ngoài catalog,UNVERIFIED,Scene tuyến có visual batch,Chưa có binding chi tiết theo cột hoặc nhịp
+Đường giao thông phụ trợ,UNVERIFIED,Đã có hồ sơ cấp hệ,Chưa có phạm vi từng tài sản vật lý
+Chi tiết nội bộ hai ga,UNVERIFIED,Đã xác minh hai root cấp công trình,Mesh gộp chưa có danh mục chi tiết
+Đối tượng runtime ngoài registry,UNVERIFIED,Activation và pooling có thể tạo lại đối tượng,Chưa kiểm hết ownership và khả năng chọn độc lập

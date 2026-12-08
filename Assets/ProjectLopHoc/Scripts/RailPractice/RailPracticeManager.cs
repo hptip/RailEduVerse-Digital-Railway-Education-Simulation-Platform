@@ -8,7 +8,13 @@ using UnityEngine.InputSystem;
 #endif
 
 /// <summary>
-/// Thực hành bảo trì đường ray (scene ThucHanhBaoTri) – 2 giai đoạn, mỗi giai đoạn 2 chế độ (bảng chọn: phím M):
+/// Điều khiển (gọn để gán được cho tay cầm VR Meta Quest):
+///   Chuột trái  = chọn: kiểm tra chi tiết, hỏi đốc công, bấm bảng nhiệm vụ, bấm nút   (VR: cò tay phải)
+///   N           = mở / đóng bảng nhiệm vụ – mọi việc khác (chọn bài, nộp, sổ tay, dịch chuyển…) nằm trong đó (VR: X)
+///   Esc         = đóng bảng đang mở / quay lại                                         (VR: B)
+///   Enter       = nút chính của bảng đang mở (nút màu cam)                             (VR: A)
+///   Phím số 1–9 chỉ là phím tắt cho các nút đang hiện, không bắt buộc.
+/// Thực hành bảo trì đường ray (scene ThucHanhBaoTri) – 2 giai đoạn, mỗi giai đoạn 2 chế độ:
 ///  1. Khảo sát – Hướng dẫn: đủ 8 loại lỗi theo lộ trình cố định, mũi tên chỉ chỗ, giải thích từng bước.
 ///  2. Khảo sát – Ngẫu nhiên: số lỗi, loại, đường, vị trí khác nhau mỗi lần; nộp bài → phiếu báo cáo.
 ///  3. Bảo trì – Hướng dẫn: sửa 8 lỗi mẫu, hướng dẫn biện pháp / dụng cụ từng loại.
@@ -22,7 +28,7 @@ using UnityEngine.InputSystem;
 ///  - Ra gần mép khu vực thi công thì có cảnh báo; tường vô hình chặn không cho ra ngoài.
 /// Số liệu hình học (đường tim, lý trình, vị trí ray) do công cụ Editor dựng scene ghi vào.
 /// </summary>
-public sealed class RailPracticeManager : MonoBehaviour
+public sealed partial class RailPracticeManager : MonoBehaviour
 {
     public enum Kind { Clip, Bolt, Pad, Rail }
     public enum Defect { MissingClip, LooseClip, MissingBolt, LooseBolt, PadShifted, RailCrack, RailSpalling, Obstacle }
@@ -46,7 +52,7 @@ public sealed class RailPracticeManager : MonoBehaviour
     {
         "Tại cụm liên kết <b>không thấy kẹp lò xo SKL</b> ôm lên đế ray – chỉ còn bản đỡ và bu lông. Ray mất lực giữ, dễ bị xô ngang/dọc khi tàu chạy qua.",
         "Kẹp SKL <b>bị xoay lệch và nhô lên</b> khỏi đế ray, hai càng kẹp không ép đều. Lực giữ ray giảm, kẹp có thể bật ra.",
-        "Lỗ bắt vít đường <b>trống, không có bu lông</b>. Kẹp không được siết xuống nên không giữ được ray.",
+        "Lỗ bắt vít đường <b>trống, không có bu lông (vít đường)</b>. Kẹp không được siết xuống nên không giữ được ray.",
         "Đầu bu lông <b>nhô cao và nghiêng</b> so với các bu lông bên cạnh. Kẹp bị nới, ray rung và mòn phụ kiện.",
         "Tấm đệm cao su dưới đế ray <b>bị xô lệch, lộ mép</b> ra ngoài. Ray tựa không đều, gây va đập và hỏng khối đỡ.",
         "Vết <b>nứt ngang trên mặt lăn</b> kéo xuống má ray. Nguy cơ gãy ray – lỗi nguy hiểm nhất, phải báo khẩn cấp.",
@@ -63,7 +69,7 @@ public sealed class RailPracticeManager : MonoBehaviour
         new[] { "bu lông nhô cao 3–4 cm", "bu lông lỏng nhẹ, nhô ~1,5 cm (khó thấy)", "bu lông lỏng và nghiêng mạnh" },
         new[] { "đệm xô ngang ra ngoài", "đệm xô dọc theo tuyến", "đệm xoay lệch, lộ mép 2 bên" },
         new[] { "nứt ngang mặt lăn xuống má ray", "nứt dọc thân ray", "nứt chéo đầu ray, có vệt gỉ chảy" },
-        new[] { "sứt mẻ mép trong đầu ray", "nhiều vết lõm, bong tróc nhỏ trên mặt lăn", "vết cháy bánh xe kéo dài trên mặt lăn" },
+        new[] { "sứt mẻ mép trong đầu ray", "nhiều vết lõm, bong tróc nhỏ trên mặt lăn", "vết cháy do bánh xe trượt, kéo dài trên mặt lăn" },
         new[] { "thanh gỗ vắt ngang ray", "hòn đá trên mặt ray", "thanh thép nằm ngang qua 2 ray", "cành cây đổ lên đường" },
     };
 
@@ -75,9 +81,9 @@ public sealed class RailPracticeManager : MonoBehaviour
     };
     static readonly string[] RepairSteps =
     {
-        "Làm sạch bản đỡ → đặt kẹp SKL mới vào rãnh → dùng dụng cụ lắp kẹp đẩy kẹp vào vị trí → kiểm tra hai càng kẹp ép đều lên đế ray.",
-        "Nới bu lông, tháo kẹp kiểm tra biến dạng → lắp lại đúng tư thế (thay nếu cong vênh) → siết bu lông đến mô-men quy định.",
-        "Làm sạch lỗ vít → lắp bu lông mới kèm vòng đệm → siết bằng cờ lê lực đúng mô-men → đánh dấu sơn kiểm tra.",
+        "Làm sạch bản đệm góc và lỗ vít → đặt kẹp SKL mới lên bản đệm góc → bắt vít đường qua kẹp → siết bằng cờ lê lực tới khi nhánh giữa kẹp áp sát đế ray (đúng mô-men quy định) → kiểm tra hai nhánh kẹp ép đều.",
+        "Nới vít đường, tháo kẹp kiểm tra nứt, biến dạng (thay kẹp mới nếu hỏng) → đặt lại đúng vị trí trên bản đệm góc → siết vít đến mô-men quy định → đánh dấu sơn.",
+        "Kiểm tra chốt nhựa trong lỗ vít còn tốt (hỏng thì thay) → làm sạch lỗ → lắp vít đường (bu lông) mới → siết bằng cờ lê lực đúng mô-men → đánh dấu sơn.",
         "Dùng cờ lê lực siết bu lông đến mô-men quy định → kiểm tra kẹp đã ép sát → đánh dấu sơn để lần sau phát hiện bu lông bị nới.",
         "Nới kẹp hai bên → nâng nhẹ ray bằng kích → đẩy tấm đệm về đúng vị trí dưới đế ray → hạ ray, lắp và siết lại kẹp.",
         "Báo hạn chế tốc độ ngay → lắp kẹp ray khẩn cấp (thanh nối tạm) ôm qua vết nứt → sau đó cắt bỏ đoạn nứt, hàn thay đoạn ray mới.",
@@ -179,7 +185,7 @@ public sealed class RailPracticeManager : MonoBehaviour
 
     public static RailPracticeManager Instance { get; private set; }
     /// <summary>Bảng chọn lỗi / hướng dẫn / kết quả đang mở (các phím khác nên tạm bỏ qua).</summary>
-    public static bool UiOpen => Instance != null && (Instance._pickOpen || Instance._guideOpen || Instance._menuOpen || Instance._resultPanel != null && Instance._resultPanel.activeSelf);
+    public static bool UiOpen => Instance != null && (Instance._pickOpen || Instance._guideOpen || Instance._menuOpen || Instance._resultPanel != null && Instance._resultPanel.activeSelf || Instance.ExtraUiOpen);
 
     void Awake()
     {
@@ -214,6 +220,7 @@ public sealed class RailPracticeManager : MonoBehaviour
     void Start()
     {
         BuildUi();
+        BuildExtras();
         _arrow = MakeArrow();
         _arrow.SetActive(false);
         ShowMenu(true);
@@ -341,6 +348,8 @@ public sealed class RailPracticeManager : MonoBehaviour
             float railLat = LateralOf(c, out _) - TrackOff(m.track);
             Vector3 outward = _right * Mathf.Sign(railLat == 0f ? 1f : railLat);
             Vector3 along = TangentAt(sc);
+            var rb0 = rec.target.GetComponentInChildren<Renderer>(true);
+            Bounds bb = rb0 != null && rb0.enabled && rec.target.gameObject.activeInHierarchy ? rb0.bounds : new Bounds(c, Vector3.one * 0.06f);
             switch (type)
             {
                 case Defect.MissingClip:
@@ -367,34 +376,41 @@ public sealed class RailPracticeManager : MonoBehaviour
                         }
                     }
                     rec.target.gameObject.SetActive(false);
+                    AddMissingCue(rec, type, bb, along);
+                    foreach (var e in rec.extras) AddMissingCue(rec, type, new Bounds(Center(e.t), bb.size), along);
                     break;
                 }
                 case Defect.LooseClip:
                     if (v == 0)
                     {
-                        rec.target.RotateAround(c, Vector3.up, Random.value < 0.5f ? 24f : -24f);
-                        rec.target.position += Vector3.up * 0.014f;
+                        rec.target.RotateAround(c, Vector3.up, Random.value < 0.5f ? 48f : -48f);
+                        rec.target.position += Vector3.up * 0.045f;
                     }
                     else if (v == 1)
                     {
-                        rec.target.position += outward * 0.045f + Vector3.up * 0.006f;
-                        rec.target.RotateAround(c, Vector3.up, Random.value < 0.5f ? 8f : -8f);
+                        rec.target.position += outward * 0.11f + Vector3.up * 0.02f;
+                        rec.target.RotateAround(c, Vector3.up, Random.value < 0.5f ? 14f : -14f);
                     }
                     else
                     {
-                        rec.target.RotateAround(c, along, (Random.value < 0.5f ? 1f : -1f) * 22f);
-                        rec.target.position += Vector3.up * 0.02f;
+                        rec.target.RotateAround(c, along, (Random.value < 0.5f ? 1f : -1f) * 40f);
+                        rec.target.position += Vector3.up * 0.05f;
                     }
                     break;
                 case Defect.LooseBolt:
-                    if (v == 0) { rec.target.RotateAround(c, _right, 10f); rec.target.position += Vector3.up * 0.035f; }
-                    else if (v == 1) { rec.target.RotateAround(c, Vector3.up, 30f); rec.target.position += Vector3.up * 0.015f; }
-                    else { rec.target.RotateAround(c, Random.value < 0.5f ? _right : along, 24f); rec.target.position += Vector3.up * 0.03f; }
+                    float lift = v == 0 ? 0.075f : v == 1 ? 0.045f : 0.065f;
+                    if (v == 0) rec.target.RotateAround(c, _right, 12f);
+                    else if (v == 1) rec.target.RotateAround(c, Vector3.up, 30f);
+                    else rec.target.RotateAround(c, Random.value < 0.5f ? _right : along, 28f);
+                    rec.target.position += Vector3.up * lift;
+                    // thân bu lông sáng lộ ra dưới đầu bu lông: nhìn rõ là bị nới
+                    rec.spawned.Add(Shape(PrimitiveType.Cylinder, "Thân bu lông lộ ra", new Vector3(c.x, bb.min.y + lift * 0.5f, c.z), Quaternion.identity,
+                        new Vector3(0.032f, lift * 0.5f + 0.004f, 0.032f), TintMat(new Color(0.85f, 0.85f, 0.88f), 0.85f)));
                     break;
                 case Defect.PadShifted:
-                    if (v == 0) { rec.target.position += _right * side * 0.07f; rec.target.RotateAround(c, Vector3.up, 7f); }
-                    else if (v == 1) rec.target.position += along * (Random.value < 0.5f ? 0.08f : -0.08f);
-                    else rec.target.RotateAround(c, Vector3.up, Random.value < 0.5f ? 18f : -18f);
+                    if (v == 0) { rec.target.position += _right * side * 0.17f; rec.target.RotateAround(c, Vector3.up, 10f); }
+                    else if (v == 1) rec.target.position += along * (Random.value < 0.5f ? 0.18f : -0.18f);
+                    else rec.target.RotateAround(c, Vector3.up, Random.value < 0.5f ? 34f : -34f);
                     break;
             }
         }
@@ -413,35 +429,35 @@ public sealed class RailPracticeManager : MonoBehaviour
                 case Defect.RailCrack:
                     if (v == 0)
                     {
-                        rec.spawned.Add(Piece("Vết nứt (mặt ray)", top + Vector3.up * 0.0015f, rot, new Vector3(0.074f, 0.003f, 0.004f), crackMaterial));
-                        rec.spawned.Add(Piece("Vết nứt (má ray)", top + sideV * 0.035f - Vector3.up * 0.022f, rot, new Vector3(0.003f, 0.045f, 0.004f), crackMaterial));
+                        rec.spawned.Add(Piece("Vết nứt (mặt ray)", top + Vector3.up * 0.0015f, rot, new Vector3(0.078f, 0.004f, 0.008f), crackMaterial));
+                        rec.spawned.Add(Piece("Vết nứt (má ray)", top + sideV * 0.035f - Vector3.up * 0.022f, rot, new Vector3(0.005f, 0.06f, 0.008f), crackMaterial));
                     }
                     else if (v == 1)
                     {
-                        rec.spawned.Add(Piece("Vết nứt dọc thân ray", top + sideV * 0.0085f - Vector3.up * 0.075f, rot, new Vector3(0.002f, 0.005f, 0.16f), crackMaterial));
+                        rec.spawned.Add(Piece("Vết nứt dọc thân ray", top + sideV * 0.0085f - Vector3.up * 0.075f, rot, new Vector3(0.004f, 0.008f, 0.24f), crackMaterial));
                         rec.spawned.Add(Piece("Vết nứt dọc thân ray (nhánh)", top + sideV * 0.0085f - Vector3.up * 0.068f + rot * Vector3.forward * 0.09f,
-                            rot * Quaternion.Euler(28f, 0f, 0f), new Vector3(0.002f, 0.004f, 0.045f), crackMaterial));
+                            rot * Quaternion.Euler(28f, 0f, 0f), new Vector3(0.004f, 0.007f, 0.07f), crackMaterial));
                     }
                     else
                     {
-                        rec.spawned.Add(Piece("Vết nứt chéo (mặt ray)", top + Vector3.up * 0.0015f, rot * Quaternion.Euler(0f, 35f, 0f), new Vector3(0.08f, 0.003f, 0.004f), crackMaterial));
-                        rec.spawned.Add(Piece("Vệt gỉ chảy", top + sideV * 0.036f - Vector3.up * 0.03f, rot, new Vector3(0.003f, 0.055f, 0.014f), spallMaterial));
+                        rec.spawned.Add(Piece("Vết nứt chéo (mặt ray)", top + Vector3.up * 0.0015f, rot * Quaternion.Euler(0f, 35f, 0f), new Vector3(0.09f, 0.004f, 0.008f), crackMaterial));
+                        rec.spawned.Add(Piece("Vệt gỉ chảy", top + sideV * 0.036f - Vector3.up * 0.03f, rot, new Vector3(0.004f, 0.07f, 0.03f), spallMaterial));
                     }
                     break;
                 case Defect.RailSpalling:
                     if (v == 0)
                     {
                         rec.spawned.Add(Piece("Sứt mẻ đầu ray", top + sideV * 0.022f + Vector3.up * 0.001f,
-                            rot * Quaternion.Euler(0f, 18f, 0f), new Vector3(0.03f, 0.004f, 0.06f), spallMaterial));
+                            rot * Quaternion.Euler(0f, 18f, 0f), new Vector3(0.045f, 0.008f, 0.1f), spallMaterial));
                         rec.spawned.Add(Piece("Sứt mẻ đầu ray (cạnh)", top + sideV * 0.034f - Vector3.up * 0.008f,
-                            rot, new Vector3(0.004f, 0.016f, 0.05f), spallMaterial));
+                            rot, new Vector3(0.006f, 0.024f, 0.08f), spallMaterial));
                     }
                     else if (v == 1)
                     {
                         int n = Random.Range(4, 7);
                         for (int q = 0; q < n; q++)
                             rec.spawned.Add(Piece("Vết lõm / bong tróc", top + Vector3.up * 0.0012f + rot * new Vector3(Random.Range(-0.015f, 0.015f), 0f, Random.Range(-0.22f, 0.22f)),
-                                rot * Quaternion.Euler(0f, Random.Range(0f, 90f), 0f), new Vector3(Random.Range(0.012f, 0.024f), 0.003f, Random.Range(0.014f, 0.03f)), q % 2 == 0 ? spallMaterial : crackMaterial));
+                                rot * Quaternion.Euler(0f, Random.Range(0f, 90f), 0f), new Vector3(Random.Range(0.02f, 0.034f), 0.004f, Random.Range(0.024f, 0.045f)), q % 2 == 0 ? spallMaterial : crackMaterial));
                     }
                     else
                     {
@@ -483,6 +499,29 @@ public sealed class RailPracticeManager : MonoBehaviour
             }
         }
         _defects.Add(rec);
+    }
+
+    /// <summary>
+    /// Chi tiết bị mất thì chỗ trống phải thấy được bằng mắt từ 3–5 m (cả Web và VR):
+    /// mất kẹp để lại vệt gỉ hình kẹp trên bản đệm; mất bu lông để lại lỗ vít đen có viền gỉ.
+    /// </summary>
+    void AddMissingCue(DefectRec rec, Defect type, Bounds bb, Vector3 along)
+    {
+        Vector3 c = bb.center;
+        float y = bb.min.y;
+        if (Physics.Raycast(c + Vector3.up * 0.25f, Vector3.down, out var hit, 0.6f, ~0, QueryTriggerInteraction.Ignore)) y = hit.point.y;
+        Quaternion rot = Quaternion.LookRotation(along, Vector3.up);
+        var rust = TintMat(new Color(0.62f, 0.27f, 0.07f), 0f);
+        if (type == Defect.MissingClip)
+        {
+            rec.spawned.Add(Shape(PrimitiveType.Cube, "Vệt gỉ chỗ mất kẹp", new Vector3(c.x, y + 0.003f, c.z), rot, new Vector3(0.16f, 0.004f, 0.2f), rust));
+            rec.spawned.Add(Shape(PrimitiveType.Cylinder, "Lỗ vít trống", new Vector3(c.x, y + 0.006f, c.z), Quaternion.identity, new Vector3(0.05f, 0.003f, 0.05f), TintMat(new Color(0.04f, 0.04f, 0.05f), 0f)));
+        }
+        else
+        {
+            rec.spawned.Add(Shape(PrimitiveType.Cylinder, "Viền gỉ lỗ vít", new Vector3(c.x, y + 0.003f, c.z), Quaternion.identity, new Vector3(0.12f, 0.003f, 0.12f), rust));
+            rec.spawned.Add(Shape(PrimitiveType.Cylinder, "Lỗ vít trống", new Vector3(c.x, y + 0.006f, c.z), Quaternion.identity, new Vector3(0.065f, 0.003f, 0.065f), TintMat(new Color(0.03f, 0.03f, 0.035f), 0f)));
+        }
     }
 
     readonly Dictionary<Color, Material> _tints = new Dictionary<Color, Material>();
@@ -646,6 +685,7 @@ public sealed class RailPracticeManager : MonoBehaviour
         UpdateCoverage();
         UpdateProgress();
         if (_toastBox != null && _toastBox.activeSelf && Time.unscaledTime > _toastUntil) _toastBox.SetActive(false);
+        UpdateExtras();
 
         if (BlockedByOtherUi()) return;
 
@@ -653,25 +693,35 @@ public sealed class RailPracticeManager : MonoBehaviour
         var kb = Keyboard.current;
         var mouse = Mouse.current;
         if (kb == null) return;
+        if (HandleExtraKeys(kb)) return;
 
+        bool enter = kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame;
+        bool esc = kb.escapeKey.wasPressedThisFrame;
         if (_menuOpen)
         {
             int md = DigitPressed(kb);
             if (md >= 1 && md <= 4) { StartMode(md); return; }
-            if ((kb.escapeKey.wasPressedThisFrame || kb.mKey.wasPressedThisFrame) && _defects.Count > 0) ShowMenu(false);
+            if (md >= 5 && MenuExtra(md)) return;
+            if (enter) { BoardPrimary(); return; }
+            if (esc || kb.nKey.wasPressedThisFrame) ShowMenu(false);
             return;
         }
-        if (kb.mKey.wasPressedThisFrame) { ShowMenu(true); return; }
-        if (kb.iKey.wasPressedThisFrame) { ShowGuide(!_guideOpen); return; }
+        if (kb.nKey.wasPressedThisFrame) { ShowMenu(true); return; }
         if (_guideOpen)
         {
-            if (kb.escapeKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame) ShowGuide(false);
+            if (esc || enter) ShowGuide(false);
+            return;
+        }
+        if (_resultPanel != null && _resultPanel.activeSelf)
+        {
+            if (enter) { ResultPrimary(); return; }
+            if (esc) _resultPanel.SetActive(false);
             return;
         }
 
         if (_pickOpen)
         {
-            if (kb.escapeKey.wasPressedThisFrame) { ClosePick(); return; }
+            if (esc) { ClosePick(); return; }
             int d = DigitPressed(kb);
             if (_phase == Phase.Survey)
             {
@@ -683,16 +733,7 @@ public sealed class RailPracticeManager : MonoBehaviour
             return;
         }
 
-        if (kb.kKey.wasPressedThisFrame) { if (_phase == Phase.Survey) Submit(); else FinishRepair(); return; }
-        if (kb.rKey.wasPressedThisFrame)
-        {
-            if (_phase == Phase.Survey && _mode == Mode.Random) { StartMode(2); Toast("Lượt mới: số lỗi, loại lỗi và vị trí đã thay đổi."); }
-            else if (_mode == Mode.Tutorial) { StartMode(_phase == Phase.Survey ? 1 : 3); Toast("Làm lại phần hướng dẫn từ đầu."); }
-            return;
-        }
-
-        bool locked = _phase == Phase.Survey ? _submitted : _repairDone;
-        if (mouse != null && mouse.leftButton.wasPressedThisFrame && !locked)
+        if (mouse != null && mouse.leftButton.wasPressedThisFrame && !_toolBusy)
         {
             if (Time.frameCount == UttWebView.LockClickFrame) return;
             if (UttWebView.MouseLookActive && Cursor.lockState != CursorLockMode.Locked) return; // cú click đầu để khóa chuột
@@ -720,7 +761,7 @@ public sealed class RailPracticeManager : MonoBehaviour
 
     static bool BlockedByOtherUi()
     {
-        return UttChat.IsTyping || UttProfilePanel.IsOpen || SceneQuickMenu.IsOpen;
+        return UttChat.IsTyping || UttProfilePanel.IsOpen || SceneQuickMenu.IsOpen || UttMinimap.WorldMapOpen;
     }
 
     void FindPlayer()
@@ -758,6 +799,13 @@ public sealed class RailPracticeManager : MonoBehaviour
             hit = h; found = true; break;
         }
         if (!found) return;
+        if (TryPickExtras(hit, cam)) return;
+        if (_defects.Count == 0) { Toast("Chưa nhận bài: bấm <b>N</b> (hoặc bấm vào bảng nhiệm vụ) để chọn bài."); return; }
+        if (_phase == Phase.Survey ? _submitted : _repairDone)
+        {
+            Toast(_phase == Phase.Survey ? "Đã nộp phiếu. Bấm <b>N</b> để sang bảo trì hoặc làm lượt mới." : "Đã nghiệm thu. Bấm <b>N</b> để chọn bài khác.");
+            return;
+        }
 
         if ((hit.point - cam.transform.position).magnitude > pickDistance)
         {
@@ -765,7 +813,7 @@ public sealed class RailPracticeManager : MonoBehaviour
             return;
         }
 
-        if (!NearestPart(hit.point, out var part, out float dist) || dist > 0.32f)
+        if (!ResolvePart(hit.point, out var part))
         {
             Toast("Không xác định được chi tiết. Hãy nhìn thẳng vào ray, kẹp, bu lông hoặc đệm ray.");
             return;
@@ -774,6 +822,31 @@ public sealed class RailPracticeManager : MonoBehaviour
         _pickPart = part;
         _pickPoint = hit.point;
         OpenPick(part);
+    }
+
+    /// <summary>
+    /// Chi tiết ứng với điểm vừa bấm. Bấm vào chỗ có lỗi (kể cả chỗ chi tiết đã MẤT, chỉ còn vệt gỉ / lỗ vít trống,
+    /// hay chỗ kẹp bị xô lệch) thì nhận đúng chi tiết có lỗi đó, không bị bắt nhầm sang bu lông hay kẹp bên cạnh.
+    /// </summary>
+    bool ResolvePart(Vector3 p, out PartKey part)
+    {
+        DefectRec snap = null; float sd = float.MaxValue;
+        foreach (var d in _defects)
+        {
+            if (d.repaired) continue;
+            float r = d.part.kind == Kind.Rail ? (d.type == Defect.Obstacle ? 0.6f : 0.3f) : 0.2f;
+            float dist = (p - d.point).magnitude;
+            if (d.target != null) dist = Mathf.Min(dist, (p - Center(d.target)).magnitude);
+            foreach (var e in d.extras) if (e.t != null) dist = Mathf.Min(dist, (p - Center(e.t)).magnitude);
+            if (dist < r && dist < sd) { sd = dist; snap = d; }
+        }
+        if (snap != null)
+        {
+            part = snap.part;
+            if (snap.part.kind == Kind.Rail && NearestPart(p, out var rp, out _) && rp.kind == Kind.Rail) part = rp;
+            return true;
+        }
+        return NearestPart(p, out part, out float dd) && dd <= 0.32f;
     }
 
     bool NearestPart(Vector3 p, out PartKey best, out float bestDist)
@@ -864,12 +937,14 @@ public sealed class RailPracticeManager : MonoBehaviour
             {
                 ClosePick();
                 Toast("Chi tiết này không có lỗi. Hãy tới chỗ <color=#FFD77A>mũi tên vàng</color> chỉ.");
+                NpcReact("Chỗ đó bình thường. Đi theo mũi tên vàng nhé!");
                 return;
             }
             if (type != cur.type)
             {
                 ClosePick();
                 Toast($"Chưa đúng – đây không phải \"{DefectNames[(int)type]}\". Đọc lại dấu hiệu ở bảng bên trái.");
+                NpcReact("Nhìn kỹ lại dấu hiệu. Chưa chắc thì mở sổ tay (O).");
                 return;
             }
             RemoveMark(_pickPart);
@@ -928,7 +1003,7 @@ public sealed class RailPracticeManager : MonoBehaviour
     void Submit()
     {
         if (_mode == Mode.Tutorial) { Toast("Chế độ hướng dẫn: làm lần lượt theo bảng bên trái (không cần nộp bài)."); return; }
-        if (_submitted) { _resultPanel.SetActive(!_resultPanel.activeSelf); return; }
+        if (_submitted) { ShowResult(true); return; }
         _submitted = true;
         ClosePick();
 
@@ -985,10 +1060,10 @@ public sealed class RailPracticeManager : MonoBehaviour
             $"<size=46><b>{score:0}</b></size><size=22>/100 điểm</size>\n" +
             $"<color=#B8B8D8>Phát hiện đúng {right}/{_defects.Count} lỗi · {half} lỗi sai loại · thời gian {(int)secs / 60:00}:{(int)secs % 60:00}</color>\n\n" +
             lines +
-            "\n<color=#FFD77A>Phiếu báo cáo đã lưu. Nhấn <b>M</b> rồi <b>4</b> để chuyển sang <b>Bảo trì theo kết quả khảo sát</b>.</color>\n" +
-            "<color=#B8B8D8>Các chi tiết lỗi vẫn để nguyên trên đường.  <b>R</b>: lượt khảo sát mới  ·  <b>K</b>: ẩn/hiện bảng này</color>";
-        _resultPanel.SetActive(true);
+            "\n<color=#FFD77A>Phiếu báo cáo đã lưu. Các chi tiết lỗi vẫn để nguyên trên đường để sửa ở bước sau.</color>";
+        ShowResult(true);
         UpdateHud();
+        OnSurveySubmitted(score, right, wrong, secs);
     }
 
     // =====================================================================
@@ -998,16 +1073,9 @@ public sealed class RailPracticeManager : MonoBehaviour
     {
         _menuOpen = show;
         if (show) { ClosePick(); ShowGuide(false); if (_resultPanel != null) _resultPanel.SetActive(false); }
+        if (show) { RefreshMissionData(); if (_toastBox != null) _toastBox.SetActive(false); }
         if (_menuText != null)
-            _menuText.text =
-                "<size=32><b>Thực hành bảo trì đường ray</b></size>\n" +
-                "<color=#B8B8D8>Đoạn đường không đá ba lát, ray 49E1, liên kết đàn hồi kẹp SKL · 2 đường × " + $"{length:0}" + " m</color>\n\n" +
-                "<b>Giai đoạn 1 – Khảo sát:</b> đi tuần đường, phát hiện và ghi nhận lỗi.\n" +
-                "<b>Giai đoạn 2 – Bảo trì:</b> xử lý các lỗi theo phiếu báo cáo khảo sát.\n\n" +
-                (_haveReport
-                    ? "<color=#3DDC97>Đã có phiếu báo cáo từ lần khảo sát ngẫu nhiên vừa nộp – có thể vào chế độ 4.</color>"
-                    : "<color=#FFD77A>Chế độ 4 cần một lần Khảo sát ngẫu nhiên đã nộp bài (phím K).</color>") +
-                "\n\n<color=#B8B8D8>Chọn bằng phím 1–4 hoặc bấm nút.</color>";
+            _menuText.text = MissionBoardText();
         if (_menuPanel != null) _menuPanel.SetActive(show);
         if (_stepPanel != null && show) _stepPanel.SetActive(false);
     }
@@ -1016,14 +1084,16 @@ public sealed class RailPracticeManager : MonoBehaviour
     {
         if (n == 4 && !_haveReport)
         {
-            Toast("Chưa có phiếu báo cáo: hãy làm <b>Khảo sát ngẫu nhiên</b> và nộp bài (K) trước.");
+            Toast("Chưa có phiếu báo cáo: hãy làm <b>Khảo sát ngẫu nhiên</b> và nộp phiếu trước.");
             return;
         }
         ClosePick();
         _repairDone = false; _repairScore = 0f; _repairWrong = 0; _repairExtra = 0; _repairCleared = 0;
         _step = 0;
+        if (n != 5) _assignActive = false;
         switch (n)
         {
+            case 5: _phase = Phase.Survey; _mode = Mode.Random; SetupAssignment(); _haveReport = false; break;
             case 1: _phase = Phase.Survey; _mode = Mode.Tutorial; SetupTutorialScenario(); _haveReport = false; break;
             case 2: _phase = Phase.Survey; _mode = Mode.Random; NewRound(); _haveReport = false; break;
             case 3: _phase = Phase.Repair; _mode = Mode.Tutorial; SetupTutorialScenario(); _haveReport = false; break;
@@ -1033,17 +1103,18 @@ public sealed class RailPracticeManager : MonoBehaviour
                 break;
         }
         ShowMenu(false);
+        ShowGuide(false);
         UpdateStepPanel();
-        ShowGuide(true);
         UpdateHud();
+        OnModeStarted(n);
     }
 
     string GuideText()
     {
         string head = "<size=30><b>Thực hành bảo trì · ";
-        string common = "- Di chuyển như bình thường, nhìn vào chi tiết rồi <b>bấm chuột trái</b> (cần đứng cách ≤ " + $"{pickDistance:0}" + " m).\n" +
-                        "- <b>M</b>: bảng chọn chế độ · <b>I</b>: mở lại hướng dẫn này · Khu vực đã phong tỏa: không vượt rào.\n\n" +
-                        "<color=#FFD77A>Nhấn Enter hoặc I để bắt đầu.</color>";
+        string common = "\n<b>Điều khiển:</b> <b>chuột trái</b> kiểm tra chi tiết (đứng cách ≤ " + $"{pickDistance:0}" + " m), hỏi đốc công, bấm nút · " +
+                        "<b>N</b> bảng nhiệm vụ (nộp bài, sổ tay, dịch chuyển…) · <b>Esc</b> đóng bảng · <b>Enter</b> nút màu cam.\n\n" +
+                        "<color=#FFD77A>Enter hoặc Esc để đóng.</color>";
         if (_phase == Phase.Survey && _mode == Mode.Tutorial)
             return head + "Khảo sát – Hướng dẫn</b></size>\n\n" +
                    "Bạn sẽ lần lượt gặp <b>đủ 8 loại lỗi</b> thường gặp trên đường không đá ba lát. Ở mỗi bước:\n" +
@@ -1053,21 +1124,21 @@ public sealed class RailPracticeManager : MonoBehaviour
         if (_phase == Phase.Survey)
             return head + "Khảo sát – Ngẫu nhiên</b></size>\n\n" +
                    "Mỗi lượt có <b>5–8 lỗi</b> đặt ngẫu nhiên trên <b>cả 2 đường</b> – loại lỗi, số lượng và vị trí đều khác nhau, có thể có nhiều lỗi cùng loại. Mỗi loại lỗi lại có <b>nhiều dạng khác nhau</b> (mức độ, hình dạng, vị trí). Không có mũi tên chỉ dẫn.\n" +
-                   "- Bấm chuột trái vào chi tiết nghi lỗi, chọn loại lỗi (1–8). Chọn <b>9</b> để bỏ đánh dấu.\n" +
+                   "- Bấm chuột trái vào chi tiết nghi lỗi, chọn loại lỗi. Chọn <b>Bình thường</b> để bỏ đánh dấu.\n" +
                    "- Đánh dấu nhầm chi tiết không lỗi bị trừ 5 điểm.\n" +
-                   "- Xong nhấn <b>K</b> để nộp: kết quả thành <b>phiếu báo cáo</b> dùng cho giai đoạn Bảo trì (chế độ 4). <b>R</b>: lượt mới.\n" + common;
+                   "- Xong mở bảng nhiệm vụ (<b>N</b>) → <b>Nộp phiếu</b>: kết quả thành <b>phiếu báo cáo</b> dùng cho bài 4.\n" + common;
         if (_mode == Mode.Tutorial)
             return head + "Bảo trì – Hướng dẫn</b></size>\n\n" +
                    "Đoạn đường có <b>8 lỗi mẫu</b> (giống phần khảo sát hướng dẫn). Ở mỗi bước, bảng bên trái nêu <b>biện pháp, dụng cụ và trình tự</b> xử lý.\n" +
                    "- Đi tới chỗ <color=#FFD77A><b>mũi tên vàng</b></color>, bấm chuột trái vào chi tiết lỗi.\n" +
-                   "- Chọn đúng <b>biện pháp bảo trì</b> (phím 1–8). Chi tiết sẽ được sửa ngay trên đường.\n" +
-                   "- Phím <b>9</b> dùng cho chi tiết bình thường (mục báo nhầm trong phiếu) – xác nhận không cần sửa.\n" + common;
+                   "- Chọn đúng <b>biện pháp bảo trì</b>. Chi tiết sẽ được sửa ngay trên đường.\n" +
+                   "- <b>Bình thường – không cần sửa</b> dùng cho mục báo nhầm trong phiếu.\n" + common;
         return head + "Bảo trì – Theo kết quả khảo sát</b></size>\n\n" +
                "Bảng bên trái là <b>phiếu công việc</b> lập từ phiếu báo cáo của lần khảo sát vừa nộp; cờ cam đánh dấu các vị trí đã báo.\n" +
-               "- Tới từng vị trí, <b>kiểm tra lại tình trạng thực tế</b> rồi chọn biện pháp (1–8). Phiếu có thể ghi <b>sai loại lỗi</b>: hãy sửa theo lỗi thực tế.\n" +
-               "- Vị trí <b>báo nhầm</b> (chi tiết bình thường): chọn <b>9</b> để xác nhận đóng mục.\n" +
+               "- Tới từng vị trí, <b>kiểm tra lại tình trạng thực tế</b> rồi chọn biện pháp. Phiếu có thể ghi <b>sai loại lỗi</b>: hãy sửa theo lỗi thực tế.\n" +
+               "- Vị trí <b>báo nhầm</b>: chọn <b>Bình thường</b> để xác nhận đóng mục.\n" +
                "- Biện pháp sai -10 điểm, sửa chi tiết không lỗi -5 điểm. Lỗi <b>bị bỏ sót khi khảo sát</b> vẫn còn trên đường – tìm thêm được thì càng tốt.\n" +
-               "- Xong nhấn <b>K</b> để nghiệm thu.\n" + common;
+               "- Xong mở bảng nhiệm vụ (<b>N</b>) → <b>Nghiệm thu</b>.\n" + common;
     }
 
     DefectRec CurrentStep() => _mode == Mode.Tutorial && _step >= 0 && _step < _defects.Count ? _defects[_step] : null;
@@ -1104,28 +1175,39 @@ public sealed class RailPracticeManager : MonoBehaviour
     {
         _step++;
         UpdateStepPanel();
+        if (CurrentStep() == null) OnTutorialDone();
         if (CurrentStep() == null)
             Toast(_phase == Phase.Survey
-                ? "<color=#3DDC97>Hoàn thành!</color> Bạn đã nhận biết đủ 8 loại lỗi. Nhấn M để chọn chế độ tiếp theo."
-                : "<color=#3DDC97>Hoàn thành!</color> Bạn đã xử lý đủ 8 loại lỗi. Nhấn M để chọn chế độ tiếp theo.");
+                ? "<color=#3DDC97>Hoàn thành!</color> Đã nhận biết đủ 8 loại lỗi. Bấm <b>N</b> để chọn bài tiếp."
+                : "<color=#3DDC97>Hoàn thành!</color> Đã xử lý đủ 8 loại lỗi. Bấm <b>N</b> để chọn bài tiếp.");
     }
 
     void UpdateStepPanel()
     {
         if (_stepPanel == null) return;
-        bool show = !_menuOpen && (_mode == Mode.Tutorial || _phase == Phase.Repair);
+        bool show = !_menuOpen;
         _stepPanel.SetActive(show);
         if (!show) return;
         var sb = new System.Text.StringBuilder();
-        if (_mode == Mode.Tutorial)
+        if (_defects.Count == 0)
+            sb.Append("<size=24><b>Chưa nhận bài</b></size>\n\nBấm <b>N</b> hoặc bấm vào <b>bảng nhiệm vụ</b> cạnh đốc công để chọn bài.\nMới vào: làm <b>bài 1</b> trước.");
+        else if (_phase == Phase.Survey && _mode == Mode.Random)
+        {
+            sb.Append(_assignActive ? "<size=24><b>Bài được giao</b></size>\n" : "<size=24><b>Khảo sát – Ngẫu nhiên</b></size>\n");
+            sb.Append($"<size=16><color=#B8B8D8>{_defects.Count} lỗi trên cả {TrackCount} đường, không có mũi tên</color></size>\n\n");
+            sb.Append("- Đi dọc cả hai đường, nhìn kỹ kẹp, bu lông, đệm và mặt ray.\n- Bấm vào chi tiết nghi lỗi → chọn loại lỗi để cắm cờ.\n- Cắm nhầm chi tiết bình thường: −5 điểm.\n\n");
+            sb.Append($"Đã cắm <b>{_marks.Count}</b> cờ.\n");
+            sb.Append(_submitted ? "<color=#3DDC97>Đã nộp phiếu.</color> Bấm N → bài 4 để sửa theo phiếu." : "<color=#FFD77A>Tuần xong: N → Nộp phiếu.</color>");
+        }
+        else if (_mode == Mode.Tutorial)
         {
             var cur = CurrentStep();
             if (cur == null)
             {
                 sb.Append(_phase == Phase.Survey
-                    ? "<size=26><b>Hoàn thành khảo sát hướng dẫn</b></size>\n\nBạn đã nhận biết đủ <b>8 loại lỗi</b>.\n\nTiếp theo:\n- <b>3</b> Bảo trì – Hướng dẫn: học cách xử lý từng lỗi.\n- <b>2</b> Khảo sát – Ngẫu nhiên: tự tìm lỗi không có mũi tên."
-                    : "<size=26><b>Hoàn thành bảo trì hướng dẫn</b></size>\n\nBạn đã xử lý đủ <b>8 loại lỗi</b>.\n\nTiếp theo: <b>2</b> Khảo sát ngẫu nhiên → nộp bài → <b>4</b> Bảo trì theo kết quả khảo sát.");
-                sb.Append("\n\n<color=#FFD77A>Nhấn M để mở bảng chọn chế độ.</color>");
+                    ? "<size=24><b>Xong khảo sát hướng dẫn</b></size>\n\nĐã nhận biết đủ <b>8 loại lỗi</b>.\nTiếp theo: <b>3. Bảo trì – Hướng dẫn</b>."
+                    : "<size=24><b>Xong bảo trì hướng dẫn</b></size>\n\nĐã xử lý đủ <b>8 loại lỗi</b>.\nTiếp theo: <b>2. Khảo sát – Ngẫu nhiên</b> → nộp phiếu → <b>4</b>.");
+                sb.Append("\n\n<color=#FFD77A>Bấm N để mở bảng nhiệm vụ.</color>");
             }
             else
             {
@@ -1136,11 +1218,11 @@ public sealed class RailPracticeManager : MonoBehaviour
                 sb.Append($"<b>Dấu hiệu:</b> {DefectHints[i]}\n");
                 sb.Append($"<size=16><color=#B8B8D8>Các dạng có thể gặp: {string.Join("; ", VariantNames[i])}.</color></size>\n\n");
                 if (_phase == Phase.Survey)
-                    sb.Append($"<color=#FFD77A>Tới mũi tên vàng → bấm chuột trái vào chi tiết → chọn <b>{i + 1}. {DefectNames[i]}</b>.</color>");
+                    sb.Append($"<color=#FFD77A>Tới mũi tên vàng → bấm vào chi tiết → chọn <b>{DefectNames[i]}</b>.</color>");
                 else
                 {
                     sb.Append($"<b>Biện pháp ({i + 1}):</b> {RepairNames[i]}\n<b>Trình tự:</b> {RepairSteps[i]}\n\n");
-                    sb.Append($"<color=#FFD77A>Tới mũi tên vàng → bấm chuột trái vào chi tiết → chọn <b>{i + 1}</b>.</color>");
+                    sb.Append($"<color=#FFD77A>Tới mũi tên vàng → bấm vào chi tiết → chọn <b>{RepairNames[i]}</b>.</color>");
                 }
             }
         }
@@ -1162,9 +1244,10 @@ public sealed class RailPracticeManager : MonoBehaviour
                 sb.Append($"{n}. <size=17>{PartLabel(m.part)}</size>\n    Báo: <b>{DefectNames[(int)m.type]}</b> · {st}\n");
             }
             if (n == 0) sb.Append("<color=#FFD77A>Phiếu báo cáo trống – lần khảo sát trước không ghi nhận lỗi nào. Hãy tự tuần tra lại.</color>\n");
-            if (_repairDone) sb.Append("\n<color=#3DDC97>Đã nghiệm thu (K để xem kết quả).</color>");
+            sb.Append(_repairDone ? "\n<color=#3DDC97>Đã nghiệm thu.</color>" : "\n<color=#FFD77A>Xong hết: N → Nghiệm thu.</color>");
         }
         _stepText.text = sb.ToString();
+        FitStepPanel();
     }
 
     void ChooseRepair(int d)
@@ -1179,12 +1262,16 @@ public sealed class RailPracticeManager : MonoBehaviour
             if (d - 1 != (int)cur.type)
             {
                 Toast(d == 9 ? "Chi tiết này đang có lỗi – không được bỏ qua." : $"Biện pháp \"{RepairNames[d - 1]}\" chưa phù hợp. Xem lại bảng bên trái.");
+                NpcReact("Biện pháp chưa đúng. Đọc lại trình tự ở bảng bên trái.");
                 return;
             }
-            RestoreDefect(cur);
-            RemoveMarksOf(cur);
-            Toast($"<color=#3DDC97>Đã xử lý:</color> {RepairNames[d - 1]}");
-            NextStep();
+            PlayToolAction(d, cur.point, () =>
+            {
+                RestoreDefect(cur);
+                RemoveMarksOf(cur);
+                Toast($"<color=#3DDC97>Đã xử lý:</color> {RepairNames[d - 1]}");
+                NextStep();
+            });
             return;
         }
         if (rec == null)
@@ -1207,6 +1294,7 @@ public sealed class RailPracticeManager : MonoBehaviour
             {
                 _repairExtra++;
                 Toast("<color=#FF9C8A>Làm việc thừa:</color> chi tiết này không có lỗi (-5 điểm).");
+                NpcReact("Chi tiết đó còn tốt, đừng tháo lắp thừa.");
             }
             UpdateStepPanel();
             return;
@@ -1215,26 +1303,31 @@ public sealed class RailPracticeManager : MonoBehaviour
         {
             _repairWrong++;
             Toast("<color=#FF9C8A>Sai:</color> chi tiết này đang có lỗi, không được bỏ qua (-10 điểm).");
+            NpcReact("Có lỗi mà bỏ qua là nguy hiểm cho tàu!");
             return;
         }
         if (d - 1 != (int)rec.type)
         {
             _repairWrong++;
             Toast("<color=#FF9C8A>Biện pháp không phù hợp</color> với tình trạng thực tế (-10 điểm). Quan sát lại chi tiết.");
+            NpcReact("Xem lại tình trạng thực tế rồi hãy chọn biện pháp.");
             return;
         }
-        RestoreDefect(rec);
-        RemoveMarksOf(rec);
-        Toast($"<color=#3DDC97>Đã xử lý:</color> {RepairNames[d - 1]}" +
-              (!rec.reported ? "  <color=#FFD77A>(lỗi bị bỏ sót khi khảo sát – phát hiện thêm!)</color>"
-               : rec.reportedType != rec.type ? "  <color=#FFD77A>(phiếu ghi sai loại – đã sửa theo thực tế)</color>" : ""));
-        UpdateStepPanel();
+        PlayToolAction(d, rec.point, () =>
+        {
+            RestoreDefect(rec);
+            RemoveMarksOf(rec);
+            Toast($"<color=#3DDC97>Đã xử lý:</color> {RepairNames[d - 1]}" +
+                  (!rec.reported ? "  <color=#FFD77A>(lỗi bị bỏ sót khi khảo sát – phát hiện thêm!)</color>"
+                   : rec.reportedType != rec.type ? "  <color=#FFD77A>(phiếu ghi sai loại – đã sửa theo thực tế)</color>" : ""));
+            UpdateStepPanel();
+        });
     }
 
     void FinishRepair()
     {
         if (_mode == Mode.Tutorial) { Toast("Chế độ hướng dẫn: làm lần lượt theo bảng bên trái (không cần nghiệm thu)."); return; }
-        if (_repairDone) { _resultPanel.SetActive(!_resultPanel.activeSelf); return; }
+        if (_repairDone) { ShowResult(false); return; }
         _repairDone = true;
         ClosePick();
         int total = _defects.Count, fixedN = 0;
@@ -1256,12 +1349,12 @@ public sealed class RailPracticeManager : MonoBehaviour
             $"<size=46><b>{_repairScore:0}</b></size><size=22>/100 điểm · nghiệm thu bảo trì</size>\n" +
             $"<color=#B8B8D8>Đã sửa {fixedN}/{total} lỗi · biện pháp sai {_repairWrong} · sửa thừa {_repairExtra} · xác nhận báo nhầm {_repairCleared} · thời gian {(int)secs / 60:00}:{(int)secs % 60:00}</color>\n" +
             (safe ? "<color=#3DDC97>Đường đủ điều kiện cho tàu chạy.</color>\n\n" : "<color=#FF9C8A><b>Chưa đủ điều kiện cho tàu chạy:</b> còn nứt ray hoặc vật cản chưa xử lý.</color>\n\n") +
-            lines +
-            "\n<color=#B8B8D8><b>M</b>: chọn chế độ (làm lượt khảo sát mới để có phiếu mới)  ·  <b>K</b>: ẩn/hiện bảng này</color>";
-        _resultPanel.SetActive(true);
+            lines;
+        ShowResult(false);
         _haveReport = false;
         UpdateStepPanel();
         UpdateHud();
+        OnRepairFinished(fixedN, total, secs);
     }
 
     // Mũi tên vàng chỉ vị trí lỗi (chế độ hướng dẫn).
@@ -1321,6 +1414,7 @@ public sealed class RailPracticeManager : MonoBehaviour
             const float margin = 1.6f;
             warn = s < margin || s > length - margin || Mathf.Abs(lat - zoneCenterLat) > zoneHalfWidth - margin;
         }
+        if (warn && Time.unscaledTime > _warnUntil) NpcReact("Đứng trong khu vực thi công, không ra sát rào!");
         if (warn) _warnUntil = Time.unscaledTime + 1.2f;
         bool show = Time.unscaledTime < _warnUntil;
         if (_warnBox.activeSelf != show) _warnBox.SetActive(show);
@@ -1343,12 +1437,14 @@ public sealed class RailPracticeManager : MonoBehaviour
         go.AddComponent<GraphicRaycaster>();
 
         // Thanh trạng thái trên cùng
-        var hudBox = Box(go.transform, "Hud", new Vector2(0.5f, 1f), new Vector2(0f, -22f), new Vector2(980f, 62f), true);
-        _hud = Label(hudBox, 20, TextAlignmentOptions.Center);
+        var hudBox = Box(go.transform, "Hud", new Vector2(0.5f, 1f), new Vector2(0f, -18f), new Vector2(860f, 46f), true);
+        _hud = Label(hudBox, 19, TextAlignmentOptions.Center);
+        _hud.textWrappingMode = TextWrappingModes.NoWrap;
+        _hud.overflowMode = TextOverflowModes.Ellipsis;
 
         // Cảnh báo ra khỏi khu vực
         // Thanh tiến độ
-        var prog = Box(go.transform, "Progress", new Vector2(0.5f, 1f), new Vector2(0f, -92f), new Vector2(760f, 40f), true);
+        var prog = Box(go.transform, "Progress", new Vector2(0.5f, 1f), new Vector2(0f, -70f), new Vector2(860f, 38f), true);
         var track = new GameObject("Nen", typeof(RectTransform));
         track.transform.SetParent(prog, false);
         var trt = (RectTransform)track.transform;
@@ -1363,7 +1459,7 @@ public sealed class RailPracticeManager : MonoBehaviour
         _progText = Label(prog, 16, TextAlignmentOptions.Top);
         _progText.rectTransform.offsetMin = new Vector2(16f, 12f); _progText.rectTransform.offsetMax = new Vector2(-16f, -3f);
 
-        _warnBox = Box(go.transform, "Warn", new Vector2(0.5f, 1f), new Vector2(0f, -140f), new Vector2(620f, 52f), false).gameObject;
+        _warnBox = Box(go.transform, "Warn", new Vector2(0.5f, 1f), new Vector2(0f, -118f), new Vector2(620f, 52f), false).gameObject;
         var wimg = _warnBox.GetComponent<Image>();
         wimg.sprite = UttGlass.Pill; wimg.type = Image.Type.Sliced; wimg.color = new Color32(0xC6, 0x28, 0x28, 0xE6);
         _warn = Label(_warnBox.transform, 19, TextAlignmentOptions.Center);
@@ -1371,71 +1467,51 @@ public sealed class RailPracticeManager : MonoBehaviour
         _warnBox.SetActive(false);
 
         // Thông báo ngắn
-        _toastBox = Box(go.transform, "Toast", new Vector2(0.5f, 0f), new Vector2(0f, 150f), new Vector2(760f, 52f), true).gameObject;
+        _toastBox = Box(go.transform, "Toast", new Vector2(0.5f, 0f), new Vector2(0f, 170f), new Vector2(860f, 52f), true).gameObject;
         _toast = Label(_toastBox.transform, 18, TextAlignmentOptions.Center);
         _toastBox.SetActive(false);
 
-        // Bảng chọn loại lỗi
-        var pick = Box(go.transform, "Pick", new Vector2(1f, 0.5f), new Vector2(-40f, 0f), new Vector2(520f, 560f), true);
-        _pickPanel = pick.gameObject;
-        _pickTitle = Label(pick, 20, TextAlignmentOptions.TopLeft);
-        var tr = _pickTitle.rectTransform; tr.offsetMin = new Vector2(28f, 0f); tr.offsetMax = new Vector2(-28f, -24f);
-        _pickTitle.textWrappingMode = TextWrappingModes.Normal;
-        float y = -104f;
-        for (int i = 0; i < DefectNames.Length; i++)
-        {
-            int idx = i;
-            Button(pick, $"<b>{i + 1}</b>   {DefectNames[i]}", y, () => ChooseDefect((Defect)idx));
-            y -= 48f;
-        }
-        Button(pick, "<b>9</b>   Không có lỗi / bỏ đánh dấu", y - 6f, () => { RemoveMark(_pickPart); ClosePick(); });
-        _pickPanel.SetActive(false);
-
-        // Bảng chọn biện pháp bảo trì
-        var rep = Box(go.transform, "Repair", new Vector2(1f, 0.5f), new Vector2(-40f, 0f), new Vector2(520f, 560f), true);
-        _repairPanel = rep.gameObject;
-        _repairTitle = Label(rep, 20, TextAlignmentOptions.TopLeft);
-        var rt = _repairTitle.rectTransform; rt.offsetMin = new Vector2(28f, 0f); rt.offsetMax = new Vector2(-28f, -24f);
-        _repairTitle.textWrappingMode = TextWrappingModes.Normal;
-        float ry = -104f;
-        for (int i = 0; i < RepairNames.Length; i++)
-        {
-            int idx = i + 1;
-            Button(rep, $"<b>{i + 1}</b>   {RepairNames[i]}", ry, () => ChooseRepair(idx));
-            ry -= 48f;
-        }
-        Button(rep, "<b>9</b>   Chi tiết bình thường – không cần sửa", ry - 6f, () => ChooseRepair(9));
-        _repairPanel.SetActive(false);
+        // Bảng chọn loại lỗi / biện pháp: giữa màn hình, nút to 2 cột (bấm được bằng tia trỏ khi sang VR)
+        _pickPanel = BuildChoicePanel(go.transform, "Pick", out _pickTitle, DefectNames, i => ChooseDefect((Defect)i),
+            "Bình thường / bỏ đánh dấu", () => { RemoveMark(_pickPart); ClosePick(); });
+        _repairPanel = BuildChoicePanel(go.transform, "Repair", out _repairTitle, RepairNames, i => ChooseRepair(i + 1),
+            "Bình thường – không cần sửa", () => ChooseRepair(9));
 
         // Bảng bước hướng dẫn / phiếu công việc (bên trái)
-        var step = Box(go.transform, "Step", new Vector2(0f, 0.5f), new Vector2(40f, 0f), new Vector2(560f, 600f), true);
+        var step = Box(go.transform, "Step", new Vector2(0f, 0.5f), new Vector2(24f, 40f), new Vector2(480f, 520f), true);
         _stepPanel = step.gameObject;
-        _stepText = Label(step, 19, TextAlignmentOptions.TopLeft);
+        _stepText = Label(step, 17, TextAlignmentOptions.TopLeft);
         var sr2 = _stepText.rectTransform; sr2.offsetMin = new Vector2(28f, 20f); sr2.offsetMax = new Vector2(-28f, -24f);
         _stepText.textWrappingMode = TextWrappingModes.Normal;
         _stepText.overflowMode = TextOverflowModes.Ellipsis;
         _stepPanel.SetActive(false);
 
-        // Bảng chọn chế độ
-        var menu = Box(go.transform, "Menu", new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1000f, 700f), true);
+        // Bảng nhiệm vụ (trung tâm): cột trái chọn bài, cột phải thao tác
+        var menu = Box(go.transform, "Menu", new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1120f, 690f), true);
         _menuPanel = menu.gameObject;
-        _menuText = Label(menu, 20, TextAlignmentOptions.TopLeft);
-        var mt = _menuText.rectTransform; mt.offsetMin = new Vector2(44f, 300f); mt.offsetMax = new Vector2(-44f, -30f);
+        _menuText = Label(menu, 18, TextAlignmentOptions.TopLeft);
+        var mt = _menuText.rectTransform; mt.offsetMin = new Vector2(40f, 454f); mt.offsetMax = new Vector2(-40f, -26f);
         _menuText.textWrappingMode = TextWrappingModes.Normal;
         string[] modeNames =
         {
-            "<b>1</b>   Khảo sát – Hướng dẫn (đủ 8 loại lỗi, có mũi tên)",
-            "<b>2</b>   Khảo sát – Ngẫu nhiên (mỗi lần một khác)",
-            "<b>3</b>   Bảo trì – Hướng dẫn (biện pháp xử lý từng lỗi)",
-            "<b>4</b>   Bảo trì – Theo kết quả khảo sát",
+            "<b>1</b>   Khảo sát – Hướng dẫn",
+            "<b>2</b>   Khảo sát – Ngẫu nhiên",
+            "<b>3</b>   Bảo trì – Hướng dẫn",
+            "<b>4</b>   Bảo trì – Theo phiếu khảo sát",
         };
-        float my = -420f;
+        var colTitleL = Label(menu, 17, TextAlignmentOptions.TopLeft);
+        colTitleL.rectTransform.offsetMin = new Vector2(40f, 0f); colTitleL.rectTransform.offsetMax = new Vector2(-600f, -236f);
+        colTitleL.text = "<color=#B8B8D8><b>Chọn bài</b></color>";
+        float my = -266f;
+        _modeButtons.Clear();
         for (int i = 0; i < 4; i++)
         {
             int idx = i + 1;
-            Button(menu, modeNames[i], my, () => StartMode(idx), 952f);
-            my -= 56f;
+            _modeButtons.Add(Button(menu, modeNames[i], my, () => StartMode(idx), 520f));
+            my -= 52f;
         }
+        BuildMenuExtraButtons(menu, my);
+        BuildBoardActions(menu);
         _menuPanel.SetActive(false);
 
         // Hướng dẫn
@@ -1444,22 +1520,16 @@ public sealed class RailPracticeManager : MonoBehaviour
         _guideText = Label(guide, 20, TextAlignmentOptions.TopLeft);
         var gr = _guideText.rectTransform; gr.offsetMin = new Vector2(40f, 30f); gr.offsetMax = new Vector2(-40f, -34f);
         _guideText.textWrappingMode = TextWrappingModes.Normal;
-        _guideText.text =
-            "<size=30><b>Thực hành bảo trì · Tuần đường kiểm tra</b></size>\n" +
-            "<color=#B8B8D8>Đoạn đường không đá ba lát, ray 49E1, liên kết đàn hồi kẹp SKL</color>\n\n" +
-            $"Trên đoạn dài {length:0} m của <b>cả hai đường</b> trong khu vực thi công có <b>{defectsPerRound} lỗi</b> được đặt ngẫu nhiên. Hãy đi dọc cả 2 đường, quan sát kỹ thanh ray và các cụm liên kết.\n\n" +
-            "- Nhìn vào chi tiết nghi có lỗi rồi <b>bấm chuột trái</b>, chọn loại lỗi bằng <b>phím 1–8</b>.\n" +
-            "- Đánh dấu nhầm chi tiết không có lỗi bị trừ 5 điểm. Bấm lại chi tiết rồi chọn <b>9</b> để bỏ đánh dấu.\n" +
-            "- Kiểm tra xong nhấn <b>K</b> để nộp bài. <b>R</b> để làm lượt mới, <b>I</b> để mở lại hướng dẫn.\n" +
-            "- Cả khu vực đã được phong tỏa bằng hàng rào tôn và dây cảnh giới: không vượt rào.\n\n" +
-            "<color=#FFD77A>Nhấn Enter hoặc I để bắt đầu.</color>";
+        _guideText.text = "";
 
         // Kết quả
         var res = Box(go.transform, "Result", new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(980f, 640f), true);
         _resultPanel = res.gameObject;
-        _resultText = Label(res, 20, TextAlignmentOptions.TopLeft);
-        var rr = _resultText.rectTransform; rr.offsetMin = new Vector2(44f, 30f); rr.offsetMax = new Vector2(-44f, -34f);
+        _resultText = Label(res, 19, TextAlignmentOptions.TopLeft);
+        var rr = _resultText.rectTransform; rr.offsetMin = new Vector2(44f, 96f); rr.offsetMax = new Vector2(-44f, -30f);
         _resultText.textWrappingMode = TextWrappingModes.Normal;
+        _resultText.overflowMode = TextOverflowModes.Ellipsis;
+        BuildResultButtons(res);
         _resultPanel.SetActive(false);
     }
 
@@ -1490,7 +1560,7 @@ public sealed class RailPracticeManager : MonoBehaviour
         return t;
     }
 
-    void Button(RectTransform panel, string text, float y, UnityEngine.Events.UnityAction onClick, float width = 472f)
+    GameObject Button(RectTransform panel, string text, float y, UnityEngine.Events.UnityAction onClick, float width = 472f)
     {
         var go = new GameObject("Button", typeof(RectTransform));
         go.transform.SetParent(panel, false);
@@ -1504,18 +1574,20 @@ public sealed class RailPracticeManager : MonoBehaviour
         var t = Label(go.transform, 18, TextAlignmentOptions.MidlineLeft);
         t.text = text;
         UttGlass.GlassButton(b);
+        return go;
     }
 
     void OpenPick(PartKey part)
     {
         _pickOpen = true;
+        AimInspect(part);
         if (_phase == Phase.Repair)
         {
-            _repairTitle.text = $"<b>Chi tiết cần xử lý</b>\n<color=#B8B8D8><size=17>{PartLabel(part)}</size></color>\n<size=16><color=#FFD77A>Chọn biện pháp bảo trì (phím 1–9, Esc để đóng)</color></size>";
+            _repairTitle.text = $"<size=26><b>Chọn biện pháp xử lý</b></size>\n<color=#B8B8D8><size=17>{PartLabel(part)}{ReportedNote(part)}</size></color>";
             _repairPanel.SetActive(true);
             return;
         }
-        _pickTitle.text = $"<b>Chi tiết đang kiểm tra</b>\n<color=#B8B8D8><size=17>{PartLabel(part)}</size></color>\n<size=16><color=#FFD77A>Chọn loại lỗi (phím 1–9, Esc để đóng)</color></size>";
+        _pickTitle.text = $"<size=26><b>Chi tiết này có lỗi gì?</b></size>\n<color=#B8B8D8><size=17>{PartLabel(part)}{MarkNote(part)}</size></color>";
         _pickPanel.SetActive(true);
     }
 
@@ -1591,7 +1663,7 @@ public sealed class RailPracticeManager : MonoBehaviour
             pct = total > 0 ? (float)done / total : 1f;
             label = _repairDone ? "Đã nghiệm thu" : $"Phiếu công việc: đã xử lý {done}/{total} mục";
         }
-        if (_menuOpen) { pct = 0f; label = "Chọn chế độ để bắt đầu"; }
+        if (_defects.Count == 0) { pct = 0f; label = "Chưa nhận bài – bấm N để chọn bài"; }
         _progFill.anchorMax = new Vector2(pct, 1f);
         _progText.text = $"<b>{pct * 100f:0}%</b>   <color=#D8D8F0>{label}</color>";
     }
@@ -1600,20 +1672,18 @@ public sealed class RailPracticeManager : MonoBehaviour
     {
         if (_hud == null) return;
         float secs = Time.time - _startTime;
-        string state = _submitted ? "<color=#3DDC97>Đã nộp bài</color>" : $"Thời gian {(int)secs / 60:00}:{(int)secs % 60:00}";
-        string keys = "  ·  <color=#FFD77A>M</color> chọn chế độ  <color=#FFD77A>I</color> hướng dẫn";
+        string time = $"{(int)secs / 60:00}:{(int)secs % 60:00}";
+        if (_defects.Count == 0) { _hud.text = "<b>Thực hành bảo trì đường ray</b>  ·  bấm <color=#FFD77A>N</color> để chọn bài"; return; }
         if (_phase == Phase.Survey && _mode == Mode.Tutorial)
-            _hud.text = $"<b>Khảo sát · Hướng dẫn</b>  ·  Bước <b>{Mathf.Min(_step + 1, _defects.Count)}</b>/{_defects.Count}  ·  Theo mũi tên vàng, <color=#FFD77A>chuột trái</color> vào chi tiết lỗi" + keys;
+            _hud.text = $"<b>Khảo sát · Hướng dẫn</b>  ·  bước {Mathf.Min(_step + 1, _defects.Count)}/{_defects.Count}  ·  đi theo mũi tên vàng";
         else if (_phase == Phase.Survey)
-            _hud.text = $"<b>Khảo sát · Ngẫu nhiên</b>  ·  Đã đánh dấu <b>{_marks.Count}</b> chi tiết  ·  {state}" +
-                        "  ·  <color=#FFD77A>Chuột trái</color> kiểm tra  <color=#FFD77A>K</color> nộp  <color=#FFD77A>R</color> lượt mới" + keys;
+            _hud.text = $"<b>Khảo sát · Ngẫu nhiên</b>  ·  đã cắm {_marks.Count} cờ  ·  " + (_submitted ? "<color=#3DDC97>đã nộp</color>" : time);
         else if (_mode == Mode.Tutorial)
-            _hud.text = $"<b>Bảo trì · Hướng dẫn</b>  ·  Bước <b>{Mathf.Min(_step + 1, _defects.Count)}</b>/{_defects.Count}  ·  Tới mũi tên vàng, <color=#FFD77A>chuột trái</color> rồi chọn biện pháp" + keys;
+            _hud.text = $"<b>Bảo trì · Hướng dẫn</b>  ·  bước {Mathf.Min(_step + 1, _defects.Count)}/{_defects.Count}  ·  đi theo mũi tên vàng";
         else
         {
             int done = 0; foreach (var d in _defects) if (d.repaired) done++;
-            string st = _repairDone ? "<color=#3DDC97>Đã nghiệm thu</color>" : $"Thời gian {(int)secs / 60:00}:{(int)secs % 60:00}";
-            _hud.text = $"<b>Bảo trì · Theo phiếu khảo sát</b>  ·  Đã xử lý <b>{done}</b> lỗi  ·  {st}  ·  <color=#FFD77A>K</color> nghiệm thu" + keys;
+            _hud.text = $"<b>Bảo trì · Theo phiếu</b>  ·  đã sửa {done} lỗi  ·  " + (_repairDone ? "<color=#3DDC97>đã nghiệm thu</color>" : time);
         }
     }
 }

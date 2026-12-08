@@ -1,0 +1,17 @@
+﻿Case,Scope,Test,Status,Evidence
+S01,Pilot v2,rail_delivery,PASS,CP02_TEST_RUN.txt
+S02,Pilot v2,rail_inspection_to_work,PASS,CP02_TEST_RUN.txt
+S03,Pilot v2,bridge,PASS,CP02_TEST_RUN.txt
+S04,Pilot v2,tunnel,PASS,CP02_TEST_RUN.txt
+S05,Pilot v2,overhead,PASS,CP02_TEST_RUN.txt
+S06,Pilot v2,subgrade,PASS,CP02_TEST_RUN.txt
+S07,Pilot v2,station_facilities,PASS,CP02_TEST_RUN.txt
+S08,Pilot v2,replacement_preserves_binding,PASS,CP02_TEST_RUN.txt
+S09,Pilot v2,cost_no_duplicates,PASS,CP02_TEST_RUN.txt
+S10,Pilot v2,cde_history,PASS,CP02_TEST_RUN.txt
+S11,Pilot v2,wrong_permissions_and_state,PASS,CP02_TEST_RUN.txt
+S12,Pilot v2,conflict_and_rollback,PASS,CP02_TEST_RUN.txt
+S13,Pilot v2,regeneration,PASS,CP02_TEST_RUN.txt
+S14,Pilot v2,backup_restore,PASS,CP02_TEST_RUN.txt
+S15,Pilot v2,typed_states,PASS,CP02_TEST_RUN.txt
+S16,Pilot v2,provenance,PASS,CP02_TEST_RUN.txt

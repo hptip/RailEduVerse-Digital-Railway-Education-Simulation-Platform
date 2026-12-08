@@ -1,0 +1,57 @@
+{
+  "stage": "GROUP_A_AND_B",
+  "status": "IN_PROGRESS",
+  "verified": [
+    "SQLite candidate v4 read-only audit",
+    "49208 registry tokens validated",
+    "17 zone IDs in source scene",
+    "11 XLSX golden files reloaded",
+    "20 acceptance IDs cross-linked to 10 packages",
+    "In-memory clone: additive prototype, foreign-key rejection, rollback",
+    "Chrome offline prototype: 25 routes at 1366x768 and 1920x1080, unknown token and conflict navigation"
+  ],
+  "notTested": [
+    "Production migration and downgrade with user edits",
+    "Proposed Excel importer against design fixtures",
+    "End-to-end PC/Web/Quest UX and persistence",
+    "S100K/S1M and UI/heap qualification",
+    "COBie receiving-system validation"
+  ],
+  "implementationAuthorized": true,
+  "decisionGate": "User reviews wireframes, contracts and design before implementation.",
+  "productionChanges": [],
+  "completedThisPass": [
+    "Shared asset view spec and keyset paging for grid and registry export",
+    "Separate legacy alias query and read-only matrix using PropertyEditPolicy",
+    "Revision 1 candidate clone with isolated multipart rows, scope values, tombstones and derived event projection"
+  ],
+  "candidate": "Temp/AIM2_Master_A_Revision1.sqlite",
+  "runtimeUsesCandidateMigration": false,
+  "verifiedThisPass": {
+    "compile": "Unity Editor succeeded",
+    "grid": "Button callbacks tested 9+9 assets and back, without duplicate IDs",
+    "excelRegistryRows": 49208,
+    "alias": "Z021-TL-S001-B010-C002 resolves to YTHL-D06-TRK-TL-RAI-000020",
+    "migration": "Protected hashes unchanged; FK check, rollback of staging and reopen verified"
+  },
+  "pending": [
+    "Named saved views and configurable technical property columns; physical GUI and PC/Web persistence verification",
+    "GUI clicks and application reopen, Windows Player and WebGL",
+    "Type/definition and remaining lifecycle Excel input, event correction or undo, large import staging; inspection append and assigned maintenance result import verified",
+    "Scale S50K, S100K and S1M, model and tool regression"
+  ],
+  "continuationEvidence": {
+    "directEntry": "Classroom > Quản lý thông tin, invoked using the actual menu callback. Active scene Classroom, zero RailwayBimZoneViewer and RailwayZoneStreamingManager. Screenshot inspected at 1366×768.",
+    "filters": "System and model filters added to shared DataViewSpec. Bridge filter exercised via menu callbacks.",
+    "excel": "Native C# implementation on SQLite clone. Five XLSX files exported, edited, previewed, applied, verified on a new connection, undone and compared. 24 edits in 5 systems.",
+    "gridControls": "Play Mode button callbacks verified descending AssetID, hiding and showing BIM tree, and closing the Excel page returns to the independent workspace.",
+    "selection": "Classroom Play Mode callbacks selected all 49,208 registry entries and excluded the route root. XLSX reloaded and 49,207 remaining AssetIDs matched SQLite in sequence. Bulk preview gated at 1,000 rows pending large-import staging.",
+    "viewerHandoff": "Play Mode callbacks opened BIM Viewer from Classroom and selected legacy binding Z021-TL-S001-B010-C002 for YTHL-D06-TRK-TL-RAI-000020. Viewer reopened the same AIM asset. Screenshot captured.",
+    "columns": "Unity Play Mode callbacks changed DataGrid column visibility/order/width; 49,208 exported rows had headers matching the configured view. Session configuration only.",
+    "journalExport": "Play Mode callbacks exported 1799 inspections and 39 maintenance orders; keys, methods/units and results cross-checked against SQLite. Report-only.",
+    "columnPersistence": "Per-account local layout; Editor callbacks verified closing/recreating AIM workspace restores all five columns and new order. Existing user preference restored after test.",
+    "inspectionInput": "Unity Play Mode callbacks applied two existing rail plans with new 0.4 and 0.5 mm pending events. Reopened the workspace and replay showed Apply disabled. Native regression for wrong unit, permissions and conflict. Protected SQLite tables matched.",
+    "maintenanceInput": "Unity Play Mode exported a template for 10 assigned work orders and submitted two rows, moving both from InProgress to AwaitingReview. Replay blocked. SQLite compared report/date/revision and protected tables. Native checks include permissions, stale versions and transaction rollback.",
+    "automation": "Current C# built from Unity Bee, passed native technical, inspection and maintenance XLSX tests on SQLite clones. Source and protected tables matched. Unity Editor pointer raycast passed 7 stages. Browser, Windows Player and Quest not run."
+  }
+}

@@ -1,0 +1,68 @@
+test_RV01_negative_absolute_wear (__main__.ReviewRegressions.test_RV01_negative_absolute_wear) ... ok
+test_RV02_backdated_history_preserves_current (__main__.ReviewRegressions.test_RV02_backdated_history_preserves_current) ... ok
+test_RV03_future_work_assignment (__main__.ReviewRegressions.test_RV03_future_work_assignment) ... ok
+test_RV04_non_date_cde (__main__.ReviewRegressions.test_RV04_non_date_cde) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.266s
+
+OK
+
+
+test_S01_rail_delivery (__main__.FullV3Tests.test_S01_rail_delivery) ... ok
+test_S02_rail_inspection_to_work (__main__.FullV3Tests.test_S02_rail_inspection_to_work) ... ok
+test_S03_bridge (__main__.FullV3Tests.test_S03_bridge) ... ok
+test_S04_tunnel (__main__.FullV3Tests.test_S04_tunnel) ... ok
+test_S05_overhead (__main__.FullV3Tests.test_S05_overhead) ... ok
+test_S06_subgrade (__main__.FullV3Tests.test_S06_subgrade) ... ok
+test_S07_station_facilities (__main__.FullV3Tests.test_S07_station_facilities) ... ok
+test_S08_replacement_preserves_binding (__main__.FullV3Tests.test_S08_replacement_preserves_binding) ... ok
+test_S09_cost_no_duplicates (__main__.FullV3Tests.test_S09_cost_no_duplicates) ... ok
+test_S10_cde_history (__main__.FullV3Tests.test_S10_cde_history) ... ok
+test_S11_wrong_permissions_and_state (__main__.FullV3Tests.test_S11_wrong_permissions_and_state) ... ok
+test_S12_conflict_and_rollback (__main__.FullV3Tests.test_S12_conflict_and_rollback) ... ok
+test_S13_regeneration (__main__.FullV3Tests.test_S13_regeneration) ... ok
+test_S14_backup_restore (__main__.FullV3Tests.test_S14_backup_restore) ... ok
+test_S15_typed_states (__main__.FullV3Tests.test_S15_typed_states) ... ok
+test_S16_provenance (__main__.FullV3Tests.test_S16_provenance) ... ok
+test_inspection_review_projection (__main__.FullV3Tests.test_inspection_review_projection) ... ok
+test_negative_inputs (__main__.FullV3Tests.test_negative_inputs) ... ok
+test_xlsx_conflict_and_invalid_workbook (__main__.FullV3Tests.test_xlsx_conflict_and_invalid_workbook) ... ok
+test_xlsx_native_roundtrip_reorder_and_rollback (__main__.FullV3Tests.test_xlsx_native_roundtrip_reorder_and_rollback) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 21.814s
+
+OK
+
+
+test_RV05_export_from_untouched_release (__main__.ReleaseV4Tests.test_RV05_export_from_untouched_release) ... ok
+test_RV07_no_projection_edit (__main__.ReleaseV4Tests.test_RV07_no_projection_edit) ... ok
+test_RV08_many_methods_one_asset (__main__.ReleaseV4Tests.test_RV08_many_methods_one_asset) ... ok
+test_RV10_document_revisions_are_immutable (__main__.ReleaseV4Tests.test_RV10_document_revisions_are_immutable) ... ok
+test_RV11_actor_wrong_role_or_not_independent (__main__.ReleaseV4Tests.test_RV11_actor_wrong_role_or_not_independent) ... ok
+test_S01_rail_delivery (__main__.ReleaseV4Tests.test_S01_rail_delivery) ... ok
+test_S02_rail_inspection_to_work (__main__.ReleaseV4Tests.test_S02_rail_inspection_to_work) ... ok
+test_S03_bridge (__main__.ReleaseV4Tests.test_S03_bridge) ... ok
+test_S04_tunnel (__main__.ReleaseV4Tests.test_S04_tunnel) ... ok
+test_S05_overhead (__main__.ReleaseV4Tests.test_S05_overhead) ... ok
+test_S06_subgrade (__main__.ReleaseV4Tests.test_S06_subgrade) ... ok
+test_S07_station_facilities (__main__.ReleaseV4Tests.test_S07_station_facilities) ... ok
+test_S08_replacement_preserves_binding (__main__.ReleaseV4Tests.test_S08_replacement_preserves_binding) ... ok
+test_S09_cost_no_duplicates (__main__.ReleaseV4Tests.test_S09_cost_no_duplicates) ... ok
+test_S10_cde_history (__main__.ReleaseV4Tests.test_S10_cde_history) ... ok
+test_S11_wrong_permissions_and_state (__main__.ReleaseV4Tests.test_S11_wrong_permissions_and_state) ... ok
+test_S12_conflict_and_rollback (__main__.ReleaseV4Tests.test_S12_conflict_and_rollback) ... ok
+test_S13_regeneration (__main__.ReleaseV4Tests.test_S13_regeneration) ... ok
+test_S14_backup_restore (__main__.ReleaseV4Tests.test_S14_backup_restore) ... ok
+test_S15_typed_states (__main__.ReleaseV4Tests.test_S15_typed_states) ... ok
+test_S16_provenance (__main__.ReleaseV4Tests.test_S16_provenance) ... ok
+test_inspection_review_projection (__main__.ReleaseV4Tests.test_inspection_review_projection) ... ok
+test_negative_inputs (__main__.ReleaseV4Tests.test_negative_inputs) ... ok
+test_xlsx_conflict_and_invalid_workbook (__main__.ReleaseV4Tests.test_xlsx_conflict_and_invalid_workbook) ... ok
+test_xlsx_native_roundtrip_reorder_and_rollback (__main__.ReleaseV4Tests.test_xlsx_native_roundtrip_reorder_and_rollback) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 31.153s
+
+OK

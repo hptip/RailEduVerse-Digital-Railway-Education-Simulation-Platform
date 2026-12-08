@@ -1,0 +1,9 @@
+# Simulation Design Basis · AIM 2.0 v4
+
+Basis áp dụng cho tuyến đào tạo YTHL đã xác minh, gồm cấp công trình, đoạn và các cấu kiện có binding. Khổ đường thiết kế giả lập 1.435 mm. D06 dùng kết cấu bản đỡ và nhóm liên kết đàn hồi quanh chân ray 49E1. Mẫu ray danh nghĩa 49E1 (S49) và mác R260 được chọn để học tra biên dạng và quản lý lô. Catalogue ghi 49,39 kg/m, cao 149 mm, chân 125 mm, đầu 67 mm. Chiều dài giao hàng chưa chốt và độc lập với chiều dài mesh. [ArcelorMittal, trang 6 và 9](https://rails.arcelormittal.com/wp-content/uploads/2023/10/ArcelorMittal-Transport-Rails-EN.pdf)
+
+Cầu SO 201 giữ hệ nhịp/dầm/trụ/móng theo catalog và nhóm vật liệu của kịch bản. Hầm Forest giữ phân vùng cửa, vỏ, mạch nối và đáy. Nghiệp vụ kiểm tra kết cấu tập trung vào mốc đo, biến dạng quan sát, thấm và hiện trạng mạch. Chưa chọn cấp chịu tải, cấp bê tông hoặc kết luận an toàn. [Rail Baltica 017-0114](https://www.railbaltica.org/wp-content/uploads/2026/05/RBDG-MAN-017-0114_RailwaySubstructurePart3-BridgesOverpassesTunnelsAndSimilarStructures.pdf)
+
+Điện tiếp xúc chọn hệ treo có dây tiếp xúc, dây chịu lực, dây treo và cách điện tại điểm đỡ. Cấp điện tham chiếu 2×25 kV AC, 50 Hz. Điện áp danh nghĩa dây tiếp xúc so với ray hồi là 25 kV trong bài tập. Không gán lực căng, chiều dài đường rò, khoảng cách an toàn hoặc xác nhận cách điện từ bản sao mô hình. [Rail Baltica 018-0103, mục 3.1](https://railbaltica.org/wp-content/uploads/2025/07/RBDG-MAN-018-0103_DG_RailwayEnergyPart1-TractionPowerSystem.pdf#page=11) · [Rail Baltica 019-0104](https://www.railbaltica.org/wp-content/uploads/2025/05/RBDG-MAN-019-0104_DG_RailwayEnergyPart2-OverheadContactLineSystem.pdf#page=8)
+
+Nền tổ chức theo lớp, độ ổn định mặt cắt và nước thoát. Ga chỉ có hồ sơ cấp công trình và phạm vi tiếp cận. Các lựa chọn mô tả kỹ thuật và đại lượng được gắn DESIGN_ASSUMPTION. Tình huống kiểm tra, chất lượng, lắp đặt và chi phí được gắn nguồn giả lập riêng.

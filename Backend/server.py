@@ -84,6 +84,36 @@ def init_db():
                     )''')
         c.execute("CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions(user_id)")
 
+        # 5. Kết quả bài thực hành bảo trì đường ray (scene ThucHanhBaoTri)
+        c.execute('''CREATE TABLE IF NOT EXISTS practice_results (
+                        id INTEGER PRIMARY KEY AUTOINCREMENT,
+                        user_id INTEGER NOT NULL,
+                        mode INTEGER NOT NULL,
+                        mode_name TEXT NOT NULL,
+                        score INTEGER NOT NULL,
+                        found INTEGER NOT NULL DEFAULT 0,
+                        total INTEGER NOT NULL DEFAULT 0,
+                        wrong INTEGER NOT NULL DEFAULT 0,
+                        duration_s INTEGER NOT NULL DEFAULT 0,
+                        missed TEXT NOT NULL DEFAULT '',
+                        assignment_id INTEGER NOT NULL DEFAULT 0,
+                        submitted_at TEXT NOT NULL,
+                        FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+                    )''')
+        c.execute("CREATE INDEX IF NOT EXISTS idx_practice_user ON practice_results(user_id)")
+
+        # 6. Đề thực hành do giảng viên giao (lấy đề mới nhất)
+        c.execute('''CREATE TABLE IF NOT EXISTS practice_assignments (
+                        id INTEGER PRIMARY KEY AUTOINCREMENT,
+                        title TEXT NOT NULL,
+                        counts TEXT NOT NULL,
+                        seed INTEGER NOT NULL,
+                        time_limit_min INTEGER NOT NULL DEFAULT 0,
+                        created_by INTEGER NOT NULL,
+                        created_at TEXT NOT NULL,
+                        FOREIGN KEY (created_by) REFERENCES users (id) ON DELETE CASCADE
+                    )''')
+
         # Cấp sẵn 3 tài khoản ban đầu nếu chưa có
         default_users = [
             ("admin", "admin123", "Quản Trị Viên Hệ Thống", "admin"),
@@ -221,6 +251,36 @@ ADMIN_HTML = """
                 </tbody>
             </table>
         </div>
+
+        <div class="card" style="margin-top: 25px;">
+            <h3>Kết Quả Thực Hành Bảo Trì Đường Ray ({{ practice|length }})</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Mã SV</th>
+                        <th>Họ Và Tên</th>
+                        <th>Bài</th>
+                        <th>Điểm</th>
+                        <th>Phát Hiện / Xử Lý</th>
+                        <th>Lỗi Bỏ Sót</th>
+                        <th>Thời Gian Nộp</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in practice %}
+                    <tr>
+                        <td><b>{{ r.username }}</b></td>
+                        <td>{{ r.full_name }}</td>
+                        <td>{{ r.mode_name }}</td>
+                        <td><b style="color: #1a73e8;">{{ r.score }} / 100</b></td>
+                        <td>{{ r.found }} / {{ r.total }}</td>
+                        <td>{{ r.missed }}</td>
+                        <td>{{ r.submitted_at }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
     </div>
 </body>
 </html>
@@ -239,7 +299,13 @@ def admin_portal():
             INNER JOIN users u ON qr.user_id = u.id
             ORDER BY qr.id DESC
         """).fetchall()
-    return render_template_string(ADMIN_HTML, users=users, results=results)
+        practice = conn.execute("""
+            SELECT pr.mode_name, pr.score, pr.found, pr.total, pr.missed, pr.submitted_at, u.username, u.full_name
+            FROM practice_results pr
+            INNER JOIN users u ON pr.user_id = u.id
+            ORDER BY pr.id DESC LIMIT 300
+        """).fetchall()
+    return render_template_string(ADMIN_HTML, users=users, results=results, practice=practice)
 
 @app.route('/admin/add-user', methods=['POST'])
 def admin_add_user():
@@ -479,6 +545,104 @@ def get_current_slide():
         row = conn.execute("SELECT current_slide FROM slide_progress WHERE presentation_name = ?", (pres_name,)).fetchone()
     current_slide = row["current_slide"] if row else 0
     return jsonify({"status": "success", "current_slide": current_slide}), 200
+
+# ==============================================================================
+# THỰC HÀNH BẢO TRÌ ĐƯỜNG RAY: lưu kết quả, bảng điểm lớp, đề do giảng viên giao
+# ==============================================================================
+def _int(v, default=0, lo=None, hi=None):
+    try:
+        n = int(v)
+    except (TypeError, ValueError):
+        n = default
+    if lo is not None: n = max(lo, n)
+    if hi is not None: n = min(hi, n)
+    return n
+
+@app.route('/api/practice/submit', methods=['POST'])
+@require_auth()
+def practice_submit():
+    data = request.get_json(silent=True) or {}
+    row = (
+        g.user["id"],
+        _int(data.get('mode'), 0, 0, 9),
+        str(data.get('mode_name', ''))[:80],
+        _int(data.get('score'), 0, 0, 100),
+        _int(data.get('found'), 0, 0, 999),
+        _int(data.get('total'), 0, 0, 999),
+        _int(data.get('wrong'), 0, 0, 999),
+        _int(data.get('duration_s'), 0, 0, 86400),
+        str(data.get('missed', ''))[:500],
+        _int(data.get('assignment_id'), 0, 0),
+        now_str(),
+    )
+    with get_db_connection() as conn:
+        conn.execute("""INSERT INTO practice_results
+            (user_id, mode, mode_name, score, found, total, wrong, duration_s, missed, assignment_id, submitted_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""", row)
+        conn.commit()
+    return jsonify({"status": "success"}), 200
+
+@app.route('/api/practice/my', methods=['GET'])
+@require_auth()
+def practice_my():
+    with get_db_connection() as conn:
+        rows = conn.execute("""SELECT mode, MAX(score) AS best, COUNT(*) AS attempts
+            FROM practice_results WHERE user_id = ? GROUP BY mode""", (g.user["id"],)).fetchall()
+    return jsonify({"status": "success", "data": [dict(r) for r in rows]}), 200
+
+@app.route('/api/practice/results', methods=['GET'])
+@require_auth('teacher', 'admin')
+def practice_results():
+    mode = _int(request.args.get('mode'), 0)
+    sql = """SELECT u.username AS student_id, u.full_name, pr.mode, pr.mode_name, pr.score, pr.found, pr.total,
+                    pr.wrong, pr.duration_s, pr.missed, pr.assignment_id, pr.submitted_at
+             FROM practice_results pr INNER JOIN users u ON u.id = pr.user_id"""
+    args = ()
+    if mode > 0:
+        sql += " WHERE pr.mode = ?"
+        args = (mode,)
+    sql += " ORDER BY pr.id DESC LIMIT 500"
+    with get_db_connection() as conn:
+        rows = conn.execute(sql, args).fetchall()
+    return jsonify({"status": "success", "data": [dict(r) for r in rows]}), 200
+
+def _assignment_json(row):
+    if row is None:
+        return None
+    counts = [_int(x, 0, 0, 3) for x in str(row["counts"]).split(',') if x.strip() != '']
+    return {"id": row["id"], "title": row["title"], "counts": counts, "seed": row["seed"],
+            "time_limit_min": row["time_limit_min"], "created_by": row["full_name"], "created_at": row["created_at"]}
+
+@app.route('/api/practice/assignment', methods=['GET'])
+@require_auth()
+def practice_assignment_get():
+    with get_db_connection() as conn:
+        row = conn.execute("""SELECT a.*, u.full_name FROM practice_assignments a
+            INNER JOIN users u ON u.id = a.created_by ORDER BY a.id DESC LIMIT 1""").fetchone()
+    return jsonify({"status": "success", "data": _assignment_json(row)}), 200
+
+@app.route('/api/practice/assignment', methods=['POST'])
+@require_auth('teacher', 'admin')
+def practice_assignment_post():
+    data = request.get_json(silent=True) or {}
+    counts = data.get('counts') or []
+    if not isinstance(counts, list):
+        counts = []
+    counts = [_int(x, 0, 0, 3) for x in counts][:8]
+    if sum(counts) == 0:
+        return jsonify({"status": "error", "message": "Đề phải có ít nhất 1 lỗi."}), 400
+    title = str(data.get('title', 'Bài thực hành được giao')).strip()[:120] or 'Bài thực hành được giao'
+    seed = _int(data.get('seed'), 0)
+    if seed <= 0:
+        seed = secrets.randbelow(2_000_000_000) + 1
+    limit = _int(data.get('time_limit_min'), 0, 0, 180)
+    with get_db_connection() as conn:
+        cur = conn.execute("""INSERT INTO practice_assignments (title, counts, seed, time_limit_min, created_by, created_at)
+            VALUES (?, ?, ?, ?, ?, ?)""", (title, ','.join(str(x) for x in counts), seed, limit, g.user["id"], now_str()))
+        conn.commit()
+        row = conn.execute("""SELECT a.*, u.full_name FROM practice_assignments a
+            INNER JOIN users u ON u.id = a.created_by WHERE a.id = ?""", (cur.lastrowid,)).fetchone()
+    return jsonify({"status": "success", "data": _assignment_json(row)}), 200
 
 if __name__ == '__main__':
     # Chỉ nghe trên chính máy này: máy khác (LAN) gọi /api qua serve.mjs, không vào thẳng cổng 5000 hay trang /admin được.

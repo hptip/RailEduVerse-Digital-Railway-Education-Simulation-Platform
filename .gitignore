@@ -87,3 +87,4 @@ Backend/venv/
 /Assets/ProjectLopHoc/Generated/QuestRailway/_RayCu_YenTuQuestRails/
 /Assets/ProjectLopHoc/Generated/QuestRailway/_RayCu_YenTuQuestRails.meta
 /RayPipeline.*
+.agents/

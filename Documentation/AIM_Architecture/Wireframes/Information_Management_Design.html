@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RailEduVerse · Quản lý thông tin</title>
+<style>
+:root{--ink:#142b40;--muted:#536d82;--line:#dce7ef;--blue:#1261a6;--selected:#e8f3ff}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#f3f7fa;color:var(--ink);font:14px "Segoe UI",Arial,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;background:#fff;color:var(--ink)}button,input,select{border:1px solid var(--line);border-radius:7px;padding:9px 10px}button:hover{border-color:#88abd1;background:#eef6fd}
+button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #3888cf;outline-offset:2px}button:disabled{opacity:.55;cursor:default}
+button.primary{color:#fff;background:var(--blue);border-color:var(--blue);font-weight:650}button.primary:hover{background:#094c84}
+header.app{height:64px;background:#122b43;color:white;display:flex;align-items:center;gap:13px;padding:0 26px}
+.mark{height:34px;width:34px;background:#2276ba;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:18px}.brand{font-weight:700;font-size:17px}.headerText{color:#c5d8e8}.spacer{flex:1}
+.app button{background:#203e59;border-color:#486784;color:#fff}main{max-width:1740px;margin:auto;padding:22px 26px}
+h1,h2,h3,p{margin:0}h1{font-size:30px;letter-spacing:-.5px}h2{font-size:17px}h3{font-size:14px}.muted{color:var(--muted)}
+.crumb{margin-bottom:10px;color:var(--muted);font-size:13px}.titleLine{display:flex;align-items:center;justify-content:space-between;gap:12px}.subtitle{margin-top:6px;color:var(--muted)}.preview{background:white;border:1px solid var(--line);border-radius:7px;padding:7px 10px;font-size:12px;color:var(--muted)}
+nav{display:flex;gap:24px;border-bottom:1px solid var(--line);margin:14px 0;overflow:auto}nav button{border:0;border-radius:0;background:transparent;color:var(--muted);white-space:nowrap;padding:11px 0;border-bottom:3px solid transparent}nav button[aria-current=page]{color:#0a4d85;font-weight:700;border-bottom-color:var(--blue)}
+.layout{display:grid;grid-template-columns:minmax(196px,238px) minmax(330px,1fr) minmax(256px,310px);gap:13px;align-items:start}.card{min-width:0;background:#fff;border:1px solid var(--line);border-radius:11px;box-shadow:0 2px 5px #102b4310}
+.pad{padding:16px}.tree{padding:0 10px 15px}.tree input{width:100%;margin:11px 0}.tree details>details{margin-left:12px}.tree summary{padding:8px 5px;cursor:pointer;color:#294b66;border-radius:5px;font-weight:600}.tree summary:hover{background:#eef6fd}
+.tree button{width:calc(100% - 12px);margin-left:12px;text-align:left;border:0;background:white;padding:8px 6px}.tree button[aria-current=true]{background:var(--selected);color:#094b7e;font-weight:700}.tree [hidden]{display:none}
+.head{display:flex;justify-content:space-between;gap:10px;align-items:start}.scope{margin-top:5px;color:var(--muted)}.actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:13px}.actions input{min-width:110px;flex:1}.count{margin-top:12px;color:var(--muted);font-size:12px}
+.tableWrap{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left}td,th{border-bottom:1px solid #e4edf4;padding:10px 9px}th{font-size:12px;background:#edf4f9;color:#3c5870}td:first-child,th:first-child{padding-left:15px}tr[aria-selected=true]{background:var(--selected)}tbody tr:hover{background:#f2f8fd}.rowButton{border:0;background:none;padding:0;text-align:left;font-weight:680;color:#094b7f}.id{display:block;font:11px Consolas,monospace;color:#48667d;overflow-wrap:anywhere;margin-top:4px}
+.pager{display:flex;align-items:center;justify-content:space-between;padding:12px 15px;gap:8px;font-size:12px;color:var(--muted)}.inspector .part{border-top:1px solid var(--line);padding:12px 15px}.path{font-size:12px;color:var(--muted);margin-bottom:7px}.tabs{display:flex;gap:5px;flex-wrap:wrap}.tabs button{padding:6px 9px;border-color:transparent}.tabs button[aria-pressed=true]{background:var(--selected);color:#0e4e84;font-weight:700}.detail{min-height:155px}dl{margin:0}dt{font-size:12px;color:var(--muted);margin:9px 0 4px}dd{margin:0 0 11px}.empty{padding:24px 15px;color:var(--muted)}
+dialog{width:min(650px,calc(100vw - 25px));border:1px solid var(--line);border-radius:12px;color:var(--ink);box-shadow:0 16px 70px #122b4366;padding:0}dialog::backdrop{background:#122b435e}dialog .pad{padding:18px}dialog footer{display:flex;justify-content:flex-end;gap:8px;border-top:1px solid var(--line);padding:14px 18px}dialog label{display:block;margin:10px 0}dialog p{line-height:1.5;margin:9px 0}#feedback{position:fixed;right:20px;bottom:20px;background:#122b43;color:#fff;padding:11px;border-radius:7px}
+@media(max-width:1100px){.layout{grid-template-columns:185px minmax(300px,1fr) 240px}main{padding:17px}.preview{display:none}}
+@media(max-width:800px){.layout{grid-template-columns:175px minmax(0,1fr)}.inspector{grid-column:2}.headerText{display:none}}
+@media(max-width:560px){.layout{display:block}.card{margin-bottom:12px}main{padding:12px}.tree{max-height:240px;overflow:auto}}
+</style></head>
+<body>
+<header class="app"><span class="mark" aria-hidden="true">R</span><span class="brand">RailEduVerse</span><span class="headerText">AIM · Tài sản đường sắt</span><span class="spacer"></span><button data-dialog="viewer">Khám phá BIM ↗</button></header>
+<main>
+<p class="crumb">Yên Tử – Hạ Long Xanh / Quản lý thông tin</p>
+<div class="titleLine"><h1>Quản lý thông tin</h1><span class="preview">Mẫu thiết kế · Dữ liệu minh họa</span></div>
+<p class="subtitle">Danh mục, hồ sơ kỹ thuật và vòng đời tài sản</p>
+<nav aria-label="Phân hệ"><button data-view="assets">Danh mục tài sản</button><button data-view="models">Mẫu cấu kiện</button><button data-view="events">Nhật ký</button><button data-view="excel">Excel</button><button data-view="codes">Danh mục mã</button></nav>
+<div class="layout">
+<aside class="card"><div class="pad"><h2>Cây BIM</h2></div><div class="tree"><input id="treeSearch" placeholder="Tìm đoạn, hệ thống, cụm" aria-label="Tìm nhánh cây BIM">
+<details open><summary>Tuyến Yên Tử – Hạ Long Xanh</summary>
+<button data-scope="Toàn tuyến">Toàn tuyến</button>
+<details data-branch="D01 Nền đường"><summary>D01 · Nền đường</summary><button data-scope="D01">Cụm nền đường</button></details>
+<details data-branch="D02 Cầu"><summary>D02 · Cầu</summary><button data-scope="D02">Kết cấu cầu</button></details>
+<details data-branch="D03 Hầm"><summary>D03 · Hầm</summary><button data-scope="D03">Kết cấu hầm</button></details>
+<details data-branch="D05 Điện tiếp xúc OCL"><summary>D05 · Điện tiếp xúc</summary><button data-scope="D05">OCL · Điện tiếp xúc</button></details>
+<details open data-branch="D06 Đường ray Z021 TRK TL TR"><summary>D06 · Đường ray Z021</summary><details open><summary>TRK · Hệ đường ray</summary><button data-scope="TL">TL · Đường bên trái</button><button data-scope="TR">TR · Đường bên phải</button></details></details>
+</details></div></aside>
+<section class="card" aria-labelledby="viewTitle"><div class="pad">
+<div class="head"><div><h2 id="viewTitle"></h2><p class="scope" id="scopeLabel"></p></div><button id="columns" data-dialog="columns">Cột hiển thị</button></div>
+<div id="assetControls" class="actions"><input id="assetSearch" aria-label="Tìm tài sản" placeholder="Tìm tên hoặc AssetID"><select id="typeFilter" aria-label="Loại tài sản"><option value="">Mọi loại</option><option value="RAI">Thanh ray</option><option value="SLB">Tấm nền</option><option value="CLP">Kẹp ray</option></select><button class="primary" data-dialog="export">Xuất Excel</button></div>
+<p class="count" id="count"></p></div><div id="contentBody" class="tableWrap"></div>
+<div class="pager"><span id="pageText"></span><button id="bulk" data-dialog="bulk">Chỉnh sửa các dòng đã chọn</button></div></section>
+<section class="card inspector" aria-label="Hồ sơ tài sản"><div class="pad"><p class="path" id="inspectorPath"></p><div class="head"><h2 id="assetTitle"></h2><button data-dialog="decode">Giải mã</button></div><code id="assetCode" class="id"></code></div>
+<div class="part tabs"><button data-tab="overview">Tổng quan</button><button data-tab="technical">Thông số</button><button data-tab="life">Vòng đời</button></div>
+<div class="part detail" id="inspectorBody"></div><div class="part actions"><button data-dialog="viewer">Định vị trong BIM</button><button class="primary" data-dialog="edit">Chỉnh sửa hồ sơ</button></div></section>
+</div></main>
+<dialog id="dialog"><div class="pad"><h2 id="dialogTitle"></h2><div id="dialogBody"></div></div><footer><button id="closeDialog">Đóng</button><button class="primary" id="confirmDialog">Xác nhận</button></footer></dialog>
+<div id="feedback" role="status" hidden></div>
+<script>
+const $=id=>document.getElementById(id);
+const rows=[
+ ["YTHL-D06-TRK-TL-RAI-000020","Thanh ray · 000020","RAI","TL","Thanh ray"],
+ ["YTHL-D06-TRK-TL-RAI-000021","Thanh ray · 000021","RAI","TL","Thanh ray"],
+ ["YTHL-D06-TRK-TL-RAI-000022","Thanh ray · 000022","RAI","TL","Thanh ray"],
+ ["MẪU-D06-TL-SLB","Tấm nền bê tông","SLB","TL","Tấm nền"],
+ ["MẪU-D06-TL-CLP","Kẹp ray","CLP","TL","Kẹp ray"],
+ ["MẪU-D06-TR-RAI","Thanh ray · Đường bên phải","RAI","TR","Thanh ray"]
+];
+const titles={assets:"Danh mục tài sản",models:"Mẫu cấu kiện",events:"Nhật ký kiểm tra và bảo trì",excel:"Trao đổi Excel",codes:"Danh mục mã"};
+const stages=["Quy hoạch","Thiết kế","Thi công","Vận hành","Bảo trì","Nâng cấp"];
+let view="assets",scope="TL",asset=rows[0],tab="overview",stage=3,system=true,activeDialog,notice;
+const selected=new Set();
+const matches=(text,query)=>text.toLocaleLowerCase("vi").includes(query.trim().toLocaleLowerCase("vi"));
+const side=s=>s==="TL"?"Đường bên trái":"Đường bên phải";
+const path=()=>["TL","TR"].includes(scope)?"D06 · Đường ray Z021 / "+side(scope):scope;
+const action=(key,label)=>'<button data-dialog="'+key+'">'+label+'</button>';
+const table=(headers,data)=>'<table><thead><tr>'+headers.map(label=>'<th scope="col">'+label+'</th>').join('')+'</tr></thead><tbody>'+data.map(item=>'<tr aria-selected="'+(item.active||false)+'">'+item.cells.map(cell=>'<td>'+cell+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+const pair=(key,value)=>'<dt>'+key+'</dt><dd>'+value+'</dd>';
+function draw(){
+ $("viewTitle").textContent=titles[view];$("scopeLabel").textContent=path();
+ ["columns","assetControls","bulk"].forEach(id=>$(id).hidden=view!=="assets");
+ document.querySelectorAll("[data-view]").forEach(b=>b.setAttribute("aria-current",b.dataset.view===view?"page":"false"));
+ document.querySelectorAll("[data-scope]").forEach(b=>b.setAttribute("aria-current",b.dataset.scope===scope));
+ if(view==="assets"){
+  const filtered=rows.filter(r=>(scope==="Toàn tuyến"||r[3]===scope)&&(!$("typeFilter").value||r[2]===$("typeFilter").value)&&matches(r[0]+" "+r[1],$("assetSearch").value));
+  $("contentBody").innerHTML=filtered.length?table(["Chọn","Tài sản","Loại"].concat(system?["Hệ"]:[]),filtered.map(r=>({active:r===asset,cells:[
+   '<input type="checkbox" aria-label="Chọn '+r[0]+'" data-mark="'+r[0]+'" '+(selected.has(r[0])?'checked':'')+'>',
+   '<button class="rowButton" data-asset="'+r[0]+'">'+r[1]+'</button><code class="id">'+r[0]+'</code>',r[4]].concat(system?["TRK"]:[])}))):'<p class="empty">Không có tài sản minh họa trong phạm vi này.</p>';
+  $("count").textContent=filtered.length+" tài sản minh họa · "+selected.size+" dòng đã chọn";$("pageText").textContent="Trang 1 / 1";$("bulk").disabled=!selected.size;
+ }else{
+  const panels={models:[["Mẫu cấu kiện","Phạm vi"],[[action("model","Mẫu thanh ray"),"Áp dụng theo loại"]]],
+   events:[["Nhóm sự kiện","Thao tác"],[["Kiểm tra và hư hỏng",action("inspection","Ghi nhận kiểm tra")],["Công việc bảo trì",action("maintenance","Ghi kết quả bảo trì")]]],
+   excel:[["Thao tác","Nội dung"],[[action("export","Xuất workbook"),"Phạm vi và cột"],[action("import","Nhập workbook"),"Xem thay đổi và xung đột"],[action("undo","Hoàn tác lần nhập"),"Kiểm tra lần ghi gần nhất"]]],
+   codes:[["Mã","Diễn giải","Phạm vi"],[[action("code","RAI"),"Thanh ray","TRK"],["OCL","Điện tiếp xúc","Hệ thống"],["TSW","Chưa xác minh","Chưa xác minh"]]]};
+  $("contentBody").innerHTML=table(panels[view][0],panels[view][1].map(cells=>({cells})));$("count").textContent="Ví dụ thao tác";$("pageText").textContent="";
+ }
+ drawInspector();
+}
+function drawInspector(){
+ $("assetTitle").textContent=asset[1];$("assetCode").textContent=asset[0];$("inspectorPath").textContent="D06 / TRK / "+asset[3];
+ document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.tab===tab));
+ const overview="<dl>"+pair("Loại cấu kiện",asset[4])+pair("Hệ thống","TRK · Hệ đường ray")+pair("Đoạn tuyến","D06 · Đường ray Z021")+"</dl>";
+ const technical="<dl>"+pair("Thông số áp dụng","Theo định nghĩa của loại tài sản")+pair("Giá trị cần bổ sung","Chưa có dữ liệu")+"</dl>"+action("field","Quản lý thuộc tính");
+ const life='<div class="tabs">'+stages.map((name,i)=>'<button data-stage="'+i+'" aria-label="'+name+'" aria-pressed="'+(i===stage)+'">'+(i+1)+'</button>').join('')+'</div><dl>'+pair("Giai đoạn "+(stage+1),stages[stage])+'</dl>'+action(stage===3?"inspection":stage===4?"maintenance":"edit",stage===3?"Ghi nhận kiểm tra":stage===4?"Ghi kết quả bảo trì":"Mở hồ sơ");
+ $("inspectorBody").innerHTML={overview,technical,life}[tab];
+}
+const choices=items=>'<select>'+items.map(t=>'<option>'+t+'</option>').join('')+'</select>';
+const control=(name,field)=>'<label>'+name+' '+field+'</label>';
+const dialogs={
+ columns:["Cột hiển thị",()=>control("Hệ thống",'<input id="checkSystem" type="checkbox" '+(system?"checked":"")+">")],
+ viewer:["Định vị trong Khám phá BIM",()=>'<p>Tài sản <strong>'+asset[0]+'</strong></p><p>Ứng dụng sẽ mở khu vực mô hình tương ứng khi liên kết và Zone sẵn sàng.</p>'],
+ decode:["Giải mã AssetID",()=>'<p>'+asset[0]+'</p><dl>'+pair("YTHL","Yên Tử – Hạ Long Xanh")+pair("D06","Đường ray Z021")+pair("TRK","Hệ đường ray")+pair(asset[3],side(asset[3]))+pair(asset[2],asset[4])+'</dl>'],
+ export:["Xuất Excel",()=>control("Phạm vi",choices(["Toàn bộ kết quả lọc","Bảng đang quản lý","Các tài sản đã chọn","Phạm vi tùy chỉnh"]))+control("Nội dung",choices(["Danh mục tài sản","Hồ sơ theo đoạn","Hồ sơ theo loại","Hồ sơ theo mẫu","Hồ sơ nhiều giai đoạn","Kết quả kiểm tra","Bảo trì","Nhật ký","Báo cáo tổng hợp"]))+'<p>'+path()+'</p>'],
+ import:["Xem trước nhập Excel",()=>'<p>Ví dụ xung đột diễn giải mã RAI</p>'+table(["Lúc xuất","Hiện tại","Đề xuất"],[{cells:["Thanh ray","Thanh ray đang hiệu chỉnh","Thanh ray chính tuyến"]}])+control("Chấp nhận đề xuất",'<input type="checkbox">')],
+ bulk:["Chỉnh sửa hàng loạt",()=>'<p>'+selected.size+' tài sản đã chọn.</p>'+control("Thuộc tính",choices(["Chọn trường áp dụng"]))+control("Giá trị mới","<input>")+'<p>Ứng dụng sẽ cho xem trước giá trị cũ và giá trị đề xuất.</p>'],
+ edit:["Chỉnh sửa hồ sơ",()=>'<p>'+asset[0]+'</p>'+control("Thuộc tính",choices(["Chọn trường áp dụng"]))+control("Giá trị","<input>")],
+ field:["Quản lý thuộc tính",()=>control("Thao tác",choices(["Thêm","Đổi tên","Ngừng sử dụng","Khôi phục"]))+control("Tên hiển thị","<input>")+control("Kiểu dữ liệu",choices(["Văn bản","Số","Có / Không","Ngày"]))+control("Đơn vị","<input>")],
+ inspection:["Ghi nhận kiểm tra",()=>control("Ngày kiểm tra","<input type='date'>")+control("Phương pháp",choices(["Chọn phương pháp hợp lệ"]))+control("Giá trị đo","<input>")+control("Phát hiện hư hỏng","<input>")],
+ maintenance:["Ghi kết quả bảo trì",()=>control("Công việc",choices(["Chọn công việc đang mở"]))+control("Ngày thực hiện","<input type='date'>")+control("Kết quả","<input>")],
+ model:["Mẫu cấu kiện",()=>'<p>Xem giá trị mẫu, phạm vi kế thừa và số tài sản bị ảnh hưởng trước khi lưu.</p>'],
+ code:["Chỉnh sửa diễn giải mã RAI",()=>'<p>TRK · Loại cấu kiện</p>'+control("Tên tiếng Việt",'<input value="Thanh ray">')+control("Trạng thái",choices(["Đang dùng","Ngừng sử dụng"]))],
+ undo:["Hoàn tác lần nhập",()=>'<p>Xem các dòng đã nhập và kiểm tra sửa đổi phát sinh sau lần ghi.</p>']
+};
+document.addEventListener("click",event=>{
+ const button=event.target.closest("button");if(!button)return;const d=button.dataset;
+ if(d.view){view=d.view;draw();}
+ if(d.scope){scope=d.scope;selected.clear();const next=rows.find(r=>scope==="Toàn tuyến"||scope===r[3]);if(next)asset=next;draw();}
+ if(d.asset){asset=rows.find(r=>r[0]===d.asset);draw();}
+ if(d.tab){tab=d.tab;drawInspector();}
+ if(d.stage!==undefined){stage=Number(d.stage);drawInspector();}
+ if(d.dialog){activeDialog=d.dialog;const [title,body]=dialogs[d.dialog];$("dialogTitle").textContent=title;$("dialogBody").innerHTML=body();$("confirmDialog").hidden=["viewer","decode"].includes(d.dialog);$("dialog").showModal();}
+});
+$("contentBody").addEventListener("change",event=>{const id=event.target.dataset.mark;if(id){if(event.target.checked)selected.add(id);else selected.delete(id);draw();}});
+$("assetSearch").addEventListener("input",draw);$("typeFilter").addEventListener("change",draw);
+$("treeSearch").addEventListener("input",event=>document.querySelectorAll("[data-branch]").forEach(n=>{n.hidden=!matches(n.dataset.branch,event.target.value);if(!n.hidden&&event.target.value)n.open=true;}));
+$("closeDialog").onclick=()=>$("dialog").close();
+$("confirmDialog").onclick=()=>{if(activeDialog==="columns"){system=$("checkSystem").checked;draw();}else{clearTimeout(notice);$("feedback").textContent="Đã xem luồng thao tác trong mẫu thiết kế."; $("feedback").hidden=false;notice=setTimeout(()=>$("feedback").hidden=true,3200);}$("dialog").close();};
+draw();
+</script></body></html>

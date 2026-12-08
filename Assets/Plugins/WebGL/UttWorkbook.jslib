@@ -1,4 +1,78 @@
 mergeInto(LibraryManager.library, {
+  UttPickLargeWorkbook__deps: ['$FS'],
+  UttPickLargeWorkbook: function (receiverPtr, pathPtr) {
+    const receiver = UTF8ToString(receiverPtr);
+    const path = UTF8ToString(pathPtr);
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = '.xlsx';
+    input.style.display = 'none';
+    let finished = false;
+    const complete = (message) => {
+      if (finished) return;
+      finished = true;
+      input.remove();
+      SendMessage(receiver, 'ReceiveLargeWorkbook', message);
+    };
+    input.addEventListener('cancel', () => complete(''), { once: true });
+    input.addEventListener('change', async () => {
+      const file = input.files[0];
+      if (!file) { complete(''); return; }
+      if (!/\.xlsx$/i.test(file.name)) { complete('Chọn workbook XLSX.'); return; }
+      let handle;
+      let failure;
+      try {
+        const storage = navigator.storage && navigator.storage.estimate
+          ? await navigator.storage.estimate() : null;
+        if (storage && storage.quota - storage.usage < file.size)
+          throw new Error('Dung lượng lưu trữ trình duyệt không đủ.');
+        handle = FS.open(path, 'w');
+        const block = 512 * 1024;
+        let last = -5;
+        for (let offset = 0; offset < file.size; offset += block) {
+          const chunk = new Uint8Array(await file.slice(offset, offset + block).arrayBuffer());
+          FS.write(handle, chunk, 0, chunk.length, offset);
+          const progress = Math.floor(100 * (offset + chunk.length) / file.size);
+          if (progress >= last + 5) {
+            last = progress;
+            SendMessage(receiver, 'LargeWorkbookProgress', String(progress));
+          }
+        }
+      } catch (error) {
+        failure = error.message || 'Không đọc được workbook.';
+      } finally {
+        if (handle) FS.close(handle);
+      }
+      complete(failure || 'OK');
+    }, { once: true });
+    document.body.appendChild(input);
+    input.click();
+  },
+  UttDownloadLargeWorkbook__deps: ['$FS'],
+  UttDownloadLargeWorkbook: function (namePtr, pathPtr) {
+    const name = UTF8ToString(namePtr);
+    const path = UTF8ToString(pathPtr);
+    const size = FS.stat(path).size;
+    const handle = FS.open(path, 'r');
+    const parts = [];
+    try {
+      for (let offset = 0; offset < size; offset += 1024 * 1024) {
+        const bytes = new Uint8Array(Math.min(size - offset, 1024 * 1024));
+        FS.read(handle, bytes, 0, bytes.length, offset);
+        parts.push(bytes);
+      }
+    } finally { FS.close(handle); }
+    const url = URL.createObjectURL(new Blob(parts, {
+      type: name.endsWith('.zip') ? 'application/zip' : 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+    }));
+    const element = document.createElement('a');
+    element.href = url;
+    element.download = name;
+    document.body.appendChild(element);
+    element.click();
+    element.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+  },
   UttPickWorkbook: function (receiverPtr) {
     const receiver = UTF8ToString(receiverPtr);
     const input = document.createElement('input');
@@ -24,6 +98,9 @@ mergeInto(LibraryManager.library, {
     }, { once: true });
     document.body.appendChild(input);
     input.click();
+  },
+  UttSyncAim2Seed: function () {
+    Module.idbvfsSyncfs();
   },
   UttPersistInfrastructure__deps: ['$IDBFS', '$FS'],
   UttPersistInfrastructure: function (pathPtr, receiverPtr, messagePtr) {

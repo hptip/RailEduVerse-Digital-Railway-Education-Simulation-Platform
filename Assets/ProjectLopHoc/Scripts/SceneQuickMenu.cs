@@ -45,6 +45,13 @@ public sealed class SceneQuickMenu : MonoBehaviour
     {
         if (_instance != null) _instance.LoadDestination(destinationIndex);
     }
+
+    internal static bool OpenBimViewer()
+    {
+        if(_instance==null)return false;
+        _instance.LoadDestination(4);
+        return _instance._sceneLoadInProgress;
+    }
     private bool _startupRedirectStarted;
     private bool _leftToggleWasPressed;
     private bool _sceneLoadInProgress;
@@ -94,7 +101,8 @@ public sealed class SceneQuickMenu : MonoBehaviour
     {
         // In the Editor, show the selector as soon as a playable destination is
         // entered. This makes each scene directly reachable for VR testing.
-        if (Application.isEditor && IsDestination(SceneManager.GetActiveScene().name))
+        string sceneName = SceneManager.GetActiveScene().name;
+        if (OpenAutomaticallyInEditor(sceneName) && IsDestination(sceneName))
             SetMenuOpen(true);
     }
 
@@ -119,9 +127,12 @@ public sealed class SceneQuickMenu : MonoBehaviour
                 RefreshViewCamera();
                 UpdateSceneLabel();
             }
-            SetMenuOpen(Application.isEditor);
+            SetMenuOpen(OpenAutomaticallyInEditor(scene.name));
         }
     }
+
+    private static bool OpenAutomaticallyInEditor(string sceneName) =>
+        Application.isEditor && (sceneName != "QuanLyVongDoiTaiSan" || UnityEngine.XR.XRSettings.isDeviceActive);
 
     private void Update()
     {
@@ -162,7 +173,7 @@ public sealed class SceneQuickMenu : MonoBehaviour
             _leftToggleWasPressed = controllerPressed;
         }
 
-        if (togglePressed && !UttChat.IsTyping && IsDestination(SceneManager.GetActiveScene().name))
+        if (togglePressed && !UttChat.IsTyping && !RailwayBimDashboard.StandaloneInformationOpen && IsDestination(SceneManager.GetActiveScene().name))
         {
             // Bản Web: F1 mở menu Liquid Glass (menu E) ở mục Chuyển khu vực cho đồng bộ giao diện
             if (UttWebPresentation.Active) UttProfilePanel.ToggleAreas();

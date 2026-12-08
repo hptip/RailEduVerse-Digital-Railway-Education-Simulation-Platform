@@ -6,7 +6,7 @@ using UnityEngine.EventSystems;
 using Unity.Profiling;
 using UnityEngine.UI;
 
-// Web presentation of the existing dashboard; Android retains its serialized world-space layout.
+// Desktop presentation of the existing dashboard.
 sealed class RailwayBimExplorer
 {
     public const string Empty = "Vui lòng chọn một cấu kiện trong tab Danh sách hoặc trên mô hình 3D.";
@@ -17,10 +17,14 @@ sealed class RailwayBimExplorer
 
     readonly RailwayBimDashboard ui;
     readonly RectTransform panel, list, details, fields, breadcrumb, tools, cameraGuide;
+    internal RectTransform Panel => panel;
     readonly TMP_Text count, hint, empty, selectedCaption;
     readonly RailwayBimTree tree;
+    internal bool TrySelectGroup(string key) => tree.TrySelectGroup(key);
     float searchAt = float.PositiveInfinity;
     bool fromTree;
+    bool trainingByComponent=true;
+    readonly Button profileFilter;
     string lastSelection;
     Vector2 oldSize;
     ProfilerRecorder gcAllocations, canvasBatch;
@@ -93,7 +97,7 @@ sealed class RailwayBimExplorer
         treeScroll.transform.SetParent(list, false);
         Fill((RectTransform)treeScroll.transform, 0, 71);
         ConfigureTreeScroll(treeScroll);
-        var profileFilter = UnityEngine.Object.Instantiate(ui.itemTemplate, list);
+        profileFilter = UnityEngine.Object.Instantiate(ui.itemTemplate, list);
         profileFilter.name = "BIM Profile Filter";
         profileFilter.gameObject.SetActive(true);
         var filterRect = (RectTransform)profileFilter.transform;
@@ -193,7 +197,8 @@ sealed class RailwayBimExplorer
         for (var i = 0; i < ui.stageButtons.Length; i++)
         {
             string stage = RailwayBimStages.All[i].name;
-            Label(ui.stageButtons[i], (i + 1).ToString(), 18);
+            bool namedStages=ui.controller.Aim2Candidate?.HasTrainingMedia==true;
+            Label(ui.stageButtons[i], namedStages?RailwayBimStages.All[i].name:(i + 1).ToString(), namedStages?13:18);
             var tip = ui.stageButtons[i].gameObject.AddComponent<RailwayBimTooltip>();
             tip.Target = hint;
             tip.Hint = stage;
@@ -227,6 +232,12 @@ sealed class RailwayBimExplorer
         profileFilter.onClick.RemoveAllListeners();
         profileFilter.onClick.AddListener(() =>
         {
+            if(ui.controller.Aim2Candidate?.IsTraining==true)
+            {
+                trainingByComponent=!trainingByComponent;
+                Refresh(lastSelection);
+                return;
+            }
             tree.ToggleProfileFilter();
             var text = tree.OnlyCompleteProfiles ? "Đủ hồ sơ" : "Tất cả";
             Label(profileFilter, text, 14);
@@ -285,7 +296,13 @@ sealed class RailwayBimExplorer
 
     public void Refresh(string id)
     {
-        tree.Load(ui.controller.Store, ui.controller.zoneViewer, ui.controller.Attributes.ProfileIds);
+        if(ui.controller.Aim2Candidate is {IsTraining:true} candidate)
+        {
+            tree.UseTrainingTree(candidate,trainingByComponent);
+            Label(profileFilter,trainingByComponent?"Theo cấu kiện":"Theo vị trí",14);
+        }
+        tree.Load(ui.controller.Store, ui.controller.zoneViewer,
+            ui.controller.Unified == null ? ui.controller.Attributes.ProfileIds : Array.Empty<string>(), ui.controller.Unified);
         id = ui.controller.GroupSelection?.Key ?? id;
         if (!fromTree && id != null && ui.search.text.Length > 0 && id != lastSelection)
         {
@@ -309,7 +326,7 @@ sealed class RailwayBimExplorer
     {
         bool listing = tab == "General";
         bool selected = id != null || ui.controller.GroupSelection != null;
-        bool life = tab == "Lifecycle" && id != null && ui.controller.GroupSelection == null;
+        bool life = tab == "Lifecycle" && id != null && (ui.controller.GroupSelection == null || ui.controller.Unified != null);
         list.gameObject.SetActive(listing);
         details.gameObject.SetActive(!listing);
         empty.gameObject.SetActive(!selected);
@@ -323,7 +340,7 @@ sealed class RailwayBimExplorer
     void UpdateViewport()
     {
         var camera = ui.controller.cameraController.GetComponent<Camera>();
-        bool visible = panel.gameObject.activeInHierarchy;
+        bool visible = !ui.controller.cameraController.xrPresentation && panel.gameObject.activeInHierarchy;
         Rect rect = visible ? new Rect(PanelWidth, 0, 1 - PanelWidth, 1) : new Rect(0, 0, 1, 1);
         if (camera.rect != rect) camera.rect = rect;
         if (oldSize == panel.rect.size) return;

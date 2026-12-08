@@ -1,0 +1,549 @@
+[
+  {
+    "TaskID": "WP01",
+    "Objective": "Data contracts và repository",
+    "Priority": "P0",
+    "Dependencies": [],
+    "FilesToRead": [
+      "Assets/ProjectLopHoc/Scripts/Lifecycle/Unified/Aim2CandidateRepository.Codes.cs",
+      "Documentation/AIM_Architecture/08_SERVICE_CONTRACTS.md"
+    ],
+    "FilesToModify": [
+      "Assets/ProjectLopHoc/Scripts/Lifecycle/Unified/Aim2CandidateRepository.Codes.cs"
+    ],
+    "FilesToCreate": [
+      "Assets/ProjectLopHoc/Scripts/Lifecycle/Unified/AssetQuery.cs"
+    ],
+    "ExistingComponentsToReuse": [
+      "Aim2CandidateRepository.Codes.cs"
+    ],
+    "DatabaseChanges": "Index truy vấn con nếu thiếu",
+    "ServiceContracts": [
+      "AssetQueryService",
+      "TreeService",
+      "DataViewService"
+    ],
+    "UIComponentIDs": [
+      "UI04"
+    ],
+    "ImplementationSteps": [
+      "Đưa truy vấn bảng và export về cùng spec",
+      "thêm cursor và thứ tự ổn định",
+      "đo EXPLAIN trước/sau."
+    ],
+    "AcceptanceTestIDs": [
+      "AT001",
+      "AT002"
+    ],
+    "DefinitionOfDone": [
+      "0 FK, cùng asset, alias, counter, geometry và binding fingerprint",
+      "Không thiếu/trùng, thứ tự xác định; selection đúng khi sort"
+    ],
+    "Risk": "Mất asset ở trang cuối",
+    "Rollback": "Chạy trên bản sao, giữ v4 và receipts. Ngừng writer, xuất delta, chỉ chuyển về bản cũ sau đối chiếu như 03_DATABASE_DESIGN.",
+    "ImplementationGroup": "A",
+    "ImplementationStatus": "PARTIAL"
+  },
+  {
+    "TaskID": "WP02",
+    "Objective": "Danh mục và ma trận",
+    "Priority": "P0",
+    "Dependencies": [
+      "WP01"
+    ],
+    "FilesToRead": [
+      "Assets/ProjectLopHoc/Scripts/Lifecycle/Unified/Aim2CandidateRepository.Codes.cs",
+      "Assets/ProjectLopHoc/Scripts/Lifecycle/Unified/Aim2CandidateRepository.Properties.cs",
+      "Documentation/AIM_Architecture/08_SERVICE_CONTRACTS.md"
+    ],
+    "FilesToModify": [
+      "Assets/ProjectLopHoc/Scripts/Lifecycle/Unified/Aim2CandidateRepository.Codes.cs",
+      "Assets/ProjectLopHoc/Scripts/Lifecycle/Unified/Aim2CandidateRepository.Properties.cs"
+    ],
+    "FilesToCreate": [
+      "Assets/ProjectLopHoc/Scripts/Lifecycle/Unified/InformationMatrix.cs"
+    ],
+    "ExistingComponentsToReuse": [
+      "Aim2CandidateRepository.Codes.cs",
+      "Aim2CandidateRepository.Properties.cs"
+    ],
+    "DatabaseChanges": "MatrixPolicy,AllowedValues,CodeCatalogEdits",
+    "ServiceContracts": [
+      "DataDictionaryService",
+      "InformationMatrixService",
+      "PropertyDefinitionService"
+    ],
+    "UIComponentIDs": [
+      "UI17",
+      "UI18",
+      "UI19"
+    ],
+    "ImplementationSteps": [
+      "Triển khai namespace và trạng thái",
+      "resolve rule theo lớp",
+      "thêm sửa ngừng dùng có revision và audit."
+    ],
+    "AcceptanceTestIDs": [
+      "AT003",
+      "AT004"
+    ],
+    "DefinitionOfDone": [
+      "Alias chỉ mở đúng asset; mã lạ rõ nghĩa chưa xác minh; ID bất biến",
+      "NA ẩn, trùng rule bị chặn; tên/đơn vị đúng sau reopen"
+    ],
+    "Risk": "Nhãn thay đổi làm mất khóa",
+    "Rollback": "Chạy trên bản sao, giữ v4 và receipts. Ngừng writer, xuất delta, chỉ chuyển về bản cũ sau đối chiếu như 03_DATABASE_DESIGN.",
+    "ImplementationGroup": "A",
+    "ImplementationStatus": "PARTIAL"
+  },
+  {
+    "TaskID": "WP03",
+    "Objective": "Shell và cây",
+    "Priority": "P0",
+    "Dependencies": [
+      "WP01"
+    ],
+    "FilesToRead": [
+      "Assets/ProjectLopHoc/Scripts/Lifecycle/Unified/RailwayBimDashboard.Information.cs",
+      "Assets/ProjectLopHoc/Scripts/Lifecycle/RailwayBimTree.cs",
+      "Documentation/AIM_Architecture/08_SERVICE_CONTRACTS.md"
+    ],
+    "FilesToModify": [
+      "Assets/ProjectLopHoc/Scripts/Lifecycle/Unified/RailwayBimDashboard.Information.cs",
+      "Assets/ProjectLopHoc/Scripts/Lifecycle/RailwayBimTree.cs"
+    ],
+    "FilesToCreate": [
+      "Assets/ProjectLopHoc/Scripts/Lifecycle/Unified/InformationManagementEntry.cs"
+    ],
+    "ExistingComponentsToReuse": [
+      "RailwayBimDashboard.Information.cs",
+      "RailwayBimTree.cs"
+    ],
+    "DatabaseChanges": "Không",
+    "ServiceContracts": [
+      "TreeService",
+      "AssetQueryService"
+    ],
+    "UIComponentIDs": [
+      "UI01",
+      "UI03",
+      "UI04"
+    ],
+    "ImplementationSteps": [
+      "Thêm entry chỉ dữ liệu",
+      "lazy-load subtree",
+      "khôi phục path và selection sau điều hướng."
+    ],
+    "AcceptanceTestIDs": [
+      "AT005",
+      "AT006"
+    ],
+    "DefinitionOfDone": [
+      "Đọc được danh mục khi không có camera, model hay zone",
+      "Đúng cha, không tạo leaf từ tên GameObject, focus phục hồi"
+    ],
+    "Risk": "Vô tình load Scene 3D",
+    "Rollback": "Tắt entry/presenter mới, phục hồi entry đã nghiệm thu và selection context.",
+    "ImplementationGroup": "A",
+    "ImplementationStatus": "PENDING"
+  },
+  {
+    "TaskID": "WP04",
+    "Objective": "Bảng và hồ sơ",
+    "Priority": "P0",
+    "Dependencies": [
+      "WP01",
+      "WP03"
+    ],
+    "FilesToRead": [
+      "Assets/ProjectLopHoc/Scripts/Lifecycle/Unified/RailwayBimDashboard.Information.cs",
+      "Documentation/AIM_Architecture/08_SERVICE_CONTRACTS.md"
+    ],
+    "FilesToModify": [
+      "Assets/ProjectLopHoc/Scripts/Lifecycle/Unified/RailwayBimDashboard.Information.cs"
+    ],
+    "FilesToCreate": [
+      "Assets/ProjectLopHoc/Scripts/Lifecycle/Unified/InformationGrid.cs"
+    ],
+    "ExistingComponentsToReuse": [
+      "RailwayBimDashboard.Information.cs"
+    ],
+    "DatabaseChanges": "SavedViews",
+    "ServiceContracts": [
+      "DataViewService",
+      "AssetProfileService"
+    ],
+    "UIComponentIDs": [
+      "UI04",
+      "UI05",
+      "UI06"
+    ],
+    "ImplementationSteps": [
+      "Pool hàng và cột nhìn thấy",
+      "lưu filter/sort/width",
+      "liên kết cùng asset và kiểm quyền ngay khi mở."
+    ],
+    "AcceptanceTestIDs": [
+      "AT007",
+      "AT008"
+    ],
+    "DefinitionOfDone": [
+      "Cột và kích thước đúng, số hàng UI theo viewport, tập chọn đúng 668",
+      "Cùng AssetKey, giữ scroll/filter; thiếu binding giải thích rõ"
+    ],
+    "Risk": "Chọn toàn bộ tải hết ID",
+    "Rollback": "Chạy trên bản sao, giữ v4 và receipts. Ngừng writer, xuất delta, chỉ chuyển về bản cũ sau đối chiếu như 03_DATABASE_DESIGN.",
+    "ImplementationGroup": "A",
+    "ImplementationStatus": "PARTIAL"
+  },
+  {
+    "TaskID": "WP05",
+    "Objective": "Mẫu và sửa hàng loạt",
+    "Priority": "P1",
+    "Dependencies": [
+      "WP02",
+      "WP04"
+    ],
+    "FilesToRead": [
+      "Assets/ProjectLopHoc/Scripts/Lifecycle/Unified/Aim2CandidateRepository.Properties.cs",
+      "Assets/ProjectLopHoc/Scripts/Lifecycle/Unified/RailwayBimDashboard.Information.cs",
+      "Documentation/AIM_Architecture/08_SERVICE_CONTRACTS.md"
+    ],
+    "FilesToModify": [
+      "Assets/ProjectLopHoc/Scripts/Lifecycle/Unified/Aim2CandidateRepository.Properties.cs",
+      "Assets/ProjectLopHoc/Scripts/Lifecycle/Unified/RailwayBimDashboard.Information.cs"
+    ],
+    "FilesToCreate": [
+      "Assets/ProjectLopHoc/Scripts/Lifecycle/Unified/PropertyEditPreview.cs"
+    ],
+    "ExistingComponentsToReuse": [
+      "Aim2CandidateRepository.Properties.cs",
+      "RailwayBimDashboard.Information.cs"
+    ],
+    "DatabaseChanges": "ScopePropertyValues,tombstone theo owner",
+    "ServiceContracts": [
+      "PropertyValueService",
+      "PropertyDefinitionService"
+    ],
+    "UIComponentIDs": [
+      "UI05",
+      "UI07",
+      "UI18",
+      "UI20"
+    ],
+    "ImplementationSteps": [
+      "Join giá trị hiệu lực theo tập",
+      "preview affected/excluded",
+      "kiểm lại revisions rồi commit và làm mới bảng."
+    ],
+    "AcceptanceTestIDs": [
+      "AT009",
+      "AT010"
+    ],
+    "DefinitionOfDone": [
+      "Giữ override và số đo, tombstone không hồi sinh, restore tường minh",
+      "Không ghi dở một hàng; làm mới preview và retry đúng một transaction"
+    ],
+    "Risk": "Ghi đè dữ liệu cá thể",
+    "Rollback": "Chạy trên bản sao, giữ v4 và receipts. Ngừng writer, xuất delta, chỉ chuyển về bản cũ sau đối chiếu như 03_DATABASE_DESIGN.",
+    "ImplementationGroup": "B",
+    "ImplementationStatus": "PENDING"
+  },
+  {
+    "TaskID": "WP06",
+    "Objective": "Sáu giai đoạn",
+    "Priority": "P1",
+    "Dependencies": [
+      "WP02",
+      "WP05",
+      "WP08:B"
+    ],
+    "FilesToRead": [
+      "Assets/ProjectLopHoc/Scripts/Lifecycle/Unified/Aim2CandidateRepository.cs",
+      "Assets/ProjectLopHoc/Scripts/Lifecycle/Unified/RailwayBimDashboard.Aim2.cs",
+      "Documentation/AIM_Architecture/08_SERVICE_CONTRACTS.md"
+    ],
+    "FilesToModify": [
+      "Assets/ProjectLopHoc/Scripts/Lifecycle/Unified/Aim2CandidateRepository.cs",
+      "Assets/ProjectLopHoc/Scripts/Lifecycle/Unified/RailwayBimDashboard.Aim2.cs"
+    ],
+    "FilesToCreate": [
+      "Assets/ProjectLopHoc/Scripts/Lifecycle/Unified/LifecycleProjection.cs"
+    ],
+    "ExistingComponentsToReuse": [
+      "Aim2CandidateRepository.cs",
+      "RailwayBimDashboard.Aim2.cs"
+    ],
+    "DatabaseChanges": "LifecycleCurrent",
+    "ServiceContracts": [
+      "LifecycleService",
+      "AssetProfileService"
+    ],
+    "UIComponentIDs": [
+      "UI08",
+      "UI09",
+      "UI10",
+      "UI11",
+      "UI12",
+      "UI13"
+    ],
+    "ImplementationSteps": [
+      "Đọc hồ sơ đúng cấp",
+      "dựng projection từ event",
+      "hiển thị timeline và supersession",
+      "rebuild thử."
+    ],
+    "AcceptanceTestIDs": [
+      "AT011",
+      "AT012"
+    ],
+    "DefinitionOfDone": [
+      "Đúng giai đoạn, đúng cấp và quyền, số đo không bị sửa",
+      "Cùng kết quả và thứ tự; canonical history giữ nguyên"
+    ],
+    "Risk": "Trạng thái hiện hành lệch lịch sử",
+    "Rollback": "Chạy trên bản sao, giữ v4 và receipts. Ngừng writer, xuất delta, chỉ chuyển về bản cũ sau đối chiếu như 03_DATABASE_DESIGN.",
+    "ImplementationGroup": "C",
+    "ImplementationStatus": "PENDING"
+  },
+  {
+    "TaskID": "WP07",
+    "Objective": "Kiểm tra và bảo trì",
+    "Priority": "P1",
+    "Dependencies": [
+      "WP06"
+    ],
+    "FilesToRead": [
+      "Assets/ProjectLopHoc/Scripts/Lifecycle/Unified/Aim2CandidateRepository.Operations.cs",
+      "Assets/ProjectLopHoc/Scripts/Lifecycle/Unified/RailwayBimDashboard.Aim2.cs",
+      "Documentation/AIM_Architecture/08_SERVICE_CONTRACTS.md"
+    ],
+    "FilesToModify": [
+      "Assets/ProjectLopHoc/Scripts/Lifecycle/Unified/Aim2CandidateRepository.Operations.cs",
+      "Assets/ProjectLopHoc/Scripts/Lifecycle/Unified/RailwayBimDashboard.Aim2.cs"
+    ],
+    "FilesToCreate": [
+      "Assets/ProjectLopHoc/Scripts/Lifecycle/Unified/FieldJournalPresenter.cs"
+    ],
+    "ExistingComponentsToReuse": [
+      "Aim2CandidateRepository.Operations.cs",
+      "RailwayBimDashboard.Aim2.cs"
+    ],
+    "DatabaseChanges": "Unique khóa idempotency khi thiếu",
+    "ServiceContracts": [
+      "InspectionService",
+      "MaintenanceService"
+    ],
+    "UIComponentIDs": [
+      "UI14",
+      "UI15",
+      "UI16"
+    ],
+    "ImplementationSteps": [
+      "Form theo phương pháp",
+      "ghi số đo, phát hiện và kết quả trong transaction",
+      "xử lý phát lại EventID."
+    ],
+    "AcceptanceTestIDs": [
+      "AT013",
+      "AT014"
+    ],
+    "DefinitionOfDone": [
+      "Hai bản ghi riêng, replay không tăng, đổi nội dung cần amendment",
+      "Lỗi sát ô, không ghi sai; trạng thái + kết quả + lịch sử đồng bộ"
+    ],
+    "Risk": "Đếm lặp một sự kiện",
+    "Rollback": "Chạy trên bản sao, giữ v4 và receipts. Ngừng writer, xuất delta, chỉ chuyển về bản cũ sau đối chiếu như 03_DATABASE_DESIGN.",
+    "ImplementationGroup": "C",
+    "ImplementationStatus": "PENDING"
+  },
+  {
+    "TaskID": "WP08",
+    "Objective": "Trao đổi Excel",
+    "Priority": "P1",
+    "Dependencies": [
+      "WP02",
+      "WP04",
+      "WP05"
+    ],
+    "FilesToRead": [
+      "Assets/ProjectLopHoc/Scripts/Lifecycle/Unified/Aim2CandidateRepository.Excel.cs",
+      "Assets/ProjectLopHoc/Scripts/Lifecycle/Unified/RailwayBimDashboard.Aim2Excel.cs",
+      "Assets/ProjectLopHoc/Scripts/Lifecycle/Unified/UttUnifiedBimWorkbook.cs",
+      "Documentation/AIM_Architecture/08_SERVICE_CONTRACTS.md"
+    ],
+    "FilesToModify": [
+      "Assets/ProjectLopHoc/Scripts/Lifecycle/Unified/Aim2CandidateRepository.Excel.cs",
+      "Assets/ProjectLopHoc/Scripts/Lifecycle/Unified/RailwayBimDashboard.Aim2Excel.cs",
+      "Assets/ProjectLopHoc/Scripts/Lifecycle/Unified/UttUnifiedBimWorkbook.cs"
+    ],
+    "FilesToCreate": [
+      "Assets/ProjectLopHoc/Scripts/Lifecycle/Unified/ExchangeStaging.cs"
+    ],
+    "ExistingComponentsToReuse": [
+      "Aim2CandidateRepository.Excel.cs",
+      "RailwayBimDashboard.Aim2Excel.cs",
+      "UttUnifiedBimWorkbook.cs"
+    ],
+    "DatabaseChanges": "ExchangeStage,metadata exchange",
+    "ServiceContracts": [
+      "ExcelExportService",
+      "ExcelImportService",
+      "DataViewService"
+    ],
+    "UIComponentIDs": [
+      "UI21",
+      "UI22",
+      "UI23",
+      "UI24",
+      "UI25"
+    ],
+    "ImplementationSteps": [
+      "Nối bốn chế độ với spec",
+      "stream các phần",
+      "map vào staging và so B/C/I",
+      "áp dụng hoặc hoàn tác rồi reopen."
+    ],
+    "AcceptanceTestIDs": [
+      "AT015",
+      "AT016"
+    ],
+    "DefinitionOfDone": [
+      "View trùng grid, meta đầy đủ, mapping xác nhận, tải đủ phần",
+      "Mặc định skip conflict; giao dịch nguyên tử; undo stale bị chặn"
+    ],
+    "Risk": "Hết quota hoặc đóng tab giữa apply",
+    "Rollback": "Chạy trên bản sao, giữ v4 và receipts. Ngừng writer, xuất delta, chỉ chuyển về bản cũ sau đối chiếu như 03_DATABASE_DESIGN.",
+    "ImplementationGroup": "B+C",
+    "ImplementationStatus": "PENDING",
+    "DeliverySlices": [
+      {
+        "Group": "B",
+        "Dependencies": [
+          "WP02",
+          "WP04",
+          "WP05"
+        ],
+        "Scope": "Technical/type/asset Excel roundtrip"
+      },
+      {
+        "Group": "C",
+        "Dependencies": [
+          "WP07",
+          "WP08:B"
+        ],
+        "Scope": "Lifecycle and event Excel"
+      }
+    ]
+  },
+  {
+    "TaskID": "WP09",
+    "Objective": "Liên kết Viewer",
+    "Priority": "P1",
+    "Dependencies": [
+      "WP03",
+      "WP04",
+      "WP06"
+    ],
+    "FilesToRead": [
+      "Assets/ProjectLopHoc/Scripts/Lifecycle/Unified/RailwayBimDashboard.Information.cs",
+      "Assets/ProjectLopHoc/Scripts/Lifecycle/RailwayBimDashboard.cs",
+      "Documentation/AIM_Architecture/08_SERVICE_CONTRACTS.md"
+    ],
+    "FilesToModify": [
+      "Assets/ProjectLopHoc/Scripts/Lifecycle/Unified/RailwayBimDashboard.Information.cs",
+      "Assets/ProjectLopHoc/Scripts/Lifecycle/RailwayBimDashboard.cs"
+    ],
+    "FilesToCreate": [
+      "Assets/ProjectLopHoc/Scripts/Lifecycle/Unified/BimNavigationContext.cs"
+    ],
+    "ExistingComponentsToReuse": [
+      "RailwayBimDashboard.Information.cs",
+      "RailwayBimDashboard.cs"
+    ],
+    "DatabaseChanges": "Không",
+    "ServiceContracts": [
+      "AssetProfileService",
+      "TreeService"
+    ],
+    "UIComponentIDs": [
+      "UI01",
+      "UI02",
+      "UI06",
+      "UI17"
+    ],
+    "ImplementationSteps": [
+      "Viewer chỉ đọc",
+      "truyền context",
+      "chờ zone và binding trước focus",
+      "phục hồi camera và hủy request cũ."
+    ],
+    "AcceptanceTestIDs": [
+      "AT017",
+      "AT018"
+    ],
+    "DefinitionOfDone": [
+      "Không selection cũ, highlight, focus, tách, cắt, cô lập và X-ray hoạt động",
+      "Lỗi có thể phục hồi, vẫn thấy dữ liệu tài sản"
+    ],
+    "Risk": "Focus nhầm khi đổi chọn nhanh",
+    "Rollback": "Tắt entry/presenter mới, phục hồi entry đã nghiệm thu và selection context.",
+    "ImplementationGroup": "D",
+    "ImplementationStatus": "PENDING"
+  },
+  {
+    "TaskID": "WP10",
+    "Objective": "Nghiệm thu tích hợp",
+    "Priority": "P1",
+    "Dependencies": [
+      "WP07",
+      "WP08",
+      "WP09"
+    ],
+    "FilesToRead": [
+      "Assets/ProjectLopHoc/Scripts/Lifecycle/Unified/Aim2CandidateRepository.cs",
+      "Assets/ProjectLopHoc/Scripts/Lifecycle/Unified/RailwayBimDashboard.Information.cs",
+      "Documentation/AIM_Architecture/08_SERVICE_CONTRACTS.md"
+    ],
+    "FilesToModify": [
+      "Assets/ProjectLopHoc/Scripts/Lifecycle/Unified/Aim2CandidateRepository.cs",
+      "Assets/ProjectLopHoc/Scripts/Lifecycle/Unified/RailwayBimDashboard.Information.cs"
+    ],
+    "FilesToCreate": [
+      "Assets/Editor/Tests/AIMQualificationTests.cs"
+    ],
+    "ExistingComponentsToReuse": [
+      "Aim2CandidateRepository.cs",
+      "RailwayBimDashboard.Information.cs"
+    ],
+    "DatabaseChanges": "Chỉ DB test",
+    "ServiceContracts": [
+      "DataViewService",
+      "ExcelImportService"
+    ],
+    "UIComponentIDs": [
+      "UI01",
+      "UI02",
+      "UI04",
+      "UI23",
+      "UI25"
+    ],
+    "ImplementationSteps": [
+      "Chạy fixture, migration trên clone, Editor, PC và Web",
+      "lưu bằng chứng thao tác thật",
+      "đối chiếu hash bảo toàn."
+    ],
+    "AcceptanceTestIDs": [
+      "AT019",
+      "AT020"
+    ],
+    "DefinitionOfDone": [
+      "Giá trị và audit bền vững, quota lỗi có trạng thái rõ",
+      "Đối chiếu ngưỡng từng môi trường, chưa chạy thì NOT_TESTED"
+    ],
+    "Risk": "Kết luận Web từ Editor",
+    "Rollback": "Chạy trên bản sao, giữ v4 và receipts. Ngừng writer, xuất delta, chỉ chuyển về bản cũ sau đối chiếu như 03_DATABASE_DESIGN.",
+    "ImplementationGroup": "D",
+    "ImplementationStatus": "PENDING"
+  }
+]

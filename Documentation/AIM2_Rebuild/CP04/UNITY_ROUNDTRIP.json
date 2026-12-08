@@ -1,0 +1,12 @@
+{
+  "output": null,
+  "diagnostics": [],
+  "success": true,
+  "result": {
+    "applied": "Đã nhập 1 ô.",
+    "rolledBack": "Đã hoàn tác 1 ô.",
+    "restored": true,
+    "receipts": 1,
+    "rollbacks": 1
+  }
+}

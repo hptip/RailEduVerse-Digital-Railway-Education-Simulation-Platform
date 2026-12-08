@@ -1,0 +1,42 @@
+{
+  "representatives": 72,
+  "classes": 42,
+  "records": 432,
+  "source_bytes": 85020672,
+  "candidate_bytes": 68808704,
+  "identity_sha256": {
+    "Assets": "775121fe92cd903cef55663756539668ea251cec77a8d3d1d229941c277724e6",
+    "AssetAlias": "ce59451d39c9752807be2f6064dce9a45d55b48fe1323b54f6c97e67b5f8144f",
+    "AssetCoverage": "8eff703a2aed21ccca96cd95f586d8583e212f765ccc5e3a1880749d1eaf3d4b",
+    "ModelBinding": "15790c4aa280e0face4a914c980d0cdc924727df0ed8d1f54ae8e049a220e72d",
+    "GeometryMeasurements": "35cd4a40a3f9db15a37e3ea66d8ba39881495c1f3211b12977ba6782ae0de5cf",
+    "AssetTypeAssignments": "54b78c17861ca291a08ba4af639dcc0e7c5b2c68b65df9db0432574a69eebe73"
+  },
+  "retained_tables": [
+    "AssetAlias",
+    "AssetClasses",
+    "AssetCounters",
+    "AssetCoverage",
+    "AssetTypeAssignments",
+    "AssetTypes",
+    "Assets",
+    "ClassMinimums",
+    "ClassPropertyRules",
+    "CodeCatalogEdits",
+    "GenerationRules",
+    "GeometryMeasurements",
+    "ModelBinding",
+    "Projects",
+    "PropertyDefinitions",
+    "PropertyEditPolicy",
+    "PropertySources",
+    "RegistrySnapshot",
+    "ScopeAssets",
+    "Sections",
+    "SimulationScenarios",
+    "TypeEvidence",
+    "TypeFactProvenance",
+    "TypeProperties",
+    "WorkScopes"
+  ]
+}

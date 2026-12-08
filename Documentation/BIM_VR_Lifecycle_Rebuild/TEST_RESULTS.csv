@@ -1,0 +1,17 @@
+ID,Result,Scope,Evidence
+G0,PASS,Workspace,"main fb82184e; Unity 6000.3.0f1; scene unchanged in Git"
+G1,PASS,Verified generated outputs,CLEANUP_MANIFEST.csv
+M2-REGISTRY,PASS,SQLite,"72 representatives; 42 classes; 432 lifecycle records; six protected-table fingerprints; FK and integrity checks"
+M2-DEPTH,NOT TESTED,BIM content review,"Specialist validation and model variant consolidation remain"
+M3-TYPE,PASS,Windows native C# on a clone,"Shared fact reaches same-type peer; other type and private record unaffected; add and retire custom field; several records under one stage"
+M3-CROSS-SECTION,NOT TESTED,SQLite,"Peer tested within a catalog type; old segment-split types still require review"
+M4-EDITOR-BASE,PASS,Unity initial candidate,"Play Mode on target scene; component/location toggle; focus on Z021-TL-S001-B001-C001; original Game View screenshot"
+M4-EDITOR-FINAL,BLOCKED,Unity final candidate,"Automatic approval review unavailable after usage limit; compile separately via bundled Roslyn"
+M5-EDITOR-BASE,PASS,Unity initial candidate,"Export from Viewer; import edited lifecycle workbook via buttons; re-export matched and stale input rejected"
+M5-ROUNDTRIP,PASS,Windows native C# on a clone,"Nine sheets; edit numeric fact/lifecycle/code; add property and lifecycle record; backup and revision; stale rejection; transaction rollback; reopen; protected registry equal"
+M5-EDITOR-FINAL,BLOCKED,Unity final candidate,"Latest runtime editing and Excel buttons need end-to-end repetition in Unity"
+M5-WEB,NOT TESTED,WebGL candidate,"Web write disabled pending SQLite backup verification; rollback Web server unchanged"
+M6-SIMULATOR,NOT TESTED,XR Simulator,"Screenshot includes simulator panel; controller and ray workflows not exercised"
+M6-QUEST,NOT TESTED,Meta Quest,"No test of this candidate on headset"
+M7,NOT TESTED,ISO 19650 internal review,"Checklist included; no certification claim"
+G10,PASS,Integration notes,TUTORIAL_INTEGRATION_NOTES.md

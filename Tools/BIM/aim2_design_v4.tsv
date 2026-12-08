@@ -1,0 +1,27 @@
+TypeKey	Label	Kind	Unit	Value	Reference	Location	Basis
+TRK/Rail	Tiết diện ray thiết kế	Text		49E1 (S49)	AM-RAIL	tr. 6; Flat Bottom Rails	Chọn profile gần kích thước bao nhất cho thiết kế đào tạo.
+TRK/Rail	Mác thép ray được duyệt	Text		R260	AM-RAIL	tr. 9; Mechanical properties	Chọn mác thép của nhóm EN 13674-1 trong kịch bản.
+TRK/Rail	Khối lượng danh nghĩa theo mét	Number	kg/m	49.39	AM-RAIL	tr. 6; 49E1	Dữ liệu catalogue của profile được chọn; không tính từ mesh.
+TRK/Rail	Chiều cao tiết diện danh nghĩa	Number	mm	149	AM-RAIL	tr. 6; 49E1	Dữ liệu danh nghĩa tra catalogue.
+TRK/Rail	Bề rộng chân ray danh nghĩa	Number	mm	125	AM-RAIL	tr. 6; 49E1	Dùng làm kích thước tham chiếu khi chọn bộ liên kết mẫu.
+TRK/Rail	Bề rộng đầu ray danh nghĩa	Number	mm	67	AM-RAIL	tr. 6; 49E1	Tham chiếu cho bài thực hành so biên dạng.
+TRK/Assembly	Giao diện ray của cụm	Text		Chân ray 49E1; kẹp đàn hồi trên đệm tải; gối đỡ cố định	AM-RAIL	tr. 6; kích thước chân ray	Mô tả giao diện đào tạo; chưa xác minh tải siết và catalogue lắp ghép.
+TRK/Fastener	Giao diện bộ kẹp	Text		Cụm đàn hồi dùng với chân ray danh nghĩa 125 mm	AM-RAIL	tr. 6; 49E1	Khóa giả định chung với mẫu ray và bộ đệm.
+TRK/Pad	Điều kiện chọn đệm	Text		Chọn theo ghế ray 49E1, kiểm vị trí tỳ và gá giữ	RB-TRACK	mục về thượng tầng và bộ liên kết	Không gán độ cứng nếu chưa có mẫu sản phẩm cụ thể.
+TRK/Sleeper	Loại tà vẹt trong kịch bản	Text		Bê tông đúc sẵn với hai vị trí gối ray	RB-TRACK	mục thượng tầng	Mô phỏng loại cấu tạo; bước bố trí thiết kế cần bản vẽ riêng.
+TRK/Slab	Chức năng bản đỡ trong cụm	Text		Bản cốt thép đỡ liên kết ray và truyền tải vào nền	RB-TRACK	mục thượng tầng trên kết cấu đỡ	Không chọn tải trọng hoặc bề dày thiết kế theo mesh.
+BRG/Facility	Sơ đồ hệ chịu lực mô phỏng	Text		Nhịp dầm trên hệ trụ và móng theo catalog SO 201	RB-CIVIL	mục cấu tạo công trình trên cao	Dùng để phân nhóm kiểm tra; chưa đánh giá sức chịu tải cầu.
+BRG/IfcBeam	Điều kiện theo dõi dầm	Text		Ghi mốc gối, ảnh vết nứt và trạng thái tải tại lần đo	RB-CIVIL	mục biến dạng và dao động	Áp cho mẫu dầm nhịp; chi tiết viền được đánh giá theo vai trò của occurrence.
+BRG/IfcPile	Giao diện đầu cọc	Text		Đầu cọc truyền tải vào đài; theo dõi bằng hồ sơ công đoạn	RB-CIVIL	mục tải và giải pháp kết cấu	Không suy chiều sâu cọc hoặc địa chất ngoài phần model.
+TUN/Facility	Giải pháp quản lý chống thấm	Text		Phân biệt cửa hầm, mạch nối vỏ và thoát nước đáy	RB-CIVIL	mục waterproofing	Forest_01/02 khảo sát riêng theo cùng bộ nguyên tắc.
+TUN/Lining	Vật liệu và giao diện mạch nối	Text		Vỏ bê tông cốt thép giả định, mạch nối có chi tiết kín nước	RB-CIVIL	mục waterproofing	Chưa chốt cấp bê tông, gioăng hay bề dày thiết kế.
+TUN/Invert	Chức năng mặt đáy	Text		Dẫn thu nước từ vỏ vào hệ thoát, quản lý theo mốc vòng	RB-CIVIL	mục tunnel and cut and cover	Tách hư hỏng nước đọng khỏi biến dạng kết cấu.
+OCL/System	Cấu hình treo của hệ	Text		Dây tiếp xúc và dây chịu lực nối bằng dây treo, cách điện tại điểm đỡ	RB-OCL	mục 3 và 4	Chọn hệ treo dây kép đi cùng kịch bản cấp điện 2×25 kV AC.
+OCL/System	Điện áp danh định được duyệt	Number	kV	25	RB-TPS	tr. 11; mục 3.1	Điện áp dây tiếp xúc so với ray hồi của bài tập 2×25 kV, không gán hệ thống thật.
+OCL/System	Tần số danh định giả lập	Number	Hz	50	RB-TPS	tr. 11; mục 3.1	Cùng bộ giả định với cấp điện 2×25 kV AC.
+OCL/Contact	Vật liệu danh nghĩa đào tạo	Text		Dây tiếp xúc hợp kim đồng; quy cách chung trong hệ treo	RB-OCL	mục catenary system components	Điện áp và tiết diện cần lựa chọn gói thiết kế đồng bộ.
+OCL/Dropper	Giao diện hai đầu	Text		Một đầu nối dây chịu lực, đầu còn lại nối dây tiếp xúc	RB-OCL	mục catenary system components	Gắn công tác kiểm tra với nhịp và nhóm kẹp.
+OCL/Insulator	Giao diện cách điện	Text		Tách dây mang điện khỏi cấu kiện đỡ, kiểm đầu nối cùng cụm	RB-OCL	mục 4.11	Mục đích đào tạo; chưa gán chiều dài đường rò.
+SBG/SubgradeLayer	Cấu tạo quản lý lớp nền	Text		Quản lý cấp phối và kết quả đầm chặt theo từng lớp	RB-DESIGN	RBDG-MAN-015	Thông số độ chặt cần phương pháp và loại vật liệu tương ứng.
+SBG/Drain	Nguyên tắc bố trí điểm theo dõi	Text		Cửa thu, đoạn dòng chảy và vị trí xả được kiểm riêng	NR-DRAIN	mục Drainage maintenance	Mô phỏng thao tác kiểm vật cản và tình trạng thoát.
+STA/Station	Phạm vi khai thác giả lập	Text		Ga đón trả khách với hồ sơ công trình, lối tiếp cận và bàn giao	RB-DESIGN	RBDG-MAN-026	Không tạo chi tiết bên trong khi chưa có binding.

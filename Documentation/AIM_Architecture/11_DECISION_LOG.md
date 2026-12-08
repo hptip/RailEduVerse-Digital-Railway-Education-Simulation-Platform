@@ -1,0 +1,16 @@
+# Các quyết định bàn giao
+1. Một kho nghiệp vụ v4 theo phiên, hai entry dùng cùng registry. Lý do là sinh viên cần quản lý khi model chưa tải; chứng cứ tại 01.
+2. Giữ khóa TEXT hiện hành. Bản đo point lookup chưa cho thấy lý do để sửa 49.208 liên kết. Mọi thay đổi khóa cần benchmark và migration riêng.
+3. Parent quản lý là một, membership phụ là nhiều. Chỉ gắn quan hệ có chứng cứ nguồn.
+4. Ma trận xác định applicability, định nghĩa và giá trị tách nhau, sự kiện nhiều lần có khóa độc lập. Unknown suy ra khi thiếu giá trị áp dụng. Không tự ghi nhận nghiệm thu thật từ dữ liệu đào tạo.
+5. Một DataViewSpec cho grid và Excel, mặc định một sheet theo công việc. Giữ adapter đọc file cũ và export view cho chuyên gia. Giữ tombstone, kiểm revision và audit.
+6. Phạm vi đưa lên menu là học mô hình và quản lý hồ sơ; giữ dữ liệu cũ nhưng hoãn CDE nâng cao, đấu thầu, tài chính, kho, tutorial và backend production. Không can thiệp SO201, XR, streaming.
+7. UI mẫu HTML độc lập mạng. Giá trị minh họa và kết quả nhấn nút trong prototype không phải bằng chứng GUI production. Các mục tiêu 100k–1M là điều kiện đo.
+
+## Cơ sở tham khảo
+- Rail Baltica phân tách thuộc tính chung/chuyên ngành/loại và dùng bảng mã. Vận dụng thành matrix versioned, dictionary và cấu hình đợt bàn giao. [BIM Manual](https://railbaltica.org/wp-content/uploads/2025/07/RBDG-MAN-033-0103_BIMManual.pdf) · [Codification and Data Management](https://www.railbaltica.org/wp-content/uploads/2025/11/RBDG-MAN-035-0104_CodificationDataManagement.pdf)
+- Crossrail cung cấp từ điển dữ liệu tài sản trong chương trình bàn giao. Dùng quan hệ phân cấp và metadata thuộc tính để tra cứu yêu cầu AD4; mapping lớp cụ thể cần duyệt trước trao đổi. [Crossrail Asset Data Dictionary](https://learninglegacy.crossrail.co.uk/documents/crossrail-asset-data-dictionary/)
+- Danh sách, bộ lọc, chi tiết, sửa theo tập và quyền là tham chiếu cho grid sinh viên. [Autodesk Assets](https://help.autodesk.com/cloudhelp/ENU/Build-Assets/files/Assets_Work_with_Assets.html) · [Bulk updates](https://help.autodesk.com/cloudhelp/ENG/Build-Assets/files/work-with-assets/Assets_Bulk_Updates.html)
+- Cấu hình exchange và danh sách chọn thuộc tính là cơ sở cho mapping và Saved View. Cách staging B/C/I là quyết định UTTVR. [Bentley AssetWise](https://docs.bentley.com/LiveContent/web/AssetWise%20CONNECT%20Edition%20Help-v3/en/GUID-BC2942A8-A662-406D-920B-FE7B617C2D66.html) · [BIMcollab Lists](https://helpcenter.bimcollab.com/en/articles/355906-set-up-lists-in-bimcollab-zoom)
+- ISO 19650 hướng dẫn quản lý thông tin; IFC mô tả dữ liệu trao đổi mô hình; COBie phục vụ bàn giao thông tin vận hành. Chỉ adapter exchange ánh xạ type/component/system/attribute/job/document/picklist theo phiên bản; cần xác minh loại event của hợp đồng nhận. Cấu trúc SQLite và tám nhóm sheet do dự án chọn. [IMI Framework](https://www.ukbimframework.org/resources/) · [COBie](https://nibs.org/nbims/v3/cobie)
+- Uniclass phân loại, bSDD cung cấp dictionary/class/property/allowed values, IDS dùng biểu diễn yêu cầu thông tin có thể kiểm bằng máy đối với IFC. Chỉ gắn classification có nguồn và phiên bản; không tự gán mã tương đương. [Uniclass](https://uniclass.thenbs.com/) · [bSDD](https://technical.buildingsmart.org/services/bsdd/data-structure/)
