@@ -47,7 +47,7 @@ Giữ nguyên các mapping VR đang dùng; chỉ bổ sung, không có nút hai 
 | Unity Editor – playtest tự động `RayPlaytest` (Thực hành bảo trì) | **82/82 đạt**, 0 lỗi Console: khảo sát HD 8/8 bước theo đúng quy trình đo → xác nhận; khoá xác nhận khi chưa đo; số đo đúng/sai; hồ sơ + ảnh; chấm từng tiêu chí; quy trình bảo trì 8 loại lỗi (chuẩn bị thiếu bị báo, chi tiết không sửa ngay); bài được giao 100 điểm khi làm đủ. |
 | Biên dịch | Sạch lỗi (Assembly-CSharp, Assembly-CSharp-Editor). |
 | XR Simulator | Đã tắt theo yêu cầu – không dùng. |
-| WebGL | Build thành công 08/12 20:56 (0 lỗi, 11 phút 50 giây, thư mục `Vuild`). Chạy: `Backend/start_backend.bat` + `node Documentation/PlatformCompatibility/WebTests/serve.mjs .\Vuild 8778` → http://127.0.0.1:8778/ |
+| WebGL | Build lại thành công 08/12 21:22 (0 lỗi, 10 phút 32 giây, thư mục `Vuild`; đã gồm mã PIN, cầm bằng grip, bảng nổi thu nhỏ). Chạy: `Backend/start_backend.bat` + `node Documentation/PlatformCompatibility/WebTests/serve.mjs .\Vuild 8778` → http://127.0.0.1:8778/ |
 | Backend (bản sao CSDL tạm) | Đăng nhập mật khẩu, tạo mã PIN, đăng nhập bằng PIN, dùng lại PIN bị từ chối, lưu hồ sơ + ảnh: đều đúng. |
 | Kính Quest thật | **Người dùng kiểm thử** (Quest Link trong Editor hoặc bản Android). Kiểm tra: bảng nổi đọc rõ, tia bấm nút, A/B/☰/Y, giữ cò siết, đặt cấu kiện, menu nổi từng scene, khung hình ổn định ở mức Trung bình. |
 
