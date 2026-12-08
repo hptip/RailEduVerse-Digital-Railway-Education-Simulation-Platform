@@ -38,7 +38,8 @@ namespace ProjectLopHoc.UI
             // Bản Web: phím L/Tab do UttClassPanel tự xử lý.
             if (UttWebPresentation.Active) return;
             if (UttWebPresentation.Active && (SceneQuickMenu.IsOpen || UttChat.IsTyping)) return;
-            bool togglePressed = _xrMode ? WasXRControllerTogglePressed() : WasToggleKeyPressed();
+            // VR: nút A không mở bảng cũ nữa – bảng lớp học mới (UttClassPanel) mở từ bảng điều khiển chung
+            bool togglePressed = _xrMode ? (!UttVrRig.Active && WasXRControllerTogglePressed()) : WasToggleKeyPressed();
             if (togglePressed)
             {
                 ToggleDashboard();

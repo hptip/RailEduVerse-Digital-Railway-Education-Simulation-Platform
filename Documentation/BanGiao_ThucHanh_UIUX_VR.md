@@ -65,3 +65,15 @@ Giữ nguyên các mapping VR đang dùng; chỉ bổ sung, không có nút hai 
 - Chưa audit bằng ảnh Play Mode các scene cần đăng nhập + mạng Fusion (Campus, Classroom, Showroom, Yên Tử, BIM) – cần kiểm thử thủ công trên Web/kính.
 - Tần số quét Quest (72/90 Hz) dùng mặc định OpenXR.
 - Chat trong VR vẫn dùng bàn phím hệ thống Quest.
+
+## 6. Cập nhật 08/12 23:56 – điều khiển VR tối giản, Bảng điều khiển chung
+
+Nút tay cầm (mọi scene): **cò phải** trỏ – bấm – giữ; **cần trái / phải** đi lại / quay (cần phải lên/xuống khi lái tàu); **Y (hoặc ☰)** một nút bật / tắt: đang mở bảng nào thì đóng bảng đó, không có thì mở **Bảng điều khiển**; **grip** cầm cấu kiện (thực hành); **X** nhảy. A và B không còn gán.
+
+Bảng điều khiển (`UttActionPanel`) dùng chung Web (phím H) và VR: mỗi dòng là một nút bấm được, nội dung theo scene. Đã gỡ khỏi tay cầm các UI cũ: bảng lớp học cũ (A), menu chuyển khu vực cũ (Y), bảng tài sản BIM riêng (X), đổi góc nhìn tàu (B) – tất cả chuyển vào Bảng điều khiển. Bảng chi tiết tàu đổi sang giao diện Liquid Glass, Esc / Y đóng.
+
+## 7. Cập nhật 09/12 00:01 – Y menu tổng, B bảng điều khiển
+
+- **Y** (hoặc ☰) tay trái: **menu tổng** (cá nhân, chuyển khu vực, cài đặt – cùng menu E bản Web); bấm lại để đóng.
+- **B** tay phải: **Bảng điều khiển** (nút chức năng của scene); bấm lại để đóng; đang mở bảng khác (bản đồ, bảng lớp, bảng thực hành, chi tiết tàu…) thì B đóng bảng đó trước.
+- Trên kính, Bảng điều khiển không lặp mục Chuyển khu vực / Cá nhân (đã có ở Y).

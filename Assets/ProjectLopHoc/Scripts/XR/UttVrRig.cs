@@ -36,21 +36,24 @@ public sealed class UttVrRig : MonoBehaviour
     static void Boot()
     {
         if (UttWebPresentation.Active || _instance != null) return;
+        // Kính qua Link: cửa sổ Unity thường không được chọn khi đang đeo kính → vẫn nhận tay cầm
+        Application.runInBackground = true;
+        InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
+#if UNITY_EDITOR
+        InputSystem.settings.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
+#endif
         var go = new GameObject("UTT VR Rig (chung)");
         DontDestroyOnLoad(go);
         _instance = go.AddComponent<UttVrRig>();
     }
 
     // ------------------------------------------------------------ phím ảo
-    Keyboard _vk;
-    readonly HashSet<Key> _pulse = new HashSet<Key>();
     readonly HashSet<Key> _down = new HashSet<Key>();
-    bool _lastSent;
     UnityEngine.XR.InputDevice _left, _right;
-    bool _menuPrev;
+    bool _menuPrev, _ctlPrev;
 
     /// <summary>Bấm nhanh một phím (một khung hình) – dùng cho nút trên menu nổi.</summary>
-    public static void Pulse(Key k) { if (_instance != null) _instance._pulse.Add(k); }
+    public static void Pulse(Key k) => UttKeyPulse.Press(k); // một bàn phím ảo dùng chung
 
     static bool Btn(UnityEngine.XR.InputDevice d, InputFeatureUsage<bool> u) => d.isValid && d.TryGetFeatureValue(u, out bool v) && v;
 
@@ -61,40 +64,44 @@ public sealed class UttVrRig : MonoBehaviour
         if (!_right.isValid) _right = InputDevices.GetDeviceAtXRNode(XRNode.RightHand);
 
         // Menu nổi: nút ☰ tay trái
-        bool menu = Btn(_left, UnityEngine.XR.CommonUsages.menuButton);
-        if (menu && !_menuPrev) ToggleMenu();
+        // Y (hoặc ☰) tay trái: MENU TỔNG (cá nhân, chuyển khu vực, cài đặt) – bấm lại để đóng
+        bool menu = Btn(_left, UnityEngine.XR.CommonUsages.menuButton) || Btn(_left, UnityEngine.XR.CommonUsages.secondaryButton);
+        if (menu && !_menuPrev)
+        {
+            if (UttActionPanel.IsOpen) UttActionPanel.Close();
+            UttProfilePanel.Toggle(); // menu tổng dùng chung bản Web (menu E)
+        }
         _menuPrev = menu;
+
+        // B tay phải: BẢNG ĐIỀU KHIỂN (các nút chức năng của scene) – bấm lại để đóng; đang mở bảng khác thì đóng bảng đó trước
+        bool ctl = Btn(_right, UnityEngine.XR.CommonUsages.secondaryButton);
+        if (ctl && !_ctlPrev)
+        {
+            if (UttActionPanel.IsOpen) UttActionPanel.Close();
+            else if (OtherPanelOpen()) UttKeyPulse.Press(Key.Escape);
+            else UttActionPanel.Toggle();
+        }
+        _ctlPrev = ctl;
 
         // Nút → phím
         var keys = new List<Key>();
-        if (Btn(_right, UnityEngine.XR.CommonUsages.primaryButton)) keys.Add(Key.Enter);      // A
-        if (Btn(_right, UnityEngine.XR.CommonUsages.secondaryButton))                          // B
-        {
-            if (_menu != null && _menu.activeSelf) _menu.SetActive(false); else keys.Add(Key.Escape);
-        }
+        // A, B không gán nữa: bấm nút trên bảng bằng tia + cò; đóng / mở bảng bằng Y
         if (_right.isValid && _right.TryGetFeatureValue(UnityEngine.XR.CommonUsages.primary2DAxis, out Vector2 rs) && Mathf.Abs(rs.x) < 0.5f)
         {
             if (rs.y > 0.7f) keys.Add(Key.W);
             else if (rs.y < -0.7f) keys.Add(Key.S);
         }
-        foreach (var k in _pulse) keys.Add(k);
-        _pulse.Clear();
-
-        bool changed = keys.Count != _down.Count || !keys.TrueForAll(_down.Contains);
-        if (changed || _lastSent)
-        {
-            if (_vk == null) _vk = InputSystem.AddDevice<Keyboard>("UttVrKeyboard");
-            InputSystem.QueueStateEvent(_vk, new KeyboardState(keys.ToArray()));
-            _down.Clear(); foreach (var k in keys) _down.Add(k);
-            _lastSent = keys.Count > 0; // luôn gửi thêm 1 trạng thái trống sau khi nhả
-        }
+        UttKeyPulse.SetHeld(keys); // giữ phím theo nút tay cầm (cùng bàn phím ảo với Bảng điều khiển)
 
         EnsureSharedPanels();
         ConvertCanvases();
         if (_menu != null && _menu.activeSelf) KeepMenuInView();
     }
 
-    void OnDestroy() { if (_vk != null) InputSystem.RemoveDevice(_vk); }
+
+    /// <summary>Có bảng nào (ngoài Bảng điều khiển) đang mở – để Y đóng nó.</summary>
+    static bool OtherPanelOpen() =>
+        (UttOverlay.BlocksGameplay && !UttProfilePanel.IsOpen) || RailPracticeManager.UiOpen || TrainInfoPopupUI.IsOpen || SceneQuickMenu.IsOpen;
 
     // ------------------------------------------------------------ các bảng dùng chung với bản Web
     GameObject _panels;
@@ -115,6 +122,7 @@ public sealed class UttVrRig : MonoBehaviour
         _panels.AddComponent<UttPresenter>();
         _panels.AddComponent<UttClassPanel>();
         _panels.AddComponent<UttQuizLive>();
+        _panels.AddComponent<UttActionPanel>(); // bảng điều khiển chung (thay menu ☰ riêng và menu Y cũ)
     }
 
     // ------------------------------------------------------------ giao diện Web → bảng nổi

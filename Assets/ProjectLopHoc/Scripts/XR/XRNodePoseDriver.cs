@@ -24,7 +24,14 @@ public sealed class XRNodePoseDriver : MonoBehaviour
         string handUsage = node == XRNode.LeftHand ? "LeftHand" :
                            node == XRNode.RightHand ? "RightHand" : string.Empty;
 
- #if ENABLE_INPUT_SYSTEM
+         // Ưu tiên tư thế từ XR runtime (UnityEngine.XR.InputDevices): luôn cập nhật kể cả khi cửa sổ Unity không được chọn.
+        // Input System có thể ngừng cập nhật thiết bị XR khi mất focus (đeo kính qua Link) → tia đứng yên dù cò vẫn bấm được.
+        if (!_device.isValid || _device.characteristics == InputDeviceCharacteristics.None)
+            _device = InputDevices.GetDeviceAtXRNode(node);
+
+        if (_device.isValid && TryApplyLegacyPose()) return;
+
+#if ENABLE_INPUT_SYSTEM
         if (!string.IsNullOrEmpty(handUsage))
         {
             // Prefer a genuinely tracked Quest controller. A simulator device
@@ -32,12 +39,7 @@ public sealed class XRNodePoseDriver : MonoBehaviour
             // a stale pose; do not let that pose override the XR runtime.
             if (TryApplyInputSystemPose(handUsage, simulatedOnly: false)) return;
         }
- #endif
-
-        if (!_device.isValid || _device.characteristics == InputDeviceCharacteristics.None)
-            _device = InputDevices.GetDeviceAtXRNode(node);
-
-        if (_device.isValid && TryApplyLegacyPose()) return;
+#endif
 
 #if ENABLE_INPUT_SYSTEM
         if (!string.IsNullOrEmpty(handUsage) && Application.isEditor && IsSimulatorActive() &&

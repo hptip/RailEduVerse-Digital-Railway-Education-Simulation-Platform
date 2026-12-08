@@ -24,6 +24,13 @@ public sealed class UttProfilePanel : MonoBehaviour
     static UttProfilePanel _inst;
     bool _forAreas; // mở bằng F1: cho phép cả ở scene không có nhân vật (Quản lý vòng đời)
 
+    /// <summary>Mở / đóng menu tổng (nút Y tay cầm VR) – không phụ thuộc phím E (E bay lên trong scene BIM).</summary>
+    public static void Toggle()
+    {
+        if (_inst == null) return;
+        if (IsOpen) _inst.Close(); else _inst.Open();
+    }
+
     /// <summary>F1: mở/đóng menu ở mục Chuyển khu vực.</summary>
     public static void ToggleAreas()
     {

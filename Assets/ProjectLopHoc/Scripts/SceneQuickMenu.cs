@@ -168,6 +168,7 @@ public sealed class SceneQuickMenu : MonoBehaviour
             controllerPressed |= _leftMenuAction != null && _leftMenuAction.IsPressed();
 #endif
 
+            if (UttVrRig.Active) controllerPressed = false; // VR: Y mở bảng điều khiển chung (UttActionPanel) – có mục Chuyển khu vực
             if (controllerPressed && !_leftToggleWasPressed)
                 togglePressed = true;
             _leftToggleWasPressed = controllerPressed;

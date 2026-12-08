@@ -40,7 +40,8 @@ static class UttUiShots
         {
             SessionState.SetBool("UttUiShots.keyDone", true);
             string k = SessionState.GetString("UttUiShots.key", "");
-            if (k.Length > 0 && System.Enum.TryParse<UnityEngine.InputSystem.Key>(k, true, out var key)) UttVrRig.Pulse(key);
+            if (k == "Panel") UttActionPanel.Toggle();
+            else if (k.Length > 0 && System.Enum.TryParse<UnityEngine.InputSystem.Key>(k, true, out var key)) UttKeyPulse.Press(key);
         }
         if (Stage == 1 && EditorApplication.isPlaying && now >= At)
         {

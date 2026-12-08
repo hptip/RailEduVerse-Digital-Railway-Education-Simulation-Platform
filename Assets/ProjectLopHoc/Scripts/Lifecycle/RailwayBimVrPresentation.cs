@@ -57,7 +57,7 @@ public sealed class RailwayBimVrPresentation:MonoBehaviour
         if(Keyboard.current?.f2Key.wasPressedThisFrame==true&&!Typing())SetPanelVisible(!visible);
         if(!manualEditorMode&&Time.realtimeSinceStartupAsDouble>nextDeviceCheck){nextDeviceCheck=Time.realtimeSinceStartupAsDouble+1;if(!IsVr&&WantsHeadset())SetVrMode(true);}
         if(!IsVr||!controller.Ready)return;
-        if(togglePanel.WasPressedThisFrame())SetPanelVisible(!visible);
+        if(togglePanel.WasPressedThisFrame()&&!UttVrRig.Active)SetPanelVisible(!visible); // VR: bảng tài sản mở từ Bảng điều khiển chung (F2)
         if(!visible&&locomotionEnabled&&!(sceneMenu!=null&&sceneMenu.IsMenuOpen))StepLocomotion(moveInput.ReadValue<Vector2>(),turnInput.ReadValue<Vector2>(),Time.unscaledDeltaTime);
     }
     public void StepLocomotion(Vector2 move,Vector2 turn,float deltaTime)

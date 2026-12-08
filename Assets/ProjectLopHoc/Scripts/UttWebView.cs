@@ -75,6 +75,7 @@ public static class UttWebView
         go.AddComponent<UttPresenter>();
         go.AddComponent<UttClassPanel>();
         go.AddComponent<UttQuizLive>();
+        go.AddComponent<UttActionPanel>(); // bảng điều khiển bấm được (thay bảng phím H)
     }
 
     public static void SetMode(Mode mode)
@@ -119,12 +120,9 @@ public sealed class UttWebViewRunner : MonoBehaviour
         bool typing = IsTyping();
 
         // Phím H: ẩn/hiện bảng phím điều khiển
+        // Phím H: bảng điều khiển – mỗi dòng là một nút bấm được (thay bảng chỉ liệt kê phím)
         if (kb != null && !typing && kb.hKey.wasPressedThisFrame && UttWebView.SceneAllowsFirstPerson)
-        {
-            _keysVisible = !_keysVisible;
-            PlayerPrefs.SetInt(KeyHintsPref, _keysVisible ? 1 : 0);
-            PlayerPrefs.Save();
-        }
+            UttActionPanel.Toggle();
         UpdateKeyHints();
 
         // Phím V: đổi góc nhìn
@@ -166,7 +164,7 @@ public sealed class UttWebViewRunner : MonoBehaviour
         // Gõ chat không mở khoá chuột (vẫn ở góc nhìn thứ nhất/thứ ba, chỉ khoá di chuyển và xoay).
         // Bài thực hành bảo trì đang mở bảng (nhiệm vụ, chọn lỗi, kết quả…): hiện chuột để bấm thẳng vào nút.
         bool practiceUi = RailPracticeManager.UiOpen;
-        if (practiceUi || RailwayBimDashboard.StandaloneInformationOpen || SceneQuickMenu.IsOpen || UttProfilePanel.IsOpen || UttMinimap.WorldMapOpen || UttClassPanel.IsOpen || UttPresenter.ZoomOpen || UttQuizLive.IsOpen || (typing && !UttChat.IsTyping) || alt || openedPanel)
+        if (practiceUi || UttActionPanel.IsOpen || RailwayBimDashboard.StandaloneInformationOpen || SceneQuickMenu.IsOpen || UttProfilePanel.IsOpen || UttMinimap.WorldMapOpen || UttClassPanel.IsOpen || UttPresenter.ZoomOpen || UttQuizLive.IsOpen || (typing && !UttChat.IsTyping) || alt || openedPanel)
         {
             if (Cursor.lockState == CursorLockMode.Locked) Unlock();
         }
@@ -224,9 +222,9 @@ public sealed class UttWebViewRunner : MonoBehaviour
         }
 
         // Bảng của bài thực hành bảo trì nằm giữa màn hình: tạm ẩn bảng phím để không đè lên.
-        bool show = _keysVisible && !RailPracticeManager.UiOpen;
+        bool show = false; // bảng phím cũ đã thay bằng UttActionPanel (nút bấm được)
         if (_keysPanel.activeSelf != show) _keysPanel.SetActive(show);
-        bool showTab = !_keysVisible && !RailPracticeManager.UiOpen;
+        bool showTab = !UttActionPanel.IsOpen && !RailPracticeManager.UiOpen;
         if (_keysTab.activeSelf != showTab) _keysTab.SetActive(showTab);
         if (!show) return;
 
@@ -404,7 +402,7 @@ public sealed class UttWebViewRunner : MonoBehaviour
         _keysPanel = panel;
 
         // Khi ẩn: chỉ còn một nhãn nhỏ ở viền phải nhắc phím H.
-        var tabLabel = MakeLabel(parent, font, "KeyHintsTab", "<color=#FFD54F><b>H</b></color>  Phím điều khiển",
+        var tabLabel = MakeLabel(parent, font, "KeyHintsTab", "<color=#FFD54F><b>H</b></color>  Bảng điều khiển",
             new Vector2(1f, 0.5f), Vector2.zero, 18);
         _keysTab = tabLabel.transform.parent.gameObject;
         var tabRt = (RectTransform)_keysTab.transform;

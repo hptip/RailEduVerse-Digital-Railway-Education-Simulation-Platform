@@ -74,7 +74,9 @@ public sealed class TrainExteriorView : MonoBehaviour
                 if (player.Object != null && player.Object.IsValid && player.HasStateAuthority && player.IsDrivingTrain(train)) { driver = player; break; }
         }
         if (active && !LocalDriver) SetExterior(false);
-        if (toggle.WasPressedThisFrame() && !UttDesktopCursor.ModalOpen) ToggleView();
+        // VR: nút B chỉ để đóng bảng; xem tàu từ bên ngoài mở từ Bảng điều khiển chung (phím ảo B)
+        bool pressed = UttVrRig.Active ? Keyboard.current?.bKey.wasPressedThisFrame == true : toggle.WasPressedThisFrame();
+        if (pressed && !UttDesktopCursor.ModalOpen) ToggleView();
         if (!active) return;
         if (!driver.UsesXrView)
         {
