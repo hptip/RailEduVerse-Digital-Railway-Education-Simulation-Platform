@@ -287,7 +287,9 @@ public sealed partial class RailwayBimController:MonoBehaviour
     {
         if (GroupSelection != null)
         {
-            if (TryScopeBounds(ScopeRenderers(), out var scopeBounds)) cameraController.Focus(scopeBounds, 0, false);
+            if (cameraController.xrPresentation && zoneViewer?.OpenScope(GroupSelection, focusAnyGroup: true) == true)
+                return;
+            FocusLoadedGroup();
             return;
         }
         if (bridge != null && bridge.TryGetSelectedBounds(out var bridgeBounds))
@@ -299,6 +301,10 @@ public sealed partial class RailwayBimController:MonoBehaviour
         }
         if (!ViewingDetailedZone) { zoneViewer.Refocus(); return; }
         if(SelectedID==null){cameraController.Focus(Level==0?cameraController.zoneBounds:Level==1?segments[SegmentID].bounds:blocks[BlockID].bounds,Level,false);return;}var proxy=Visible(SelectedID);if(proxy!=null)cameraController.Focus(proxy.GetComponent<Renderer>().bounds,Level,false);}
+    internal void FocusLoadedGroup()
+    {
+        if (TryScopeBounds(ScopeRenderers(), out var bounds)) cameraController.Focus(bounds, 0, false);
+    }
     public void ToggleVisibility(){if(SelectedID==null)return;var proxy=Visible(SelectedID);if(proxy==null)return;var renderer=proxy.GetComponent<Renderer>();renderer.enabled=!renderer.enabled;RefreshOutline();Message(renderer.enabled?"Đã hiện đối tượng":"Đã ẩn đối tượng; chọn lại từ danh sách để hiện");}
     public void ToggleIsolation()
     {

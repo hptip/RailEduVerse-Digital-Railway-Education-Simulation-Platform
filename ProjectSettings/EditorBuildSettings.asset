@@ -77,7 +77,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/ProjectLopHoc/Generated/RuntimeZones/Zone_026.unity
     guid: d6c75ac7cf9407e448bca928e8a84040
-  - enabled: 1
+  - enabled: 0
     path: Assets/ProjectLopHoc/Scenes/YenTuHaLongXanh_SaBan.unity
     guid: 379cb3a64e8d52b46b4b6c7076591f12
   m_configObjects:

@@ -12,6 +12,11 @@ public sealed class XRNodePoseDriver : MonoBehaviour
 {
     [SerializeField] private XRNode node = XRNode.Head;
     [SerializeField] private bool usePointerPose;
+    internal bool UsePointerPose
+    {
+        get => usePointerPose;
+        set => usePointerPose = value;
+    }
     [SerializeField] public bool trackPosition = true;
     private UnityEngine.XR.InputDevice _device;
 

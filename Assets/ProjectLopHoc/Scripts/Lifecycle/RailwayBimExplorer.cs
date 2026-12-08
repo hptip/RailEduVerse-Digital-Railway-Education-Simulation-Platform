@@ -18,6 +18,15 @@ sealed class RailwayBimExplorer
     readonly RailwayBimDashboard ui;
     readonly RectTransform panel, list, details, fields, breadcrumb, tools, cameraGuide;
     internal RectTransform Panel => panel;
+    internal void SetVrLayout(bool enabled, bool sharedCanvas)
+    {
+        if (sharedCanvas || !enabled)
+        {
+            panel.anchorMin = enabled ? new Vector2(.14f, .05f) : Vector2.zero;
+            panel.anchorMax = enabled ? new Vector2(.66f, .95f) : new Vector2(PanelWidth, 1);
+        }
+        tree.SetVrMode(enabled);
+    }
     readonly TMP_Text count, hint, empty, selectedCaption;
     readonly RailwayBimTree tree;
     internal bool TrySelectGroup(string key) => tree.TrySelectGroup(key);

@@ -10,7 +10,15 @@ using UttVr.BridgePilot;
 // Each row is rebound as it enters the ScrollRect. The model pool is managed by the controller.
 sealed class RailwayBimTree
 {
-    const float RowHeight = 39;
+    bool vrMode;
+    float RowHeight => vrMode ? 52 : 39;
+
+    internal void SetVrMode(bool enabled)
+    {
+        if (vrMode == enabled) return;
+        vrMode = enabled;
+        Rebuild();
+    }
     const int SearchLimit = 150;
 
     sealed class Node
@@ -544,6 +552,7 @@ sealed class RailwayBimTree
         if (node == null) return;
         if (!node.IsElement)
         {
+            if (vrMode && !expanded.Contains(node.Key)) ToggleBranch(row);
             SelectScope(node);
             Rebuild();
             return;
@@ -633,16 +642,18 @@ sealed class RailwayBimTree
             bool searching = query.Length > 0;
             int level = searching ? 0 : node.Depth;
             float indent = 7 + Mathf.Min(level, 8) * 19;
-            RailwayBimExplorer.Fill(row.Label.rectTransform, indent + 38, 0, 5, 0);
-            RailwayBimExplorer.Top(row.Icon.rectTransform, 0, RowHeight - 2, indent, 0, 30);
+            float expandWidth = vrMode ? 40 : 20;
+            RailwayBimExplorer.Fill(row.Label.rectTransform, indent + expandWidth + 18, 0, 5, 0);
+            RailwayBimExplorer.Top(row.Icon.rectTransform, 0, RowHeight - 2, indent, 0, vrMode ? 40 : 30);
+            row.Icon.fontSize = vrMode ? 27 : 17;
             row.Expand.gameObject.SetActive(!node.IsElement);
-            RailwayBimExplorer.Top((RectTransform)row.Expand.transform, 0, RowHeight, indent, 0, 20);
+            RailwayBimExplorer.Top((RectTransform)row.Expand.transform, 0, RowHeight, indent, 0, expandWidth);
             row.Folder.gameObject.SetActive(!node.IsElement);
-            if (!node.IsElement) RailwayBimExplorer.Top(row.Folder.rectTransform, 14, 11, indent + 16, 0, 15);
+            if (!node.IsElement) RailwayBimExplorer.Top(row.Folder.rectTransform, (RowHeight - 11) * .5f, 11, indent + expandWidth - 4, 0, 15);
             row.ElementMark.gameObject.SetActive(node.IsElement);
             if (node.IsElement)
             {
-                RailwayBimExplorer.Top(row.ElementMark.rectTransform, 14, 8, indent + 13, 0, 8);
+                RailwayBimExplorer.Top(row.ElementMark.rectTransform, vrMode ? 21 : 14, 8, indent + 13, 0, 8);
                 row.ElementMark.color = node.HasProfile
                     ? new Color32(245, 191, 81, 255) : new Color32(179, 202, 224, 255);
             }
@@ -654,7 +665,7 @@ sealed class RailwayBimTree
             }
             row.Icon.text = node.IsElement ? "" : expanded.Contains(node.Key) ? "−" : "+";
             row.Icon.color = new Color32(71, 175, 252, 255);
-            row.Label.fontSize = searching ? 15 : 17;
+            row.Label.fontSize = vrMode ? 21 : searching ? 15 : 17;
             row.Label.fontStyle = node.IsElement ? FontStyles.Normal : FontStyles.Bold;
             row.Label.text = searching && node.Asset != null ? node.Label + "  ·  " + Location(node.Asset.AssetID, false) : node.Label;
             row.Tooltip.Hint = node.Asset == null ? node.Label : Location(node.Asset.AssetID) + "  ·  " + node.Asset.AssetID;

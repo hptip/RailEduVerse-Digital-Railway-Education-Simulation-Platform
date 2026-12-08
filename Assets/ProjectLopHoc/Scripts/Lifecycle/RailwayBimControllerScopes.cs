@@ -42,14 +42,15 @@ public sealed partial class RailwayBimController
         ReleaseViewEffects();
         RestoreIsolation();
         bridge?.Clear();
-        if (ViewingDetailedZone && Level > 0) SetOverview();
+        bool desktopNavigation = !cameraController.xrPresentation;
+        if (desktopNavigation && ViewingDetailedZone && Level > 0) SetOverview();
         SelectedID = null;
         GroupSelection = scope;
         zoneViewer?.PrepareGroupView();
-        bool focusPending = zoneViewer?.OpenScope(scope) == true;
+        bool focusPending = desktopNavigation && zoneViewer?.OpenScope(scope) == true;
         zoneViewer?.RefineGroupView(scope);
         RefreshScopeView();
-        if (scope.IsSection && !focusPending) FocusSelected();
+        if (desktopNavigation && scope.IsSection && !focusPending) FocusSelected();
         RailwayBimExplorer.Audit($"BimScope,{scope.Key},{scope.AssetIds.Count},{string.Join("|", scope.Zones)}");
         Changed?.Invoke();
     }

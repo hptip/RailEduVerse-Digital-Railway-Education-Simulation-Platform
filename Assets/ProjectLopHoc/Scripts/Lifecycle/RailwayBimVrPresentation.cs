@@ -19,15 +19,43 @@ using TMPro;
 public sealed class RailwayBimVrPresentation:MonoBehaviour
 {
     public RailwayBimController controller;public RailwayBimDashboard dashboard;public Canvas dashboardCanvas;public GameObject localRigPrefab;
-    [Range(.2f,2.5f)] public float locomotionSpeed=1.8f;[Range(15,60)] public float snapTurnDegrees=30;[Range(.1f,.6f)] public float deadzone=.22f;
+    const float MinLocomotionSpeed = .2f;
+    const float MaxLocomotionSpeed = 12f;
+    [Range(MinLocomotionSpeed, MaxLocomotionSpeed)] public float locomotionSpeed = 8f;
+    [Range(15,60)] public float snapTurnDegrees=30;[Range(.1f,.6f)] public float deadzone=.22f;
     public bool locomotionEnabled=true;public float panelDistance=1.25f;
     public bool IsVr{get;private set;}public XROrigin Origin{get;private set;}public bool PanelVisible=>visible;
     public bool LeftCollapsed{get;private set;}public bool AssetCollapsed{get;private set;}
     bool visible=true,pendingView,manualEditorMode,turnArmed=true,panelPlaced;double nextDeviceCheck;float nextTurn;Vector3 panelForward;
     GameObject ownedRig;Camera desktop;XRRayInteractor[] rays=Array.Empty<XRRayInteractor>();RailwayBimVrKeyboard keyboard;SceneQuickMenu sceneMenu;
-    InputAction togglePanel,moveInput,turnInput;
-    sealed class RaySettings{public XRRayInteractor ray;public XRInteractionManager manager;public float distance;public bool ui;public int inputMode;public XRInputValueReader<Vector2> scroll;public InputAction scrollAction;}
+    InputAction togglePanel,moveInput,turnInput,gripInput;
+    sealed class RaySettings{public XRRayInteractor ray;public XRInteractionManager manager;public float distance;public bool ui;public int inputMode;public XRInputValueReader<Vector2> scroll;}
+    bool CanNavigate => IsVr && locomotionEnabled && Origin?.Camera != null &&
+        (!visible || gripInput.IsPressed()) && !keyboard.IsOpen &&
+        !UttActionPanel.IsOpen && !UttProfilePanel.IsOpen && !(sceneMenu != null && sceneMenu.IsMenuOpen);
+
+    sealed class PanelScroll : IXRInputValueReader<Vector2>
+    {
+        readonly RailwayBimVrPresentation presentation;
+        readonly InputAction stick;
+
+        public PanelScroll(RailwayBimVrPresentation presentation, InputAction stick)
+        {
+            this.presentation = presentation;
+            this.stick = stick;
+        }
+
+        public Vector2 ReadValue() => TryReadValue(out var value) ? value : Vector2.zero;
+
+        public bool TryReadValue(out Vector2 value)
+        {
+            value = presentation.CanNavigate ? Vector2.zero : stick.ReadValue<Vector2>();
+            return value != Vector2.zero;
+        }
+    }
     readonly List<RaySettings> savedRays=new List<RaySettings>();
+    readonly List<HandPointer> handPointers = new List<HandPointer>();
+    Material pointerMaterial;
     Vector3 previousOriginPosition;Quaternion previousOriginRotation;XROrigin preservedOrigin;bool reusedRig,originSnapshotTaken,previousCameraEnabled,previousListenerEnabled;StereoTargetEyeMask previousStereo;
     sealed class RectState
     {
@@ -42,8 +70,11 @@ public sealed class RailwayBimVrPresentation:MonoBehaviour
     {
         desktop=controller.cameraController.GetComponent<Camera>();sceneMenu=FindFirstObjectByType<SceneQuickMenu>();
         togglePanel=new InputAction("Bảng tài sản",InputActionType.Button,"<XRController>{LeftHand}/primaryButton");togglePanel.Enable();
-        moveInput=new InputAction("Di chuyển riêng khi ẩn UI",InputActionType.Value,"<XRController>{LeftHand}/primary2DAxis");moveInput.Enable();
-        turnInput=new InputAction("Quay nấc riêng khi ẩn UI",InputActionType.Value,"<XRController>{RightHand}/primary2DAxis");turnInput.Enable();
+        moveInput=new InputAction("Di chuyển BIM",InputActionType.Value,"<XRController>{LeftHand}/{Primary2DAxis}");moveInput.Enable();
+        turnInput=new InputAction("Xoay BIM",InputActionType.Value,"<XRController>{RightHand}/{Primary2DAxis}");turnInput.Enable();
+        gripInput=new InputAction("Giữ grip để di chuyển BIM",InputActionType.Button,"<XRController>/{GripButton}");
+        gripInput.AddBinding("<XRController>/{Grip}");
+        gripInput.Enable();
         controller.cameraController.ViewRequested+=RequestView;keyboard=gameObject.AddComponent<RailwayBimVrKeyboard>();keyboard.presentation=this;keyboard.dashboard=dashboard;
         if(dashboard.leftNav!=null)desktopLeft=new RectState((RectTransform)dashboard.leftNav.transform);desktopAsset=new RectState((RectTransform)dashboard.assetPanel.transform);
     }
@@ -58,32 +89,132 @@ public sealed class RailwayBimVrPresentation:MonoBehaviour
         if(!manualEditorMode&&Time.realtimeSinceStartupAsDouble>nextDeviceCheck){nextDeviceCheck=Time.realtimeSinceStartupAsDouble+1;if(!IsVr&&WantsHeadset())SetVrMode(true);}
         if(!IsVr||!controller.Ready)return;
         if(togglePanel.WasPressedThisFrame()&&!UttVrRig.Active)SetPanelVisible(!visible); // VR: bảng tài sản mở từ Bảng điều khiển chung (F2)
-        if(!visible&&locomotionEnabled&&!(sceneMenu!=null&&sceneMenu.IsMenuOpen))StepLocomotion(moveInput.ReadValue<Vector2>(),turnInput.ReadValue<Vector2>(),Time.unscaledDeltaTime);
+        StepLocomotion(moveInput.ReadValue<Vector2>(),turnInput.ReadValue<Vector2>(),Time.unscaledDeltaTime);
     }
     public void StepLocomotion(Vector2 move,Vector2 turn,float deltaTime)
     {
-        if(!IsVr||visible||!locomotionEnabled||Origin?.Camera==null)return;
+        if (Mathf.Abs(turn.x) < .3f) turnArmed = true;
+        if (!CanNavigate) return;
+        var rig = Origin.transform;
+        var startPosition = rig.position;
+        var startRotation = rig.rotation;
+        float travel = Mathf.Clamp(locomotionSpeed, MinLocomotionSpeed, MaxLocomotionSpeed) * Mathf.Min(deltaTime, .05f);
         var head=Origin.Camera.transform;var forward=Vector3.ProjectOnPlane(head.forward,Vector3.up).normalized;var right=Vector3.Cross(Vector3.up,forward);
         if(move.magnitude>deadzone)
         {
             float magnitude=Mathf.Clamp01((move.magnitude-deadzone)/(1-deadzone));var direction=(forward*move.y+right*move.x).normalized;
-            var delta=direction*Mathf.Clamp(locomotionSpeed,.2f,2.5f)*magnitude*Mathf.Min(deltaTime,.05f);
+            var delta=direction*travel*magnitude;
             Origin.transform.position+=delta;
         }
         // Inspection flight moves the Origin, never the tracked HMD local pose.
         if(Mathf.Abs(turn.y)>deadzone&&Mathf.Abs(turn.y)>Mathf.Abs(turn.x))
-            Origin.transform.position+=Vector3.up*(Mathf.Sign(turn.y)*(Mathf.Abs(turn.y)-deadzone)/(1-deadzone)*Mathf.Clamp(locomotionSpeed,.2f,2.5f)*Mathf.Min(deltaTime,.05f));
-        if(Mathf.Abs(turn.x)<.3f)turnArmed=true;
+            Origin.transform.position+=Vector3.up*(Mathf.Sign(turn.y)*(Mathf.Abs(turn.y)-deadzone)/(1-deadzone)*travel);
         if(turnArmed&&Mathf.Abs(turn.x)>.7f&&Time.unscaledTime>=nextTurn){Origin.transform.RotateAround(head.position,Vector3.up,Mathf.Sign(turn.x)*snapTurnDegrees);turnArmed=false;nextTurn=Time.unscaledTime+.25f;}
+        if (visible && panes.Count > 0 && (rig.position != startPosition || rig.rotation != startRotation))
+        {
+            var turnDelta = rig.rotation * Quaternion.Inverse(startRotation);
+            foreach (var pane in panes)
+            {
+                var panel = pane.canvas.transform;
+                panel.SetPositionAndRotation(rig.position + turnDelta * (panel.position - startPosition), turnDelta * panel.rotation);
+            }
+            panelForward = turnDelta * panelForward;
+        }
     }
     void LateUpdate()
     {
         if(!IsVr||!controller.Ready)return;if(pendingView){pendingView=false;MoveToCurrentView();}
+        foreach (var pointer in handPointers) UpdateHandPointer(pointer);
         foreach(var ray in rays)
         {
             if(ray==null||!ray.isActiveAndEnabled||!ray.selectInput.ReadWasPerformedThisFrame())continue;
-            if(ray.TryGetCurrentUIRaycastResult(out var ui)&&(!ray.TryGetCurrent3DRaycastHit(out var solid)||ui.distance<=solid.distance+.02f))continue;
+            if(ray.TryGetCurrentUIRaycastResult(out var ui)&&(IsBimPanelHit(ui)||!ray.TryGetCurrent3DRaycastHit(out var solid)||ui.distance<=solid.distance+.02f))continue;
             var origin=ray.rayOriginTransform!=null?ray.rayOriginTransform:ray.transform;controller.UsePointer(new Ray(origin.position,origin.forward));
+        }
+    }
+    sealed class HandPointer
+    {
+        public XRRayInteractor Ray;
+        public XRNodePoseDriver AimDriver;
+        public bool OriginalUsePointerPose;
+        public LineRenderer Beam;
+        public LineRenderer Reticle;
+    }
+
+    void ConfigureHandPointer(XRRayInteractor ray)
+    {
+        if (ray.lineType != XRRayInteractor.LineType.StraightLine || ray.name.IndexOf("Teleport", StringComparison.OrdinalIgnoreCase) >= 0)
+            return;
+
+        var aim = ray.rayOriginTransform != null ? ray.rayOriginTransform.GetComponent<XRNodePoseDriver>() : null;
+        if (aim == null) return;
+
+        var pointer = new HandPointer
+        {
+            Ray = ray,
+            AimDriver = aim,
+            OriginalUsePointerPose = aim.UsePointerPose
+        };
+        handPointers.Add(pointer);
+        // Keep the tracked child as the ray origin. The controller root's pose driver is disabled.
+        aim.UsePointerPose = false;
+
+        if (pointerMaterial == null)
+        {
+            var shader = Shader.Find("UTT/UI On Top");
+            if (shader == null) return;
+            pointerMaterial = new Material(shader) { renderQueue = 3200 };
+        }
+        pointer.Beam = CreatePointerLine("BIM UI Ray", .004f, 2);
+        pointer.Reticle = CreatePointerLine("BIM UI Reticle", .003f, 16);
+        pointer.Reticle.loop = true;
+        pointer.Reticle.sortingOrder = 1;
+    }
+
+    LineRenderer CreatePointerLine(string lineName, float width, int points)
+    {
+        var line = new GameObject(lineName).AddComponent<LineRenderer>();
+        line.transform.SetParent(transform, false);
+        line.sharedMaterial = pointerMaterial;
+        line.useWorldSpace = true;
+        line.positionCount = points;
+        line.startWidth = line.endWidth = width;
+        line.startColor = line.endColor = new Color32(165, 240, 255, 255);
+        line.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+        line.receiveShadows = false;
+        line.enabled = false;
+        return line;
+    }
+
+    bool IsBimPanelHit(RaycastResult hit)
+    {
+        if (!visible || hit.gameObject == null) return false;
+        var target = hit.gameObject.transform;
+        if (dashboardCanvas != null && target.IsChildOf(dashboardCanvas.transform)) return true;
+        foreach (var pane in panes)
+            if (pane.canvas != null && target.IsChildOf(pane.canvas.transform)) return true;
+        return false;
+    }
+
+    void UpdateHandPointer(HandPointer pointer)
+    {
+        if (pointer.Beam == null) return;
+        RaycastResult hit = default;
+        bool onPanel = pointer.Ray != null && pointer.Ray.isActiveAndEnabled &&
+            pointer.Ray.TryGetCurrentUIRaycastResult(out hit) && IsBimPanelHit(hit);
+        pointer.Beam.enabled = pointer.Reticle.enabled = onPanel;
+        if (!onPanel) return;
+
+        var origin = pointer.Ray.rayOriginTransform;
+        var panel = hit.module.transform;
+        pointer.Beam.SetPosition(0, origin.position);
+        pointer.Beam.SetPosition(1, hit.worldPosition);
+        const float radius = .009f;
+        for (int i = 0; i < pointer.Reticle.positionCount; i++)
+        {
+            float angle = i * (2 * Mathf.PI / pointer.Reticle.positionCount);
+            pointer.Reticle.SetPosition(i, hit.worldPosition +
+                radius * (panel.right * Mathf.Cos(angle) + panel.up * Mathf.Sin(angle)));
         }
     }
     static void Fill(RectTransform rect){rect.pivot=new Vector2(.5f,.5f);rect.anchorMin=Vector2.zero;rect.anchorMax=Vector2.one;rect.offsetMin=rect.offsetMax=Vector2.zero;rect.localScale=Vector3.one;rect.localRotation=Quaternion.identity;rect.localPosition=Vector3.zero;}
@@ -109,17 +240,21 @@ public sealed class RailwayBimVrPresentation:MonoBehaviour
             rays=Origin.GetComponentsInChildren<XRRayInteractor>(true);savedRays.Clear();foreach(var ray in rays)
             {
 #pragma warning disable CS0618
-                string hand=ray.name.IndexOf("Left",StringComparison.OrdinalIgnoreCase)>=0?"LeftHand":"RightHand";var scroll=new InputAction("Cuộn bảng "+hand,InputActionType.Value,"<XRController>{"+hand+"}/primary2DAxis");scroll.Enable();
-                savedRays.Add(new RaySettings{ray=ray,manager=ray.interactionManager,distance=ray.maxRaycastDistance,ui=ray.enableUIInteraction,inputMode=(int)ray.inputCompatibilityMode,scroll=ray.uiScrollInput,scrollAction=scroll});ray.forceDeprecatedInput=false;
+                savedRays.Add(new RaySettings{ray=ray,manager=ray.interactionManager,distance=ray.maxRaycastDistance,ui=ray.enableUIInteraction,inputMode=(int)ray.inputCompatibilityMode,scroll=ray.uiScrollInput});ray.forceDeprecatedInput=false;
 #pragma warning restore CS0618
-                ray.uiScrollInput=new XRInputValueReader<Vector2>("Cuộn bảng",XRInputValueReader.InputSourceMode.InputAction){inputAction=scroll};ray.interactionManager=manager;ray.enableUIInteraction=true;ray.maxRaycastDistance=1500;
+                var stick = ray.name.IndexOf("Left",StringComparison.OrdinalIgnoreCase) >= 0 ? moveInput : turnInput;
+                var scroll = new XRInputValueReader<Vector2>("Cuộn bảng",XRInputValueReader.InputSourceMode.ObjectReference);
+                scroll.SetObjectReference(new PanelScroll(this, stick));
+                ray.uiScrollInput=scroll;ray.interactionManager=manager;ray.enableUIInteraction=true;ray.maxRaycastDistance=1500;
+                ConfigureHandPointer(ray);
             }
             foreach(var target in controller.overviewRoot.GetComponentsInChildren<XRSimpleInteractable>(true))target.interactionManager=manager;foreach(var target in controller.GetComponentsInChildren<XRSimpleInteractable>(true))target.interactionManager=manager;
             // Lớp VR chung (UttVrRig): dùng NGUYÊN giao diện bản Web – không tách bảng con; UttVrRig biến canvas này thành bảng nổi.
+            dashboard.SetExplorerVrLayout(true, UseWebLayout);
             if (UseWebLayout) { }
             else if (dashboard.ExplorerPanel is { } explorerPanel)
             {
-                AddPane("BIM VR · Khám phá", explorerPanel, new Vector2(608,900), new Vector3(-.88f,-.12f,panelDistance));
+                AddPane("BIM VR · Khám phá", explorerPanel, new Vector2(820,820), new Vector3(-.36f,-.06f,panelDistance), .00125f);
             }
             else
             {
@@ -135,11 +270,12 @@ public sealed class RailwayBimVrPresentation:MonoBehaviour
             ApplySidebar(false);ApplySidebar(true);
             }
             dashboardCanvas.gameObject.SetActive(UseWebLayout&&visible);pendingView=true;SetPanelVisible(visible);
-            controller.Message("VR · Cò: chọn · B: bảng điều khiển · Y: menu tổng · Tắt bảng tài sản để bay và quay nấc.");
+            controller.Message("VR · Cò: chọn · Giữ grip: cần trái di chuyển, cần phải xoay và đổi độ cao · B: bảng điều khiển · Y: menu tổng.");
         }
         else
         {
             keyboard.Close();RestoreRaySettings();statusOriginal?.Restore();statusOriginal=null;foreach(var pane in panes){pane.original.Restore();if(pane.canvas!=null)Destroy(pane.canvas.gameObject);}panes.Clear();leftPane=assetPane=null;
+            dashboard.SetExplorerVrLayout(false, false);
             IsVr=false;controller.cameraController.xrPresentation=false;desktop.enabled=true;var listener=desktop.GetComponent<AudioListener>();if(listener!=null)listener.enabled=true;
             if(reusedRig&&Origin?.Camera!=null){Origin.Camera.enabled=false;var xrListener=Origin.Camera.GetComponent<AudioListener>();if(xrListener!=null)xrListener.enabled=false;}
             if(ownedRig!=null)Destroy(ownedRig);ownedRig=null;Origin=null;dashboardCanvas.gameObject.SetActive(visible);ApplySidebar(false);ApplySidebar(true);controller.cameraController.SetFreeMode(!visible);
@@ -147,6 +283,15 @@ public sealed class RailwayBimVrPresentation:MonoBehaviour
     }
     void RestoreRaySettings()
     {
+        foreach (var pointer in handPointers)
+        {
+            if (pointer.AimDriver != null) pointer.AimDriver.UsePointerPose = pointer.OriginalUsePointerPose;
+            if (pointer.Beam != null) Destroy(pointer.Beam.gameObject);
+            if (pointer.Reticle != null) Destroy(pointer.Reticle.gameObject);
+        }
+        handPointers.Clear();
+        if (pointerMaterial != null) Destroy(pointerMaterial);
+        pointerMaterial = null;
         foreach(var saved in savedRays)
         {
             if(saved.ray!=null){
@@ -154,7 +299,6 @@ public sealed class RailwayBimVrPresentation:MonoBehaviour
                 saved.ray.inputCompatibilityMode=(XRBaseInputInteractor.InputCompatibilityMode)saved.inputMode;
 #pragma warning restore CS0618
                 saved.ray.maxRaycastDistance=saved.distance;saved.ray.enableUIInteraction=saved.ui;if(saved.manager!=null)saved.ray.interactionManager=saved.manager;saved.ray.uiScrollInput=saved.scroll;}
-            saved.scrollAction?.Dispose();
         }
         savedRays.Clear();
     }
@@ -207,6 +351,6 @@ public sealed class RailwayBimVrPresentation:MonoBehaviour
         RestoreRaySettings();
         if(originSnapshotTaken&&preservedOrigin!=null){preservedOrigin.transform.SetPositionAndRotation(previousOriginPosition,previousOriginRotation);if(preservedOrigin.Camera!=null){preservedOrigin.Camera.enabled=previousCameraEnabled;preservedOrigin.Camera.stereoTargetEye=previousStereo;var listener=preservedOrigin.Camera.GetComponent<AudioListener>();if(listener!=null)listener.enabled=previousListenerEnabled;}}
         if(controller?.cameraController!=null){controller.cameraController.ViewRequested-=RequestView;controller.cameraController.xrPresentation=false;}
-        togglePanel?.Dispose();moveInput?.Dispose();turnInput?.Dispose();if(ownedRig!=null)Destroy(ownedRig);
+        togglePanel?.Dispose();moveInput?.Dispose();turnInput?.Dispose();gripInput?.Dispose();if(ownedRig!=null)Destroy(ownedRig);
     }
 }

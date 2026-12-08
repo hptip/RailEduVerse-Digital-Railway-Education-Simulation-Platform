@@ -412174,7 +412174,7 @@ MonoBehaviour:
   dashboard: {fileID: 616518834}
   dashboardCanvas: {fileID: 337608580}
   localRigPrefab: {fileID: 5431321824763772215, guid: deffe09439b77bd41a77ac2301bf220d, type: 3}
-  locomotionSpeed: 1.8
+  locomotionSpeed: 8
   snapTurnDegrees: 30
   deadzone: 0.22
   locomotionEnabled: 1

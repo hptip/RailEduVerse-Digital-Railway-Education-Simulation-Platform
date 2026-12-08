@@ -33,6 +33,7 @@ public sealed partial class RailwayBimDashboard:MonoBehaviour
     string listedContext;
     RailwayBimExplorer explorer;
     internal RectTransform ExplorerPanel => explorer?.Panel;
+    internal void SetExplorerVrLayout(bool enabled, bool sharedCanvas) => explorer?.SetVrLayout(enabled, sharedCanvas);
     bool applyingTreeSelection;
     List<RailwayBimWorkbook.Sheet> pendingInfrastructureImport;
     string pendingInfrastructureId;
