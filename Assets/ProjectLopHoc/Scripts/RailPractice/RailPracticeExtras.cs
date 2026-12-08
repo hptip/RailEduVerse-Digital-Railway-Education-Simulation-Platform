@@ -231,13 +231,7 @@ public sealed partial class RailPracticeManager
             foreach (var d in _defects)
                 if (!d.repaired && Matches(d, part) && (d.point - _pickPoint).sqrMagnitude < 4f) { target = d.point; break; }
         }
-        var cam = Camera.main;
-        Vector3 from = cam != null ? cam.transform.position : target - forward * 2f + Vector3.up * 1.5f;
-        Vector3 flat = target - from; flat.y = 0f;
-        if (flat.sqrMagnitude < 0.01f) flat = forward;
-        flat.Normalize();
-        _inspectCam.transform.position = target - flat * 0.42f + Vector3.up * 0.42f;
-        _inspectCam.transform.rotation = Quaternion.LookRotation(target - _inspectCam.transform.position, Vector3.up);
+        PlaceInspectCamera(part, target); // góc nhìn rõ, không bị che, không có mũi tên, có đèn pin (RailPracticeInspectFx.cs)
         _inspectCam.enabled = true;
     }
 
@@ -350,7 +344,7 @@ public sealed partial class RailPracticeManager
     // =====================================================================
     GameObject BuildChoicePanel(Transform parent, string name, out TextMeshProUGUI title, string[] names, Action<int> onPick, string normalLabel, Action onNormal)
     {
-        var p = Box(parent, name, new Vector2(0.5f, 0.5f), new Vector2(0f, -20f), new Vector2(1260f, 512f), true);
+        var p = Box(parent, name, new Vector2(0.5f, 0.5f), new Vector2(250f, -20f), new Vector2(1260f, 512f), true); // lệch phải: không che bảng hướng dẫn bên trái
         title = PanelText(p, 20, 34f, 402f, 34f, 20f);
         // Ô xem cận cảnh chi tiết vừa bấm (camera riêng): nhìn rõ lỗi mà không cần cúi sát
         var view = new GameObject("CanCanh", typeof(RectTransform), typeof(RawImage));

@@ -845,7 +845,7 @@ public sealed partial class RailPracticeManager : MonoBehaviour
         foreach (var d in _defects)
         {
             if (d.repaired) continue;
-            float r = d.part.kind == Kind.Rail ? (d.type == Defect.Obstacle ? 0.6f : 0.3f) : 0.2f;
+            float r = d.part.kind == Kind.Rail ? (d.type == Defect.Obstacle ? 0.8f : 0.45f) : 0.32f; // vùng bấm trúng rộng hơn
             float dist = (p - d.point).magnitude;
             if (d.target != null) dist = Mathf.Min(dist, (p - Center(d.target)).magnitude);
             foreach (var e in d.extras) if (e.t != null) dist = Mathf.Min(dist, (p - Center(e.t)).magnitude);
@@ -857,7 +857,7 @@ public sealed partial class RailPracticeManager : MonoBehaviour
             if (snap.part.kind == Kind.Rail && NearestPart(p, out var rp, out _) && rp.kind == Kind.Rail) part = rp;
             return true;
         }
-        return NearestPart(p, out part, out float dd) && dd <= 0.32f;
+        return NearestPart(p, out part, out float dd) && dd <= 0.45f;
     }
 
     bool NearestPart(Vector3 p, out PartKey best, out float bestDist)

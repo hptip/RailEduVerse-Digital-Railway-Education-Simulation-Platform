@@ -188,13 +188,31 @@ public sealed class UttVrRig : MonoBehaviour
     readonly HashSet<int> _done = new HashSet<int>();
     static readonly int ZTestId = Shader.PropertyToID("unity_GUIZTestMode");
 
+    static Shader _uiTop, _tmpTop, _tmpMobileTop;
+    static Shader LoadTop(ref Shader cache, string res, string name)
+    {
+        if (cache != null) return cache;
+        if (res.EndsWith(".mat")) { var mat = Resources.Load<Material>(res.Substring(0, res.Length - 4)); if (mat != null) cache = mat.shader; }
+        else cache = Resources.Load<Shader>(res);
+        if (cache == null) cache = Shader.Find(name);
+        return cache;
+    }
+
+    /// <summary>Bản sao material dùng shader ZTest Always viết cứng (UI thường → UTT/UI On Top; chữ TMP → TMP Overlay).
+    /// Trước đây đặt unity_GUIZTestMode qua material nhưng shader không khai báo thuộc tính này nên không có tác dụng.</summary>
     Material OnTop(Material m)
     {
-        if (m == null) return null;
+        if (m == null || m.shader == null) return m;
         if (_onTop.TryGetValue(m, out var o)) return o;
-        if (!m.HasProperty(ZTestId)) { _onTop[m] = m; return m; }
-        o = new Material(m) { name = m.name + " (VR trên cùng)" };
-        o.SetInt(ZTestId, (int)UnityEngine.Rendering.CompareFunction.Always);
+        string sn = m.shader.name; Shader top = null;
+        if (sn.Contains("Overlay") || sn == "UTT/UI On Top") { _onTop[m] = m; return m; }
+        if (sn.StartsWith("TextMeshPro/"))
+            top = sn.Contains("Mobile") || sn.Contains("Bitmap") ? LoadTop(ref _tmpMobileTop, "UttTmpMobileOverlay.mat", "TextMeshPro/Mobile/Distance Field Overlay")
+                                                                 : LoadTop(ref _tmpTop, "UttTmpOverlay.mat", "TextMeshPro/Distance Field Overlay");
+        else if (sn == "UI/Default") top = LoadTop(ref _uiTop, "UttUiOnTop", "UTT/UI On Top");
+        if (top == null || sn.Contains("Bitmap")) { _onTop[m] = m; return m; }
+        o = new Material(m) { name = m.name + " (VR trên cùng)", shader = top };
+        o.renderQueue = 3100;
         _onTop[m] = o; _onTop[o] = o;
         return o;
     }
@@ -231,6 +249,7 @@ public sealed class UttVrRig : MonoBehaviour
         _converted.RemoveAll(x => x == null);
         foreach (var cv in _converted) KeepOnTop(cv.gameObject);   // bảng dựng thêm phần tử sau khi mở cũng được xử lý
         if (_menu != null) KeepOnTop(_menu);
+        if (_loadingCanvas != null) KeepOnTop(_loadingCanvas.gameObject);
         if (FindFirstObjectByType<XROrigin>() == null) return;
         foreach (var c in FindObjectsByType<Canvas>(FindObjectsSortMode.None))
         {

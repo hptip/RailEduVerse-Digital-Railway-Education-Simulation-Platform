@@ -273,6 +273,10 @@ public partial class RailPracticeManager
     // ---------------------------------------------------------------- mỗi khung hình
     void ProcUpdate()
     {
+        // bảng Quy trình (bên phải) tạm ẩn khi mở bảng kiểm tra / xe dụng cụ (cùng phía) – không chồng lên nhau
+        if (_procPanel != null) { bool show = _proc != null && !_pickOpen && !ProcUiModal; if (_procPanel.activeSelf != show) _procPanel.SetActive(show); }
+        InspectFxUpdate();
+        ProcToolUpdate();
         if (_proc == null) return;
         if (_proc.ring != null)
         {
@@ -312,20 +316,20 @@ public partial class RailPracticeManager
         switch (st.kind)
         {
             case StepKind.Hold:
-                if (held && RayDist(ray, target) < 0.3f && InReach(target))
+                if (held && RayDist(ray, target) < 0.45f && InReach(target))
                 {
                     _proc.progress += Time.deltaTime / Mathf.Max(0.3f, st.seconds);
-                    if (_proc.progress >= 1f) { PlayToolAction(_proc.method, target, null); NextProcStep(st.torque ? "Đã siết đủ mô-men quy định." : "Xong thao tác."); }
+                    if (_proc.progress >= 1f) NextProcStep(st.torque ? "Đã siết đủ mô-men quy định." : "Xong thao tác."); // dụng cụ thao tác tại chỗ (ProcToolUpdate)
                     else RefreshProc();
                     return true;
                 }
                 if (up && _proc.progress > 0.05f && _proc.progress < 1f) { Toast(st.torque ? $"Mới đạt {Mathf.RoundToInt(_proc.progress * 220)} N·m – chưa đủ, giữ tiếp để siết." : "Chưa xong – giữ chuột (VR: giữ cò) tiếp."); return true; }
-                if (down && RayDist(ray, target) >= 0.3f) { Toast("Hãy nhắm đúng vào <color=#FFD77A>vòng vàng</color> rồi giữ chuột (VR: giữ cò)."); return true; }
+                if (down && RayDist(ray, target) >= 0.45f) { Toast("Hãy nhắm đúng vào <color=#FFD77A>vòng vàng</color> rồi giữ chuột (VR: giữ cò)."); return true; }
                 if (down && !InReach(target)) { Toast("Lại gần hơn để thao tác."); return true; }
                 return down || held;
             case StepKind.Click:
                 if (!down) return false;
-                if (RayDist(ray, target) < 0.3f && InReach(target)) { PlayToolAction(_proc.method, target, null); NextProcStep(); }
+                if (RayDist(ray, target) < 0.45f && InReach(target)) NextProcStep();
                 else Toast("Bấm đúng vào <color=#FFD77A>vòng vàng</color> (lại gần nếu ở xa).");
                 return true;
             case StepKind.Place:
@@ -420,7 +424,7 @@ public partial class RailPracticeManager
         MakeButton(p, "Huỷ quy trình (chi tiết vẫn còn lỗi)", new Vector2(22f, -568f), new Vector2(496f, 48f), () => CancelProcedure(true));
         _procPanel = p.gameObject; _procPanel.SetActive(false);
 
-        var q = Box(root, "XeDungCu", new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(960f, 560f), true);
+        var q = Box(root, "XeDungCu", new Vector2(0.5f, 0.5f), new Vector2(250f, 0f), new Vector2(960f, 560f), true);
         _prepTitle = PanelText(q, 20, 30f, 470f, 30f, 18f);
         for (int i = 0; i < ItemNames.Length; i++)
         {

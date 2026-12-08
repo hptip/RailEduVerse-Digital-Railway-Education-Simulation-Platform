@@ -46,7 +46,8 @@ public sealed partial class RailwayBimDashboard:MonoBehaviour
             return;
         }
         var presentation = GetComponent<RailwayBimVrPresentation>();
-        bool desktop = !presentation.WantsHeadset();
+        // Bản VR cũng dùng giao diện Explorer (giống bản Web); UttVrRig đưa canvas này thành bảng nổi trước mặt.
+        bool desktop = !presentation.WantsHeadset() || UttVrRig.Active || presentation.WantsHeadset();
 #if UNITY_EDITOR
         desktop |= UnityEditor.SessionState.GetBool("UTTVR.BimRefinement.TestDesktop", false);
 #endif

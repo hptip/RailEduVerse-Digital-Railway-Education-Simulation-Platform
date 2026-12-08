@@ -131,14 +131,21 @@ public partial class RailPracticeManager
 
     void UseTool(int tool)
     {
-        if (!_pickOpen || _phase != Phase.Survey && _proc == null) return;
-        string k = Key(_pickPart);
+        if (!_pickOpen || _phase != Phase.Survey && _proc == null || _toolAnimating) return;
+        var part = _pickPart;
+        if (SkipToolAnimation) { ApplyTool(tool, part); return; }
+        // thao tác tại chỗ (zoom vào, dụng cụ cắm / áp / trượt lên chỗ hư hỏng) rồi mới có kết quả đo
+        StartCoroutine(InspectToolRoutine(tool, _inspectTarget, () => { if (_pickOpen && _pickPart.Same(part)) ApplyTool(tool, part); }));
+    }
+
+    void ApplyTool(int tool, PartKey part)
+    {
+        string k = Key(part);
         if (!_toolsUsed.TryGetValue(k, out var set)) _toolsUsed[k] = set = new HashSet<int>();
         set.Add(tool);
         if (!_measureLog.TryGetValue(k, out var log)) _measureLog[k] = log = new List<string>();
-        string line = $"<b>{CheckToolNames[tool]}:</b> {Measure(tool, _pickPart)}";
+        string line = $"<b>{CheckToolNames[tool]}:</b> {Measure(tool, part)}";
         log.Remove(line); log.Add(line);
-        if (tool == 1 && _proc == null) PlayToolAction(4, _pickPoint, null); // cờ lê lực: diễn hoạt cầm cờ lê
         RefreshInspect();
         if (_phase == Phase.Repair) ProcOnTool(tool); // kiểm tra lại sau bảo trì
     }
@@ -212,7 +219,7 @@ public partial class RailPracticeManager
     void BuildSurveyUi(Transform root)
     {
         // --- Bảng kiểm tra chi tiết
-        var p = Box(root, "KiemTra", new Vector2(0.5f, 0.5f), new Vector2(0f, -10f), new Vector2(1260f, 580f), true);
+        var p = Box(root, "KiemTra", new Vector2(0.5f, 0.5f), new Vector2(250f, -10f), new Vector2(1260f, 580f), true);
         _inspectTitle = PanelText(p, 20, 30f, 490f, 170f, 18f);
         MakeButton(p, "<b>Esc</b>   Đóng", new Vector2(1100f, -20f), new Vector2(140f, 46f), ClosePick);
         var view = new GameObject("CanCanh", typeof(RectTransform), typeof(RawImage));
@@ -242,7 +249,7 @@ public partial class RailPracticeManager
         _inspectPanel = p.gameObject; _inspectPanel.SetActive(false);
 
         // --- Bảng xác nhận: mức độ + đề xuất xử lý
-        var c = Box(root, "XacNhan", new Vector2(0.5f, 0.5f), new Vector2(0f, -10f), new Vector2(1260f, 540f), true);
+        var c = Box(root, "XacNhan", new Vector2(0.5f, 0.5f), new Vector2(250f, -10f), new Vector2(1260f, 540f), true);
         _confirmTitle = PanelText(c, 20, 30f, 450f, 30f, 18f);
         var sl = Label(c, 17, TextAlignmentOptions.TopLeft);
         sl.rectTransform.anchorMin = sl.rectTransform.anchorMax = sl.rectTransform.pivot = new Vector2(0f, 1f);
