@@ -57,6 +57,7 @@ public static class RailPracticeSceneBuilder
 
             var report = new System.Text.StringBuilder();
             BuildInScene(scene, report);
+            RailPracticeSceneTrim.Apply(scene, report); // bỏ ray ngoài rào, thay cột + dây điện mới
 
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);

@@ -139,6 +139,12 @@ public static class RayPipeline
                     case "snapbridge":
                         SnapObject("Assets/ProjectLopHoc/Generated/RuntimeZones/Zone_018.unity", "FixedInfrastructure_Bridge", "cau");
                         break;
+                    case "trim":
+                        RailPracticeSceneTrim.RunOnScene();
+                        Log("xong trim:\n" + RailPracticeSceneTrim.LastReport);
+                        RailPracticeSceneTrim.Shots(Path.Combine(Root, "Logs"));
+                        Log("ảnh: Logs/trim_*.png");
+                        break;
                     case "snapends":
                         SnapEnds();
                         break;

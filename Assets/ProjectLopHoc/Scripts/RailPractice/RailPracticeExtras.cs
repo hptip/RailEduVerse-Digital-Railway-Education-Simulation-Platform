@@ -123,7 +123,7 @@ public sealed partial class RailPracticeManager
     bool ExtraUiOpen =>
         _bookPanel != null && _bookPanel.activeSelf ||
         _npcPanel != null && _npcPanel.activeSelf || _assignPanel != null && _assignPanel.activeSelf ||
-        _scorePanel != null && _scorePanel.activeSelf;
+        _scorePanel != null && _scorePanel.activeSelf || SurveyUiOpen || ProcUiModal;
 
     int CurrentModeNumber => _assignActive ? 5 : _phase == Phase.Survey ? (_mode == Mode.Tutorial ? 1 : 2) : (_mode == Mode.Tutorial ? 3 : 4);
 
@@ -313,7 +313,7 @@ public sealed partial class RailPracticeManager
                 int c = 0, total = _covered != null ? _covered.Length : 0;
                 if (total > 0) foreach (bool x in _covered) if (x) c++;
                 int pct = total > 0 ? Mathf.RoundToInt(100f * c / total) : 0;
-                SetAction(0, $"<b>Enter</b>   Nộp phiếu khảo sát <size=15>(đã tuần {pct}%, cắm {_marks.Count} cờ)</size>", () => { ShowMenu(false); Submit(); });
+                SetAction(0, $"<b>Enter</b>   Hồ sơ khảo sát – xem lại, nộp <size=15>(tuần {pct}%, {_marks.Count} mục)</size>", OpenDossier);
             }
         }
         else
@@ -332,7 +332,9 @@ public sealed partial class RailPracticeManager
         SetAction(2, "Tới chỗ cần làm tiếp theo", TryNextTarget(out _, out _) ? () => TeleportChoice(6) : (Action)null);
         SetAction(3, "Về đầu khu vực (đốc công)", () => TeleportChoice(1));
         SetAction(4, "Sổ tay tra cứu lỗi", () => OpenBook(-1));
-        SetAction(5, "Hướng dẫn bài đang làm", active ? () => { ShowMenu(false); ShowGuide(true); } : (Action)null);
+        if (active && _phase == Phase.Survey && !_submitted)
+            SetAction(5, "Chụp ảnh tổng thể tại chỗ đứng (P)", () => { ShowMenu(false); TakeWidePhoto(); });
+        else SetAction(5, "Hướng dẫn bài đang làm", active ? () => { ShowMenu(false); ShowGuide(true); } : (Action)null);
         SetAction(6, _mapPanel != null && _mapPanel.activeSelf ? "Ẩn sơ đồ khu vực" : "Hiện sơ đồ khu vực",
             () => { _mapPanel.SetActive(!_mapPanel.activeSelf); UpdateBoardActions(); });
         SetAction(7, "<b>Esc</b>   Đóng bảng", () => ShowMenu(false));
@@ -619,7 +621,7 @@ public sealed partial class RailPracticeManager
         {
             sb.Append($"Đang làm: <b>{ModeTitles[CurrentModeNumber]}</b>");
             if (_mode == Mode.Tutorial) sb.Append(CurrentStep() != null ? $" – bước {_step + 1}/{_defects.Count}" : " – <color=#3DDC97>đã xong</color>");
-            else if (_phase == Phase.Survey) sb.Append(_submitted ? " – <color=#3DDC97>đã nộp phiếu</color>" : $" – đã cắm {_marks.Count} cờ");
+            else if (_phase == Phase.Survey) sb.Append(_submitted ? " – <color=#3DDC97>đã nộp hồ sơ</color>" : $" – hồ sơ {_marks.Count} mục");
             else sb.Append(_repairDone ? " – <color=#3DDC97>đã nghiệm thu</color>" : "");
             sb.Append(". ");
         }
@@ -684,7 +686,7 @@ public sealed partial class RailPracticeManager
         {
             "",
             "Đi theo mũi tên vàng, tìm đủ 8 loại lỗi nhé.",
-            "Tuần hết cả 2 đường, cắm cờ chỗ lỗi rồi nộp phiếu.",
+            "Tuần hết cả 2 đường, kiểm tra bằng dụng cụ, ghi hồ sơ rồi nộp.",
             "Mỗi lỗi một biện pháp. Làm đúng trình tự!",
             "Sửa theo phiếu, nhưng nhớ kiểm tra lại tình trạng thực tế.",
             "Bài được giao: làm cẩn thận, để ý thời gian.",
@@ -695,10 +697,10 @@ public sealed partial class RailPracticeManager
         {
             "",
             "Đi theo <color=#FFD77A>mũi tên vàng</color>, bấm vào chi tiết lỗi rồi chọn đúng loại lỗi.",
-            "Tuần cả hai đường, bấm vào chi tiết nghi lỗi để cắm cờ. Xong: <b>N</b> → Nộp phiếu.",
+            "Tuần cả hai đường, bấm vào chi tiết nghi ngờ để kiểm tra. Xong: <b>N</b> → Hồ sơ khảo sát.",
             "Đi theo <color=#FFD77A>mũi tên vàng</color>, bấm vào chi tiết lỗi rồi chọn đúng biện pháp.",
             "Sửa từng mục có cờ cam theo phiếu. Xong: <b>N</b> → Nghiệm thu.",
-            "Bài được giao: tuần cả hai đường, cắm cờ chỗ lỗi. Xong: <b>N</b> → Nộp phiếu.",
+            "Bài được giao: tuần cả hai đường, kiểm tra và ghi hồ sơ. Xong: <b>N</b> → Hồ sơ khảo sát.",
         };
         if (n >= 1 && n < tip.Length) Toast(tip[n]);
     }
@@ -1622,7 +1624,7 @@ public sealed partial class RailPracticeManager
             int c = 0, total = _covered != null ? _covered.Length : 0;
             if (total > 0) foreach (bool x in _covered) if (x) c++;
             int pct = total > 0 ? Mathf.RoundToInt(100f * c / total) : 0;
-            return $"“Cậu mới tuần được khoảng <b>{pct}%</b> chiều dài đường, đã cắm <b>{_marks.Count}</b> cờ. Đi hết cả {TrackCount} đường, nhìn kỹ kẹp, bu lông, đệm và mặt ray rồi mở bảng nhiệm vụ (N) → Nộp phiếu.”";
+            return $"“Cậu mới tuần được khoảng <b>{pct}%</b> chiều dài đường, đã ghi <b>{_marks.Count}</b> mục hồ sơ. Đi hết cả {TrackCount} đường, nhìn kỹ kẹp, bu lông, đệm và mặt ray rồi mở bảng nhiệm vụ (N) → Nộp phiếu.”";
         }
         if (_repairDone) return "“Đã nghiệm thu. Muốn luyện tiếp thì làm lại khảo sát ngẫu nhiên để có phiếu mới.”";
         int left = 0; foreach (var d in _defects) if (d.reported && !d.repaired) left++;

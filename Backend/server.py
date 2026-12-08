@@ -74,6 +74,8 @@ def init_db():
                     )''')
 
         # 4. Bảng phiên đăng nhập: mỗi tab trình duyệt / mỗi lần đăng nhập có một token riêng
+        c.execute('''CREATE TABLE IF NOT EXISTS login_pins (
+            pin TEXT PRIMARY KEY, user_id INTEGER NOT NULL, expires_at TEXT NOT NULL)''')
         c.execute('''CREATE TABLE IF NOT EXISTS sessions (
                         token TEXT PRIMARY KEY,
                         user_id INTEGER NOT NULL,
@@ -410,15 +412,29 @@ def login():
     data = request.get_json(silent=True) or {}
     username = str(data.get('username', '')).strip()
     password = str(data.get('password', '')).strip()
+    pin = str(data.get('pin', '')).strip()
 
     with get_db_connection() as conn:
-        user = conn.execute("SELECT id, username, password, full_name, role FROM users WHERE username = ?",
-                            (username,)).fetchone()
-        if user is None or not verify_password(user["password"], password):
-            return jsonify({"status": "error", "message": "Sai tài khoản hoặc mật khẩu!"}), 401
+        if pin:
+            # Đăng nhập kính VR bằng mã 6 số tạo từ bản Web (dùng 1 lần, hạn 5 phút) – không phải gõ mật khẩu trong kính
+            conn.execute("DELETE FROM login_pins WHERE expires_at < ?", (now_str(),))
+            row = conn.execute("SELECT user_id FROM login_pins WHERE pin = ?", (pin,)).fetchone()
+            if row is None:
+                conn.commit()
+                return jsonify({"status": "error", "message": "Mã đăng nhập sai hoặc đã hết hạn!"}), 401
+            conn.execute("DELETE FROM login_pins WHERE pin = ?", (pin,))
+            user = conn.execute("SELECT id, username, password, full_name, role FROM users WHERE id = ?", (row["user_id"],)).fetchone()
+            if user is None:
+                return jsonify({"status": "error", "message": "Tài khoản không còn tồn tại."}), 401
+            password = None
+        else:
+            user = conn.execute("SELECT id, username, password, full_name, role FROM users WHERE username = ?",
+                                (username,)).fetchone()
+            if user is None or not verify_password(user["password"], password):
+                return jsonify({"status": "error", "message": "Sai tài khoản hoặc mật khẩu!"}), 401
 
         # Mật khẩu cũ dạng chữ thường: nâng cấp lên dạng băm ngay lần đăng nhập này
-        if not is_hashed(user["password"]):
+        if password is not None and not is_hashed(user["password"]):
             conn.execute("UPDATE users SET password = ? WHERE id = ?", (hash_password(password), user["id"]))
 
         token = secrets.token_urlsafe(32)
@@ -433,6 +449,21 @@ def login():
     payload["token"] = token
     payload["expires_at"] = expires
     return jsonify({"status": "success", "data": payload}), 200
+
+@app.route('/api/auth/pin', methods=['POST'])
+@require_auth()
+def create_login_pin():
+    """Tạo mã 6 số để đăng nhập kính VR bằng tài khoản đang đăng nhập trên Web."""
+    expires = (datetime.datetime.now() + datetime.timedelta(minutes=5)).strftime("%Y-%m-%d %H:%M:%S")
+    with get_db_connection() as conn:
+        conn.execute("DELETE FROM login_pins WHERE expires_at < ? OR user_id = ?", (now_str(), g.user["id"]))
+        for _ in range(20):
+            pin = f"{secrets.randbelow(1_000_000):06d}"
+            if conn.execute("SELECT 1 FROM login_pins WHERE pin = ?", (pin,)).fetchone() is None:
+                break
+        conn.execute("INSERT INTO login_pins (pin, user_id, expires_at) VALUES (?, ?, ?)", (pin, g.user["id"], expires))
+        conn.commit()
+    return jsonify({"status": "success", "data": {"pin": pin, "expires_at": expires}}), 200
 
 @app.route('/api/auth/logout', methods=['POST'])
 def logout():
@@ -581,6 +612,36 @@ def practice_submit():
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""", row)
         conn.commit()
     return jsonify({"status": "success"}), 200
+
+# Hồ sơ khảo sát / bảo trì (JSON + ảnh chụp trong môi trường 3D) – lưu thành file, mỗi lần nộp một thư mục
+PRACTICE_DOSSIER_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'practice_dossiers')
+
+@app.route('/api/practice/dossier', methods=['POST'])
+@require_auth()
+def practice_dossier():
+    import base64, json, re
+    data = request.get_json(silent=True) or {}
+    kind = 'baotri' if str(data.get('kind', '')) == 'baotri' else 'khaosat'
+    stamp = datetime.datetime.now().strftime('%Y%m%d_%H%M%S')
+    folder = os.path.join(PRACTICE_DOSSIER_DIR, str(g.user["id"]), f"{stamp}_{kind}")
+    os.makedirs(folder, exist_ok=True)
+    report = data.get('report', '')
+    if not isinstance(report, str): report = json.dumps(report, ensure_ascii=False)
+    with open(os.path.join(folder, 'hoso.json'), 'w', encoding='utf-8') as f:
+        f.write(report[:2_000_000])
+    saved = 0
+    for ph in (data.get('photos') or [])[:40]:
+        name = re.sub(r'[^A-Za-z0-9_.-]', '_', str(ph.get('name', 'anh')))[:60] or 'anh'
+        try:
+            raw = base64.b64decode(str(ph.get('b64', '')), validate=True)
+        except Exception:
+            continue
+        if not raw or len(raw) > 600_000: continue
+        if not name.lower().endswith('.jpg'): name += '.jpg'
+        with open(os.path.join(folder, name), 'wb') as f:
+            f.write(raw)
+        saved += 1
+    return jsonify({"status": "success", "folder": os.path.relpath(folder, PRACTICE_DOSSIER_DIR), "photos": saved}), 200
 
 @app.route('/api/practice/my', methods=['GET'])
 @require_auth()

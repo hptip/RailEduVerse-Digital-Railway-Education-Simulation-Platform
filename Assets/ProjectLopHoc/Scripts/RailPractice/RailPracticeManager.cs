@@ -141,6 +141,8 @@ public sealed partial class RailPracticeManager : MonoBehaviour
     sealed class Mark
     {
         public PartKey part; public Defect type; public GameObject flag;
+        // Hồ sơ khảo sát: mức độ, đề xuất xử lý, căn cứ đo, ảnh chi tiết
+        public int sev = -1, proposal = -1; public bool evidence; public string measure = ""; public Texture2D photo; public Vector3 point;
     }
 
     readonly List<DefectRec> _defects = new List<DefectRec>();
@@ -686,14 +688,17 @@ public sealed partial class RailPracticeManager : MonoBehaviour
         UpdateProgress();
         if (_toastBox != null && _toastBox.activeSelf && Time.unscaledTime > _toastUntil) _toastBox.SetActive(false);
         UpdateExtras();
+        ProcUpdate();
 
         if (BlockedByOtherUi()) return;
+        VrPointerUpdate(); // kính VR: tia tay phải thay chuột (RailPracticeVr.cs)
 
 #if ENABLE_INPUT_SYSTEM
         var kb = Keyboard.current;
         var mouse = Mouse.current;
         if (kb == null) return;
         if (HandleExtraKeys(kb)) return;
+        if (HandleSurveyKeys(kb)) return;
 
         bool enter = kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame;
         bool esc = kb.escapeKey.wasPressedThisFrame;
@@ -719,14 +724,15 @@ public sealed partial class RailPracticeManager : MonoBehaviour
             return;
         }
 
+        if (ProcKeys(kb, mouse)) return; // quy trình bảo trì đang làm (RailPracticeProcedure.cs)
+
         if (_pickOpen)
         {
             if (esc) { ClosePick(); return; }
             int d = DigitPressed(kb);
             if (_phase == Phase.Survey)
             {
-                if (d >= 1 && d <= DefectNames.Length) { ChooseDefect((Defect)(d - 1)); return; }
-                if (d == 9) { RemoveMark(_pickPart); ClosePick(); return; }
+                if (SurveyPickKeys(d, enter)) return;
             }
             else if (d >= 1 && d <= 9) { ChooseRepair(d); return; }
             if (_player != null && (CameraPosition() - _pickPoint).sqrMagnitude > pickDistance * pickDistance * 2.2f) ClosePick();
@@ -784,9 +790,14 @@ public sealed partial class RailPracticeManager : MonoBehaviour
     {
         var cam = Camera.main;
         if (cam == null) return;
-        Ray ray = UttWebView.MouseLookActive
-            ? new Ray(cam.transform.position, cam.transform.forward)
-            : cam.ScreenPointToRay(screen);
+        TryPickRay(UttWebView.MouseLookActive ? new Ray(cam.transform.position, cam.transform.forward) : cam.ScreenPointToRay(screen));
+    }
+
+    /// <summary>Kiểm tra chi tiết theo một tia (chuột trên Web, tia tay phải trên VR).</summary>
+    void TryPickRay(Ray ray)
+    {
+        var cam = Camera.main;
+        if (cam == null) return;
 
         var hits = Physics.RaycastAll(ray, pickDistance + 4f, ~0, QueryTriggerInteraction.Ignore);
         System.Array.Sort(hits, (a, b) => a.distance.CompareTo(b.distance));
@@ -929,6 +940,7 @@ public sealed partial class RailPracticeManager : MonoBehaviour
 
     void ChooseDefect(Defect type)
     {
+        if (_phase == Phase.Survey) { SurveyChooseType(type); return; } // quy trình khảo sát nghiệp vụ (RailPracticeSurvey.cs)
         if (_mode == Mode.Tutorial)
         {
             var cur = CurrentStep();
@@ -1031,12 +1043,18 @@ public sealed partial class RailPracticeManager : MonoBehaviour
                 used.Add(hitMark);
                 if (hitMark.type == d.type)
                 {
-                    score += per; right++;
-                    lines.AppendLine($"<color=#3DDC97><b>ĐÚNG</b></color>  {DefectNames[(int)d.type]} – {VariantNames[(int)d.type][d.variant]} <color=#B8B8D8>({loc})</color>");
+                    right++;
+                    int ts = TrueSev(d);
+                    float sevPart = hitMark.sev == ts ? 0.15f : Mathf.Abs(hitMark.sev - ts) == 1 ? 0.07f : 0f;
+                    bool prop = hitMark.proposal == (int)d.type;
+                    // 50% đúng loại + 20% có căn cứ đo + 15% mức độ + 10% đề xuất + 5% ảnh chi tiết
+                    score += per * (0.5f + (hitMark.evidence ? 0.2f : 0f) + sevPart + (prop ? 0.1f : 0f) + (hitMark.photo != null ? 0.05f : 0f));
+                    lines.AppendLine($"<color=#3DDC97><b>ĐÚNG</b></color>  {DefectNames[(int)d.type]} – {VariantNames[(int)d.type][d.variant]} <color=#B8B8D8>({loc})</color>\n" +
+                        $"      <size=15>{Tick(hitMark.evidence, "căn cứ đo")} · {Tick(hitMark.sev == ts, "đúng mức độ (" + SevShort[ts] + ")")} · {Tick(prop, "đúng đề xuất")} · {Tick(hitMark.photo != null, "ảnh")}</size>");
                 }
                 else
                 {
-                    score += per * 0.4f; half++;
+                    score += per * 0.2f; half++;
                     lines.AppendLine($"<color=#FFD77A><b>SAI LOẠI</b></color>  {DefectNames[(int)d.type]} – bạn chọn \"{DefectNames[(int)hitMark.type]}\" <color=#B8B8D8>({loc})</color>");
                 }
             }
@@ -1058,12 +1076,13 @@ public sealed partial class RailPracticeManager : MonoBehaviour
 
         _resultText.text =
             $"<size=46><b>{score:0}</b></size><size=22>/100 điểm</size>\n" +
-            $"<color=#B8B8D8>Phát hiện đúng {right}/{_defects.Count} lỗi · {half} lỗi sai loại · thời gian {(int)secs / 60:00}:{(int)secs % 60:00}</color>\n\n" +
+            $"<color=#B8B8D8>Phát hiện đúng {right}/{_defects.Count} lỗi · {half} lỗi sai loại · đã tuần {CoveragePct()}% · {_widePhotos.Count} ảnh tổng thể · thời gian {(int)secs / 60:00}:{(int)secs % 60:00}</color>\n\n" +
             lines +
-            "\n<color=#FFD77A>Phiếu báo cáo đã lưu. Các chi tiết lỗi vẫn để nguyên trên đường để sửa ở bước sau.</color>";
+            "\n<color=#FFD77A>Hồ sơ khảo sát đã lưu (trên máy và máy chủ nếu đang đăng nhập). Các chi tiết lỗi vẫn để nguyên trên đường để sửa ở bước sau.</color>";
         ShowResult(true);
         UpdateHud();
         OnSurveySubmitted(score, right, wrong, secs);
+        SaveSurveyDossier(score);
     }
 
     // =====================================================================
@@ -1088,6 +1107,7 @@ public sealed partial class RailPracticeManager : MonoBehaviour
             return;
         }
         ClosePick();
+        ResetRepairSession();
         _repairDone = false; _repairScore = 0f; _repairWrong = 0; _repairExtra = 0; _repairCleared = 0;
         _step = 0;
         if (n != 5) _assignActive = false;
@@ -1107,6 +1127,7 @@ public sealed partial class RailPracticeManager : MonoBehaviour
         UpdateStepPanel();
         UpdateHud();
         OnModeStarted(n);
+        if (_phase == Phase.Survey) { ResetSurveySession(); ShowBrief(); }
     }
 
     string GuideText()
@@ -1120,18 +1141,19 @@ public sealed partial class RailPracticeManager : MonoBehaviour
                    "Bạn sẽ lần lượt gặp <b>đủ 8 loại lỗi</b> thường gặp trên đường không đá ba lát. Ở mỗi bước:\n" +
                    "- Đi tới chỗ <color=#FFD77A><b>mũi tên vàng</b></color> đang chỉ.\n" +
                    "- Đọc <b>dấu hiệu nhận biết</b> ở bảng bên trái, quan sát kỹ chi tiết.\n" +
-                   "- Bấm chuột trái vào chi tiết lỗi rồi chọn đúng loại lỗi (phím 1–8). Sai sẽ có gợi ý, đúng thì sang bước tiếp.\n" + common;
+                   "- Bấm vào chi tiết → <b>kiểm tra bằng dụng cụ</b> phù hợp (bảng trái ghi dụng cụ cần dùng) → chụp ảnh chi tiết.\n" +
+                   "- <b>Xác nhận hư hỏng</b>: chọn loại, mức độ, đề xuất xử lý. Sai sẽ có gợi ý, đúng thì sang bước tiếp.\n" + common;
         if (_phase == Phase.Survey)
             return head + "Khảo sát – Ngẫu nhiên</b></size>\n\n" +
                    "Mỗi lượt có <b>5–8 lỗi</b> đặt ngẫu nhiên trên <b>cả 2 đường</b> – loại lỗi, số lượng và vị trí đều khác nhau, có thể có nhiều lỗi cùng loại. Mỗi loại lỗi lại có <b>nhiều dạng khác nhau</b> (mức độ, hình dạng, vị trí). Không có mũi tên chỉ dẫn.\n" +
-                   "- Bấm chuột trái vào chi tiết nghi lỗi, chọn loại lỗi. Chọn <b>Bình thường</b> để bỏ đánh dấu.\n" +
-                   "- Đánh dấu nhầm chi tiết không lỗi bị trừ 5 điểm.\n" +
-                   "- Xong mở bảng nhiệm vụ (<b>N</b>) → <b>Nộp phiếu</b>: kết quả thành <b>phiếu báo cáo</b> dùng cho bài 4.\n" + common;
+                   "- Bấm vào chi tiết nghi ngờ → kiểm tra bằng dụng cụ → <b>xác nhận hư hỏng</b> (loại, mức độ, đề xuất). Chưa chắc: cắm <b>cờ vàng nghi vấn</b>.\n" +
+                   "- Chụp ảnh chi tiết và ảnh tổng thể (<b>P</b>). Điểm mỗi lỗi: đúng loại 50%, có căn cứ đo 20%, mức độ 15%, đề xuất 10%, ảnh 5%. Ghi nhầm: −5 điểm.\n" +
+                   "- Xong mở bảng nhiệm vụ (<b>N</b>) → <b>Hồ sơ khảo sát</b> → nộp: hồ sơ dùng cho bài 4.\n" + common;
         if (_mode == Mode.Tutorial)
             return head + "Bảo trì – Hướng dẫn</b></size>\n\n" +
                    "Đoạn đường có <b>8 lỗi mẫu</b> (giống phần khảo sát hướng dẫn). Ở mỗi bước, bảng bên trái nêu <b>biện pháp, dụng cụ và trình tự</b> xử lý.\n" +
                    "- Đi tới chỗ <color=#FFD77A><b>mũi tên vàng</b></color>, bấm chuột trái vào chi tiết lỗi.\n" +
-                   "- Chọn đúng <b>biện pháp bảo trì</b>. Chi tiết sẽ được sửa ngay trên đường.\n" +
+                   "- Chọn đúng <b>biện pháp</b>, rồi tự làm từng bước của <b>quy trình xử lý</b> (bảng bên phải): chụp ảnh trước, chuẩn bị dụng cụ, tháo – lắp – siết (giữ chuột / R xoay cấu kiện), kiểm tra lại, chụp ảnh sau.\n" +
                    "- <b>Bình thường – không cần sửa</b> dùng cho mục báo nhầm trong phiếu.\n" + common;
         return head + "Bảo trì – Theo kết quả khảo sát</b></size>\n\n" +
                "Bảng bên trái là <b>phiếu công việc</b> lập từ phiếu báo cáo của lần khảo sát vừa nộp; cờ cam đánh dấu các vị trí đã báo.\n" +
@@ -1195,9 +1217,9 @@ public sealed partial class RailPracticeManager : MonoBehaviour
         {
             sb.Append(_assignActive ? "<size=24><b>Bài được giao</b></size>\n" : "<size=24><b>Khảo sát – Ngẫu nhiên</b></size>\n");
             sb.Append($"<size=16><color=#B8B8D8>{_defects.Count} lỗi trên cả {TrackCount} đường, không có mũi tên</color></size>\n\n");
-            sb.Append("- Đi dọc cả hai đường, nhìn kỹ kẹp, bu lông, đệm và mặt ray.\n- Bấm vào chi tiết nghi lỗi → chọn loại lỗi để cắm cờ.\n- Cắm nhầm chi tiết bình thường: −5 điểm.\n\n");
-            sb.Append($"Đã cắm <b>{_marks.Count}</b> cờ.\n");
-            sb.Append(_submitted ? "<color=#3DDC97>Đã nộp phiếu.</color> Bấm N → bài 4 để sửa theo phiếu." : "<color=#FFD77A>Tuần xong: N → Nộp phiếu.</color>");
+            sb.Append("1. Đi tuần dọc cả hai đường, quan sát kẹp, bu lông, đệm, mặt ray.\n2. Bấm vào chi tiết nghi ngờ → <b>kiểm tra bằng dụng cụ</b> (hoặc cắm cờ vàng nghi vấn).\n3. Có kết quả đo → <b>Xác nhận hư hỏng</b>: loại, mức độ, đề xuất.\n4. Chụp ảnh chi tiết (trong bảng kiểm tra) và ảnh tổng thể (<b>P</b>).\n5. <b>N</b> → Hồ sơ khảo sát → xem lại, nộp.\n<size=15><color=#B8B8D8>Ghi nhầm chi tiết bình thường: −5 điểm.</color></size>\n\n");
+            sb.Append($"Hồ sơ: <b>{_marks.Count}</b> hư hỏng · <b>{_suspects.Count}</b> nghi vấn · <b>{_widePhotos.Count}</b> ảnh tổng thể · đã tuần <b>{CoveragePct()}%</b>\n");
+            sb.Append(_submitted ? "<color=#3DDC97>Đã nộp hồ sơ.</color> Bấm N → bài 4 để bảo trì theo hồ sơ." : "<color=#FFD77A>Tuần xong: N → Hồ sơ khảo sát → nộp.</color>");
         }
         else if (_mode == Mode.Tutorial)
         {
@@ -1218,11 +1240,11 @@ public sealed partial class RailPracticeManager : MonoBehaviour
                 sb.Append($"<b>Dấu hiệu:</b> {DefectHints[i]}\n");
                 sb.Append($"<size=16><color=#B8B8D8>Các dạng có thể gặp: {string.Join("; ", VariantNames[i])}.</color></size>\n\n");
                 if (_phase == Phase.Survey)
-                    sb.Append($"<color=#FFD77A>Tới mũi tên vàng → bấm vào chi tiết → chọn <b>{DefectNames[i]}</b>.</color>");
+                    sb.Append(SurveyTutorialHint(cur));
                 else
                 {
                     sb.Append($"<b>Biện pháp ({i + 1}):</b> {RepairNames[i]}\n<b>Trình tự:</b> {RepairSteps[i]}\n\n");
-                    sb.Append($"<color=#FFD77A>Tới mũi tên vàng → bấm vào chi tiết → chọn <b>{RepairNames[i]}</b>.</color>");
+                    sb.Append($"<color=#FFD77A>Tới mũi tên vàng → bấm vào chi tiết → chọn <b>{RepairNames[i]}</b>, rồi tự làm từng bước trong bảng <b>Quy trình xử lý</b> bên phải.</color>");
                 }
             }
         }
@@ -1265,7 +1287,7 @@ public sealed partial class RailPracticeManager : MonoBehaviour
                 NpcReact("Biện pháp chưa đúng. Đọc lại trình tự ở bảng bên trái.");
                 return;
             }
-            PlayToolAction(d, cur.point, () =>
+            StartProcedure(cur, d, () =>
             {
                 RestoreDefect(cur);
                 RemoveMarksOf(cur);
@@ -1313,7 +1335,7 @@ public sealed partial class RailPracticeManager : MonoBehaviour
             NpcReact("Xem lại tình trạng thực tế rồi hãy chọn biện pháp.");
             return;
         }
-        PlayToolAction(d, rec.point, () =>
+        StartProcedure(rec, d, () =>
         {
             RestoreDefect(rec);
             RemoveMarksOf(rec);
@@ -1341,7 +1363,9 @@ public sealed partial class RailPracticeManager : MonoBehaviour
         }
         int openFalse = _falseReports.Count - _clearedFalse.Count;
         if (openFalse > 0) lines.AppendLine($"<color=#FFD77A><b>CHƯA KIỂM TRA</b></color>  {openFalse} mục báo nhầm trong phiếu chưa được xác nhận");
-        _repairScore = Mathf.Clamp((total > 0 ? 100f * fixedN / total : 100f) - _repairWrong * 10f - _repairExtra * 5f - openFalse * 3f, 0f, 100f);
+        CancelProcedure(false);
+        _repairScore = Mathf.Clamp((total > 0 ? 100f * fixedN / total : 100f) - _repairWrong * 10f - _repairExtra * 5f - openFalse * 3f - Mathf.Min(20, _procErrorsTotal * 2), 0f, 100f);
+        if (_procErrorsTotal > 0) lines.AppendLine($"<color=#FFD77A><b>THAO TÁC SAI</b></color>  {_procErrorsTotal} lần trong các quy trình (−2 điểm/lần, tối đa −20)");
         float secs = Time.time - _startTime;
         bool safe = true;
         foreach (var d in _defects) if (!d.repaired && (d.type == Defect.RailCrack || d.type == Defect.Obstacle)) safe = false;
@@ -1355,6 +1379,7 @@ public sealed partial class RailPracticeManager : MonoBehaviour
         UpdateStepPanel();
         UpdateHud();
         OnRepairFinished(fixedN, total, secs);
+        SaveRepairDossier(_repairScore);
     }
 
     // Mũi tên vàng chỉ vị trí lỗi (chế độ hướng dẫn).
@@ -1476,6 +1501,8 @@ public sealed partial class RailPracticeManager : MonoBehaviour
             "Bình thường / bỏ đánh dấu", () => { RemoveMark(_pickPart); ClosePick(); });
         _repairPanel = BuildChoicePanel(go.transform, "Repair", out _repairTitle, RepairNames, i => ChooseRepair(i + 1),
             "Bình thường – không cần sửa", () => ChooseRepair(9));
+        BuildSurveyUi(go.transform);
+        BuildProcedureUi(go.transform);
 
         // Bảng bước hướng dẫn / phiếu công việc (bên trái)
         var step = Box(go.transform, "Step", new Vector2(0f, 0.5f), new Vector2(24f, 40f), new Vector2(480f, 520f), true);
@@ -1579,6 +1606,17 @@ public sealed partial class RailPracticeManager : MonoBehaviour
 
     void OpenPick(PartKey part)
     {
+        if (_proc != null && _phase == Phase.Repair)
+        {
+            bool same = Matches(_proc.rec, part) || _proc.rec.part.Same(part);
+            if (_proc.Cur != null && _proc.Cur.kind == StepKind.Verify && same)
+            {
+                _pickOpen = true; AimInspect(part); OpenInspect(part); // kiểm tra lại sau xử lý
+                return;
+            }
+            Toast(same ? "Làm theo bước đang sáng trong bảng <b>Quy trình xử lý</b> bên phải." : "Đang xử lý một vị trí khác – hoàn thành hoặc huỷ quy trình trước.");
+            return;
+        }
         _pickOpen = true;
         AimInspect(part);
         if (_phase == Phase.Repair)
@@ -1587,8 +1625,7 @@ public sealed partial class RailPracticeManager : MonoBehaviour
             _repairPanel.SetActive(true);
             return;
         }
-        _pickTitle.text = $"<size=26><b>Chi tiết này có lỗi gì?</b></size>\n<color=#B8B8D8><size=17>{PartLabel(part)}{MarkNote(part)}</size></color>";
-        _pickPanel.SetActive(true);
+        OpenInspect(part); // khảo sát: kiểm tra bằng dụng cụ trước, rồi mới xác nhận hư hỏng
     }
 
     void ClosePick()
@@ -1596,6 +1633,7 @@ public sealed partial class RailPracticeManager : MonoBehaviour
         _pickOpen = false;
         if (_pickPanel != null) _pickPanel.SetActive(false);
         if (_repairPanel != null) _repairPanel.SetActive(false);
+        CloseSurveyPanels();
     }
 
     void ShowGuide(bool show)
@@ -1677,7 +1715,7 @@ public sealed partial class RailPracticeManager : MonoBehaviour
         if (_phase == Phase.Survey && _mode == Mode.Tutorial)
             _hud.text = $"<b>Khảo sát · Hướng dẫn</b>  ·  bước {Mathf.Min(_step + 1, _defects.Count)}/{_defects.Count}  ·  đi theo mũi tên vàng";
         else if (_phase == Phase.Survey)
-            _hud.text = $"<b>Khảo sát · Ngẫu nhiên</b>  ·  đã cắm {_marks.Count} cờ  ·  " + (_submitted ? "<color=#3DDC97>đã nộp</color>" : time);
+            _hud.text = $"<b>Khảo sát · Ngẫu nhiên</b>  ·  hồ sơ {_marks.Count} mục  ·  " + (_submitted ? "<color=#3DDC97>đã nộp</color>" : time);
         else if (_mode == Mode.Tutorial)
             _hud.text = $"<b>Bảo trì · Hướng dẫn</b>  ·  bước {Mathf.Min(_step + 1, _defects.Count)}/{_defects.Count}  ·  đi theo mũi tên vàng";
         else
