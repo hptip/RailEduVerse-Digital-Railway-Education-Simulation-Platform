@@ -1,5 +1,9 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
 
 public sealed partial class RailwayBimDashboard
 {
@@ -8,6 +12,51 @@ public sealed partial class RailwayBimDashboard
     int aim2Person;
     string Aim2Actor=>aim2People[aim2Person];
     string aim2OpenedDocument;
+    int headsetProfileFilter;
+    List<Aim2CandidateRepository.TrainingAsset> headsetTrainingRoster, headsetMissingRoster;
+    static readonly string[] HeadsetTrainingFilters={"Có thông tin BIM","Chưa có thông tin BIM","Tất cả cấu kiện"};
+
+    void RefreshFinalHeadsetList(Aim2CandidateRepository store)
+    {
+        headsetTrainingRoster ??= store.TrainingRepresentatives();
+        if (headsetProfileFilter != 0) headsetMissingRoster ??= store.TrainingCatalog(true);
+        IEnumerable<Aim2CandidateRepository.TrainingAsset> roster=headsetProfileFilter switch {
+            0=>headsetTrainingRoster, 1=>headsetMissingRoster, _=>headsetTrainingRoster.Concat(headsetMissingRoster)
+        };
+        string query=search.text.Trim();
+        var shown=roster.Where(entry=>entry.DisplayName.IndexOf(query,StringComparison.OrdinalIgnoreCase)>=0 ||
+            entry.AssetId.IndexOf(query,StringComparison.OrdinalIgnoreCase)>=0).Take(106).ToArray();
+        byID.Clear();
+        for(int i=0;i<Mathf.Max(items.Count,shown.Length+1);i++)
+        {
+            if(i>=items.Count)
+            {
+                var created=Instantiate(itemTemplate,listContent);
+                (created.GetComponent<LayoutElement>()??created.gameObject.AddComponent<LayoutElement>()).preferredHeight=74;
+                items.Add(created);
+            }
+            var button=items[i];
+            button.gameObject.SetActive(i<=shown.Length);
+            button.onClick.RemoveAllListeners();
+            if(i>shown.Length) continue;
+            var text=button.GetComponentInChildren<TMP_Text>();
+            if(i==0)
+            {
+                text.text=HeadsetTrainingFilters[headsetProfileFilter]+
+                    (headsetProfileFilter==0?$" · {headsetTrainingRoster.Count}": " · Tìm theo tên hoặc mã");
+                button.onClick.AddListener(()=>{
+                    headsetProfileFilter=(headsetProfileFilter+1)%HeadsetTrainingFilters.Length;
+                    RefreshFinalHeadsetList(store);
+                });
+                continue;
+            }
+            var entry=shown[i-1];
+            text.text=RailwayBimVietnamese.Text(entry.DisplayName)+"\n<size=78%>"+entry.AssetId+"</size>";
+            RailwayBimExplorer.ColorButton(button,entry.ViewerKey==controller.SelectedID,true);
+            button.onClick.AddListener(()=>Run(()=>controller.Locate(entry.ViewerKey,true)));
+            byID[entry.ViewerKey]=button;
+        }
+    }
 
     bool RenderAim2Candidate()
     {
@@ -45,6 +94,21 @@ public sealed partial class RailwayBimDashboard
             return true;
         }
         var asset=candidate.Resolve(key);
+        if (candidate.IsFinal106 && (asset == null || !candidate.HasTrainingProfile(asset)))
+        {
+            if (key == "route:YTH" && controller.GroupSelection == null) return false;
+            saveButton.gameObject.SetActive(false);
+            addInspectionButton.gameObject.SetActive(false);
+            addMaintenanceButton.gameObject.SetActive(false);
+            lifecycleNavigation?.gameObject.SetActive(false);
+            if (historyPreviousButton != null) historyPreviousButton.transform.parent.gameObject.SetActive(false);
+            if (stageProfileButton != null) stageProfileButton.transform.parent.gameObject.SetActive(false);
+            assetPanel.SetActive(true);
+            title.text=asset == null ? RailwayBimVietnamese.Text(key) :
+                RailwayBimVietnamese.Text(System.Text.RegularExpressions.Regex.Replace(asset.DisplayName,@" · khu \d+ · \d+$",""));
+            Field("aim2-unregistered", "Cấu kiện chưa có thông tin BIM.", displayLabel: "Hồ sơ");
+            return true;
+        }
         if (asset==null) return false;
 
         saveButton.gameObject.SetActive(false);
@@ -55,13 +119,16 @@ public sealed partial class RailwayBimDashboard
         if (lifecycleNavigation!=null) lifecycleNavigation.gameObject.SetActive(lifecycle);
         if (stageProfileButton!=null) stageProfileButton.transform.parent.gameObject.SetActive(false);
         assetPanel.SetActive(true);
-        title.text=asset.DisplayName;
+        title.text=candidate.IsFinal106 ? RailwayBimVietnamese.Text(
+            System.Text.RegularExpressions.Regex.Replace(asset.DisplayName,@" · khu \d+ · \d+$","")) : asset.DisplayName;
         if(!candidate.IsTraining)
             Field("aim2-mode","Dữ liệu đào tạo · bản thử v"+candidate.Version,displayLabel:"AIM 2.0");
+        else if(candidate.IsFinal106 && !lifecycle)
+            Field("aim2-mode","Bộ dữ liệu phục vụ đào tạo, không sử dụng thay thế hồ sơ kỹ thuật thực tế.",displayLabel:"Phạm vi sử dụng");
         Field("aim2-id",asset.AssetId,displayLabel:"Mã tài sản");
-        Field("aim2-scope",$"{asset.Section} · {asset.System} · {asset.Level}",displayLabel:"Phạm vi");
+        if(!candidate.IsFinal106) Field("aim2-scope",$"{asset.Section} · {asset.System} · {asset.Level}",displayLabel:"Phạm vi");
         if (!candidate.IsTraining&&asset.ParentId!=null) Field("aim2-parent",asset.ParentId,displayLabel:"Mã cấp cha");
-        if (asset.StartM.HasValue && asset.EndM.HasValue)
+        if (!candidate.IsFinal106 && asset.StartM.HasValue && asset.EndM.HasValue)
             Field("aim2-distance",FormattableString.Invariant($"{asset.StartM:F2} – {asset.EndM:F2} m"),displayLabel:"Khoảng lý trình");
         if(candidate.IsTraining)
         {
@@ -83,7 +150,8 @@ public sealed partial class RailwayBimDashboard
     {
         string representative=store.RepresentativeId(asset);
         bool hasProfile=representative==asset.AssetId;
-        Field("training-type",RailwayBimVietnamese.Text(asset.TypeName.Split('|')[0].Split('/').Last()),displayLabel:"Loại cấu kiện");
+        if(!store.IsFinal106)
+            Field("training-type",RailwayBimVietnamese.Text(asset.TypeName.Split('|')[0].Split('/').Last()),displayLabel:"Loại cấu kiện");
         var stageRecords=lifecycle?store.TrainingLifecycle(ActiveStage,asset.AssetKey):null;
         bool practice=stageRecords?.Any(row=>row.RecordId.StartsWith("PRACTICE:",StringComparison.Ordinal))==true;
         Field("training-status",hasProfile?"Cấu kiện đại diện":practice?"Có kết quả thực hành":"Chưa có hồ sơ mẫu cá thể",displayLabel:"Hồ sơ");
@@ -103,10 +171,10 @@ public sealed partial class RailwayBimDashboard
         {
             var rows=stageRecords;
 #if !UNITY_WEBGL || UNITY_EDITOR
-            if(hasProfile&&!GetComponent<RailwayBimVrPresentation>().IsVr)
+            if(hasProfile&&(store.IsFinal106||!GetComponent<RailwayBimVrPresentation>().IsVr))
             {
                 string stage=ActiveStage;
-                ActionRow("Hồ sơ mô phỏng",("Thêm bản ghi",()=>AddTrainingRecord(store,asset,stage)));
+                ActionRow("Hồ sơ vòng đời",("Thêm bản ghi",()=>AddTrainingRecord(store,asset,stage)));
             }
 #endif
             string previous=null;
@@ -114,15 +182,16 @@ public sealed partial class RailwayBimDashboard
             {
                 if(previous!=row.RecordId)
                 {
-                    Field(row.RecordId,row.Date+" · "+row.Status,displayLabel:"Hồ sơ mô phỏng",section:true);
+                    Field(row.RecordId,"",displayLabel:row.Date+" · "+row.Status,section:true);
                     if(store.HasTrainingMedia)
                         ActionRow("Minh chứng",("Xem ảnh hồ sơ",()=>OpenTrainingMedia(store,"LifecycleRecord",row.RecordId)));
                     previous=row.RecordId;
                 }
-                Field(row.RecordId+row.FieldKey,row.Value,displayLabel:row.Label);
+                Field(row.RecordId+row.FieldKey,row.Value,unit:row.Unit,displayLabel:row.Label);
 #if !UNITY_WEBGL || UNITY_EDITOR
-                if(!row.RecordId.StartsWith("PRACTICE:",StringComparison.Ordinal)&&!GetComponent<RailwayBimVrPresentation>().IsVr)
-                    ActionRow(row.Label,("Sửa nội dung",()=>EditTrainingRecord(store,row)));
+                if(!row.RecordId.StartsWith("PRACTICE:",StringComparison.Ordinal)&&
+                    (store.IsFinal106||!GetComponent<RailwayBimVrPresentation>().IsVr))
+                    ActionRow("",("Sửa nội dung trên",()=>EditTrainingRecord(store,row)));
 #endif
             }
             if(rows.Count==0) Field("training-stage-empty","Chọn cấu kiện đại diện để xem hồ sơ vòng đời.",displayLabel:"Vòng đời");
@@ -139,14 +208,14 @@ public sealed partial class RailwayBimDashboard
             }
             Field("training-fact-"+fact.FieldKey,fact.Value,unit:fact.Unit,displayLabel:fact.Label);
 #if !UNITY_WEBGL || UNITY_EDITOR
-            if(fact.Source=="SIMULATED"&&fact.ValueType!="Enum"&&!GetComponent<RailwayBimVrPresentation>().IsVr)
-                ActionRow(fact.Label,("Sửa thông số",()=>EditTrainingFact(store,asset,fact)));
+            if(fact.Source=="SIMULATED"&&(store.IsFinal106||fact.ValueType!="Enum"&&!GetComponent<RailwayBimVrPresentation>().IsVr))
+                ActionRow("",("Sửa thông số trên",()=>EditTrainingFact(store,asset,fact)));
 #endif
         }
         if(!GetComponent<RailwayBimVrPresentation>().IsVr)
             ActionRow("Mã tài sản",("Giải nghĩa mã",()=>OpenAssetDecoder(store,asset.AssetId)));
 #if !UNITY_WEBGL || UNITY_EDITOR
-        if(hasProfile&&!GetComponent<RailwayBimVrPresentation>().IsVr)
+        if(hasProfile&&(store.IsFinal106||!GetComponent<RailwayBimVrPresentation>().IsVr))
             ActionRow("Thông số bổ sung",("Thêm thông số",()=>AddTrainingFact(store,asset)));
 #endif
     }
@@ -211,7 +280,7 @@ public sealed partial class RailwayBimDashboard
     {
         var panel=OpenInformationPanel("Sửa nội dung vòng đời",showCatalog:false);
         DialogText(panel,record.AssetId+" · "+record.Date+"\n"+record.Label,.77f,.88f,18);
-        var input=DialogInput(panel,"Nội dung mô phỏng",.60f);
+        var input=DialogInput(panel,"Giá trị hoặc nội dung",.60f);
         input.text=record.Value;
         AttributeButton(panel,"Lưu nội dung",.04f,.43f,()=>{
             store.EditTrainingRecord(record,input.text);
@@ -226,8 +295,8 @@ public sealed partial class RailwayBimDashboard
     {
         var panel=OpenInformationPanel("Thêm bản ghi vòng đời",showCatalog:false);
         DialogText(panel,asset.AssetId,.81f,.89f,18);
-        var date=DialogInput(panel,"Ngày mô phỏng · YYYY-MM-DD",.67f);
-        var detail=DialogInput(panel,"Nội dung mô phỏng",.51f);
+        var date=DialogInput(panel,"Ngày · YYYY-MM-DD",.67f);
+        var detail=DialogInput(panel,"Nội dung",.51f);
         AttributeButton(panel,"Lưu bản ghi",.04f,.43f,()=>{
             store.AddTrainingRecord(asset,stage,date.text.Trim(),detail.text);
             ReturnFromInformationDialog();

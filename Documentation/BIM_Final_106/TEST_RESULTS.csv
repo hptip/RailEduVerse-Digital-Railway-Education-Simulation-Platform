@@ -1,0 +1,13 @@
+ID,Hạng mục,Trạng thái,Bằng chứng
+F01,"Danh sách 106 AssetID, AssetKey, ModelBinding và phép gán loại",PASS,"So sánh SQLite hai chiều với Revision 2"
+F02,"Thông số chung, riêng và sáu giai đoạn của mọi đại diện",PASS,"Final106Probe và DATASET_STATS.csv"
+F03,"Xóa dữ liệu mẫu cũ, kiểu số, đơn vị, Unicode và integrity",PASS,"SQLite integrity_check, foreign_key_check và đối chiếu workbook XML"
+F04,"Bộ lọc mặc định và chuyển qua ba chế độ",PASS,"Unity Play Mode gọi chính nút lọc và ảnh 01_Bo_Loc.png"
+F05,"Có hồ sơ, Thông số và Vòng đời",PASS,"Unity Play Mode và ảnh 02, 03"
+F06,"Cấu kiện ngoài danh sách, thông báo, định vị và highlight",PASS,"Unity Play Mode chọn C002 và ảnh 04_Chua_Co_Ho_So.png"
+F07,"Xuất một nút, mười sheet nghiệp vụ và nhập xem trước",PASS,"Nút Excel trong Unity Play Mode và kiểm workbook sinh từ repository"
+F08,"Nhập giá trị số, từ chối dữ liệu sai, tạo backup, lưu và mở lại",PASS,"Final106Probe trên bản SQLite tách riêng"
+F09,"Mở ảnh có sẵn, lưu ảnh trước/sau và mở lại kết quả thực hành",PASS,"Final106Probe với ảnh gốc và hai ảnh QA"
+F10,"WebGL ghi Excel và lưu qua reload",NOT TESTED,"Chưa build lại WebGL trong đợt này, cơ chế ghi Web vẫn được bảo vệ"
+F11,"Ray, locomotion, bàn phím và tương tác xuyên scene trên Quest",BLOCKED,"ADB chưa thấy thiết bị"
+F12,"Hồi quy Play Mode tất cả scene khác",NOT TESTED,"Giới hạn kiểm thử Unity trong scene Quản lý vòng đời"

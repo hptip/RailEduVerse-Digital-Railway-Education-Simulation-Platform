@@ -225,6 +225,11 @@ public sealed partial class RailwayBimDashboard:MonoBehaviour
         ? controller.SelectedID : null;
     void RefreshList()
     {
+        if(controller.Aim2Candidate is {IsFinal106:true} final)
+        {
+            RefreshFinalHeadsetList(final);
+            return;
+        }
         if(!controller.Ready)return;byID.Clear();string text=search.text.Trim();
         var assets=text.Length>0?controller.Store.Assets.Values.Where(a=>a.AssetID.IndexOf(text,StringComparison.OrdinalIgnoreCase)>=0||a.DisplayName.IndexOf(text,StringComparison.OrdinalIgnoreCase)>=0||RailwayBimVietnamese.Name(a).IndexOf(text,StringComparison.OrdinalIgnoreCase)>=0).OrderBy(a=>a.AssetID).Take(150).ToList():controller.CurrentItems();
         listTitle.text=text.Length>0?"KẾT QUẢ TÌM KIẾM · tối đa 150":controller.Level==0?"PHÂN ĐOẠN · HAI ĐƯỜNG RAY":controller.Level==1?"DANH SÁCH MÔ-ĐUN":"DANH SÁCH CẤU KIỆN";

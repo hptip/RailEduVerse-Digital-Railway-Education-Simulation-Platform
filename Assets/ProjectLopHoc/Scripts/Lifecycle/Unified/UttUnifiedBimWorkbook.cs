@@ -61,7 +61,7 @@ internal static class UttUnifiedBimWorkbook
     }
 
     internal static void WriteTraining(string path,
-        IEnumerable<(string name,string[] columns,string[][] rows)> data,int revision,string registry,bool media=false)
+        IEnumerable<(string name,string[] columns,string[][] rows)> data,int revision,string registry,bool media=false,bool final=false)
     {
         var sheets=data.Select(tab=>new Sheet {
             Name=tab.name, Keys=tab.columns, Labels=tab.columns, Rows=()=>tab.rows, Protected=!media,HideInternalColumns=media,
@@ -70,10 +70,11 @@ internal static class UttUnifiedBimWorkbook
                 tab.name=="09_DanhMucMa"&&tab.columns[column]=="Tên tiếng Việt"||
                 tab.name=="10_HinhAnh"&&tab.columns[column]=="Mô tả",
             CellType=(row,column)=>tab.columns[column]=="Ngày"||tab.columns[column]=="Ngày chụp"?"Date":tab.columns[column]=="Số lượng cùng mẫu"?"Number":
-                tab.columns[column]=="Giá trị"&&tab.name=="02_ThongSo"?row[7]:null
+                tab.columns[column]=="Giá trị"&&tab.name=="02_ThongSo"?row[7]:
+                final&&tab.columns[column]=="Giá trị"&&tab.columns[0]=="Mã hồ sơ"?Aim2CandidateRepository.TrainingRecordValueType(row[6]):null
         }).ToList();
         sheets.Add(new Sheet{Name="_BIM",Hidden=true,Keys=new[]{"Phiên bản","Revision","Registry"},
-            Labels=new[]{"Phiên bản","Revision","Registry"},Rows=()=>new[]{new[]{media?"2":"1",revision.ToString(),registry}}});
+            Labels=new[]{"Phiên bản","Revision","Registry"},Rows=()=>new[]{new[]{final?"3":media?"2":"1",revision.ToString(),registry}}});
         string pending=path+"."+Guid.NewGuid().ToString("N")+".tmp";
         try
         {

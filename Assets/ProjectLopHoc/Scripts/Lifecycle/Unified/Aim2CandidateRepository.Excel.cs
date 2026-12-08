@@ -657,7 +657,7 @@ internal sealed partial class Aim2CandidateRepository
                 throw new InvalidDataException("Sheet thiếu tiêu đề: "+name);
             if(name=="_BIM")
             {
-                if(!reader.Read()||Text(0)!=(HasTrainingMedia?"2":"1")||Text(1)!=plan.Revision.ToString(CultureInfo.InvariantCulture)||Text(2)!=RegistryFingerprint)
+                if(!reader.Read()||Text(0)!=(IsFinal106?"3":HasTrainingMedia?"2":"1")||Text(1)!=plan.Revision.ToString(CultureInfo.InvariantCulture)||Text(2)!=RegistryFingerprint)
                     throw new InvalidDataException("Workbook khác registry, khác phiên bản hoặc đã cũ. Hãy xuất lại để so sánh.");
                 continue;
             }
@@ -771,9 +771,11 @@ internal sealed partial class Aim2CandidateRepository
                     Text(1)!=current.AssetId||Text(3)!=current.Date||Text(4)!=current.Status||
                     Text(5)!=current.Provenance||Text(9)!=(current.Unit??"")||Text(7)!=current.Label)
                     throw new InvalidDataException($"{name}, dòng {reader.Depth+1}: khóa, ngày, trạng thái hoặc đơn vị không khớp.");
-                if(string.IsNullOrWhiteSpace(value)||value==current.Value)continue;
+                string kind=TrainingRecordValueType(field);
+                if(string.IsNullOrWhiteSpace(value)||TrainingValuesEqual(kind,value,current.Value))continue;
                 if(value.Length>4000||value=="#DELETE"||record.StartsWith("PRACTICE:",StringComparison.Ordinal))
                     throw new InvalidDataException($"{name}, dòng {reader.Depth+1}: nội dung không hợp lệ.");
+                ParseTrainingValue(kind,value);
                 plan.Changes.Add((record,field,current.Value,value));
             }
         }while(reader.NextResult());
@@ -802,8 +804,9 @@ internal sealed partial class Aim2CandidateRepository
                 throw new InvalidOperationException("Dữ liệu đã đổi trong khi xem trước.");
             foreach(var change in plan.Changes)
             {
-                if(db.Execute("UPDATE TrainingRecordValues SET Value=? WHERE RecordId=? AND FieldKey=? AND Value=?",
-                    change.After,change.Record,change.Field,change.Before)!=1)
+                var typed=ParseTrainingValue(TrainingRecordValueType(change.Field),change.After);
+                if(db.Execute("UPDATE TrainingRecordValues SET Value=? WHERE RecordId=? AND FieldKey=? AND cast(Value AS TEXT)=?",
+                    typed.number??typed.text??change.After.ToUpperInvariant(),change.Record,change.Field,change.Before)!=1)
                     throw new InvalidOperationException("Hồ sơ đã thay đổi trong khi xem trước.");
                 db.Execute("INSERT INTO TrainingHistory(RecordId,FieldKey,BeforeValue,AfterValue,ChangedAt) VALUES(?,?,?,?,?)",
                     change.Record,change.Field,change.Before,change.After,DateTime.UtcNow.ToString("O"));
@@ -832,8 +835,17 @@ internal sealed partial class Aim2CandidateRepository
         if(value.Length==0||value.Length>4000||value=="#DELETE")
             throw new ArgumentException("Nhập nội dung từ 1 đến 4.000 ký tự.");
         var plan=new TrainingImport {Revision=TrainingRevision};
-        if(value!=row.Value)plan.Changes.Add((row.RecordId,row.FieldKey,row.Value,value));
+        if(!TrainingValuesEqual(TrainingRecordValueType(row.FieldKey),value,row.Value))
+            plan.Changes.Add((row.RecordId,row.FieldKey,row.Value,value));
         ApplyTraining(plan);
+    }
+
+    static bool TrainingValuesEqual(string kind,string value,string current)
+    {
+        if (value == current) return true;
+        if (kind == "Boolean") return string.Equals(value,current,StringComparison.OrdinalIgnoreCase);
+        return kind == "Number" && double.TryParse(value,NumberStyles.Float,CultureInfo.InvariantCulture,out var x) &&
+            double.TryParse(current,NumberStyles.Float,CultureInfo.InvariantCulture,out var y) && x == y;
     }
 
     void BackupTraining()
@@ -905,6 +917,7 @@ VALUES(?,?,?,?,?,?,1) ON CONFLICT(GroupName,Namespace,Code) DO UPDATE SET Label=
                     return (value,null,null);
                 break;
             case "Text":
+            case "Enum":
                 return (value,null,null);
         }
         throw new InvalidDataException("Giá trị không đúng kiểu "+kind+".");
@@ -945,7 +958,7 @@ VALUES(?,?,?,?,?,?,1) ON CONFLICT(GroupName,Namespace,Code) DO UPDATE SET Label=
     void CheckNewTrainingFact(Asset asset,bool shared,string name,string kind,string unit,string value)
     {
         if(!IsTraining||name.Length==0||name.Length>120||unit.Length>24||
-            (!shared&&RepresentativeId(asset)!=asset.AssetId))
+            (IsFinal106 ? !HasTrainingProfile(asset) : !shared&&RepresentativeId(asset)!=asset.AssetId))
             throw new ArgumentException("Tên, đơn vị hoặc phạm vi không hợp lệ.");
         ParseTrainingValue(kind,value);
         string group=shared?"Chung":"Riêng";
@@ -1011,7 +1024,7 @@ VALUES(?,?,?,?,?,?,1) ON CONFLICT(GroupName,Namespace,Code) DO UPDATE SET Label=
         if(!IsTraining||RepresentativeId(asset)!=asset.AssetId||Array.IndexOf(TrainingStages,stage)<0||
            !DateTime.TryParseExact(date,"yyyy-MM-dd",CultureInfo.InvariantCulture,DateTimeStyles.None,out _)||
            value.Length==0||value.Length>4000)
-            throw new ArgumentException("Hồ sơ cần mã đại diện, ngày YYYY-MM-DD và nội dung mô phỏng.");
+            throw new ArgumentException("Hồ sơ cần mã đại diện, ngày YYYY-MM-DD và nội dung.");
         int rank=Array.IndexOf(TrainingStages,stage);
         for(int i=0;i<TrainingStages.Length;i++)
         {
@@ -1027,10 +1040,10 @@ VALUES(?,?,?,?,?,?,1) ON CONFLICT(GroupName,Namespace,Code) DO UPDATE SET Label=
     void WriteTrainingRecord(Asset asset,string stage,string date,string value)
     {
         string key="TRAIN:"+asset.AssetId+":"+stage+":"+Guid.NewGuid().ToString("N");
-        db.Execute("INSERT INTO TrainingRecords VALUES(?,?,?,?,?,?)",key,asset.AssetKey,stage,date,"Kịch bản bổ sung","SIMULATED");
-        db.Execute("INSERT INTO TrainingRecordValues VALUES(?,?,?,?,?)",key,"Scenario","Nội dung mô phỏng",value,"");
+        db.Execute("INSERT INTO TrainingRecords VALUES(?,?,?,?,?,?)",key,asset.AssetKey,stage,date,"Bản ghi bổ sung","SIMULATED");
+        db.Execute("INSERT INTO TrainingRecordValues VALUES(?,?,?,?,?)",key,"Note","Ghi nhận",value,"");
         db.Execute("INSERT INTO TrainingHistory(RecordId,FieldKey,AfterValue,ChangedAt) VALUES(?,?,?,?)",
-            key,"Scenario",value,DateTime.UtcNow.ToString("O"));
+            key,"Note",value,DateTime.UtcNow.ToString("O"));
     }
 }
 

@@ -11,6 +11,7 @@ using UnityEngine.Networking;
 public sealed partial class RailwayBimController
 {
     internal const string Aim2SeedFile = "AIM2_BusinessShadow_v4.seed";
+    const string FinalContent = "RailwayLifecycle/Final106/";
     internal string Aim2StartupIssue { get; private set; }
     internal bool InformationOnly { get; set; }
 
@@ -19,8 +20,10 @@ public sealed partial class RailwayBimController
 #if UNITY_EDITOR
         try { Aim2Candidate=Aim2CandidateRepository.Configured(); }
         catch(Exception error) { Aim2StartupIssue=error.Message; Debug.LogWarning("AIM 2.0: "+error.Message); }
+        if (!InformationOnly && Aim2Candidate == null && Aim2StartupIssue == null)
+            StartCoroutine(OpenAim2Player(true));
 #else
-        if(InformationOnly||WantsAim2Player()) StartCoroutine(OpenAim2Player());
+        StartCoroutine(OpenAim2Player(!InformationOnly));
 #endif
     }
 
@@ -30,7 +33,7 @@ public sealed partial class RailwayBimController
         return true;
 #elif UNITY_WEBGL
         return Uri.TryCreate(Application.absoluteURL,UriKind.Absolute,out var url) &&
-                url.Query.TrimStart('?').Split('&').Contains("aim2=preview",StringComparer.Ordinal);
+            url.Query.TrimStart('?').Split('&').Contains("aim2=preview",StringComparer.Ordinal);
 #elif UNITY_STANDALONE
         return Array.Exists(Environment.GetCommandLineArgs(),arg=>arg=="-aim2-candidate");
 #elif UNITY_ANDROID && UTT_AIM2_CANDIDATE
@@ -40,19 +43,17 @@ public sealed partial class RailwayBimController
 #endif
     }
 
-    IEnumerator OpenAim2Player()
+    IEnumerator OpenAim2Player(bool final)
     {
-        Aim2StartupIssue="Đang khởi tạo kho thử AIM 2.0 v4.";
-#if UTT_BIM_TRAINING
-        string path=Path.Combine(Application.persistentDataPath,"BIM_Lifecycle_Training_v1.sqlite");
-#else
-        string path=Path.Combine(Application.persistentDataPath,"AIM2_Working_v4.sqlite");
+        Aim2StartupIssue=final?"Đang mở hồ sơ BIM.":"Đang khởi tạo kho dữ liệu AIM 2.0.";
+        string working=Application.persistentDataPath;
+#if UNITY_EDITOR
+        if(final) working=Path.GetFullPath(Path.Combine(Application.dataPath,"../UserData/BIM_Final_106"));
 #endif
+        string path=Path.Combine(working,final?"BIM_Final_106.sqlite":"AIM2_Working_v4.sqlite");
         if(!Aim2CandidateRepository.DatabaseExists(path))
         {
-            string requestPath=Application.streamingAssetsPath.TrimEnd('/','\\')+"/"+Aim2SeedFile;
-            if(!requestPath.Contains("://")) requestPath=new Uri(Path.GetFullPath(requestPath)).AbsoluteUri;
-            using var request=UnityWebRequest.Get(requestPath);
+            using var request=UnityWebRequest.Get(Aim2ContentUrl(final ? FinalContent+"BIM_Final_106.seed" : Aim2SeedFile));
             request.timeout=90;
             yield return request.SendWebRequest();
             if(request.result!=UnityWebRequest.Result.Success)
@@ -61,7 +62,7 @@ public sealed partial class RailwayBimController
                 Changed?.Invoke();
                 yield break;
             }
-            try { InstallAim2Seed(path,request.downloadHandler.data); }
+            try { InstallAim2Seed(path,request.downloadHandler.data,final); }
             catch(Exception error)
             {
                 Aim2StartupIssue="Không khởi tạo được kho v4: "+error.Message;
@@ -73,24 +74,49 @@ public sealed partial class RailwayBimController
         try
         {
             var candidate=new Aim2CandidateRepository(path);
-            if(candidate.Version!=4
-#if UTT_BIM_TRAINING
-                || !candidate.IsTraining
-#endif
-            )
+            if(candidate.Version!=4 || final && !candidate.IsFinal106)
             {
                 candidate.Dispose();
                 throw new InvalidDataException("Đường dẫn ứng viên phải dùng schema v4.");
             }
-            Aim2Candidate=candidate;
+            if(final)
+            {
+                // Publish the store after its shipped image files are ready.
+                pendingAim2Candidate=candidate;
+            }
+            else Aim2Candidate=candidate;
             Aim2StartupIssue=null;
             Debug.Log("[AIM2] SQLite v4 ready.");
         }
         catch(Exception error) { Aim2StartupIssue=error.Message; Debug.LogError("[AIM2] "+Aim2StartupIssue); }
+        if (pendingAim2Candidate != null)
+        {
+            var candidate=pendingAim2Candidate;
+            foreach (var item in candidate.TrainingMedia().GroupBy(media=>media.MediaId).Select(group=>group.First()))
+            {
+                if (candidate.HasTrainingMediaFile(item)) continue;
+                using var image=UnityWebRequest.Get(Aim2ContentUrl(FinalContent+"BIM_Media/"+item.RelativePath));
+                image.timeout=15;
+                yield return image.SendWebRequest();
+                if (image.result != UnityWebRequest.Result.Success) continue;
+                try { candidate.InstallTrainingMedia(item,image.downloadHandler.data); }
+                catch (Exception error) { Debug.LogWarning("[BIM] "+error.Message); }
+            }
+            Aim2Candidate=candidate;
+            pendingAim2Candidate=null;
+        }
         Changed?.Invoke();
     }
 
-    static void InstallAim2Seed(string destination,byte[] compressed)
+    Aim2CandidateRepository pendingAim2Candidate;
+
+    static string Aim2ContentUrl(string relative)
+    {
+        string path=Application.streamingAssetsPath.TrimEnd('/','\\')+"/"+relative;
+        return path.Contains("://") ? path : new Uri(Path.GetFullPath(path)).AbsoluteUri;
+    }
+
+    static void InstallAim2Seed(string destination,byte[] compressed,bool final)
     {
         const int maxBytes=160*1024*1024;
         if(compressed==null||compressed.Length==0||compressed.Length>48*1024*1024)
@@ -110,11 +136,11 @@ public sealed partial class RailwayBimController
             {
                 using var db=new SQLiteConnection(":memory:");
                 db.Deserialize(bytes,"main",SQLite3.DeserializeFlags.ReadOnly);
-                ValidateAim2Seed(db);
+                ValidateAim2Seed(db,final);
                 db.Backup(pending);
             }
             finally { pin.Free(); }
-            using(var installed=new SQLiteConnection(pending,SQLiteOpenFlags.ReadOnly)) ValidateAim2Seed(installed);
+            using(var installed=new SQLiteConnection(pending,SQLiteOpenFlags.ReadOnly)) ValidateAim2Seed(installed,final);
             if(!Aim2CandidateRepository.DatabaseExists(destination))
             {
                 // idbvfs stores a database as a directory of committed pages.
@@ -123,7 +149,7 @@ public sealed partial class RailwayBimController
             }
 #else
             using(var output=new FileStream(pending,FileMode.CreateNew)) CopyBounded(gzip,output,maxBytes);
-            using(var db=new SQLiteConnection(pending,SQLiteOpenFlags.ReadOnly)) ValidateAim2Seed(db);
+            using(var db=new SQLiteConnection(pending,SQLiteOpenFlags.ReadOnly)) ValidateAim2Seed(db,final);
             if(!File.Exists(destination)) File.Move(pending,destination);
 #endif
         }
@@ -154,10 +180,12 @@ public sealed partial class RailwayBimController
         }
     }
 
-    static void ValidateAim2Seed(SQLiteConnection db)
+    static void ValidateAim2Seed(SQLiteConnection db,bool final)
     {
         if(db.ExecuteScalar<int>("PRAGMA user_version")!=4 ||
            db.ExecuteScalar<string>("SELECT RegistryHash FROM RegistrySnapshot")!=Aim2CandidateRepository.RegistryFingerprint ||
+           final && (db.ExecuteScalar<int>("SELECT Version FROM TrainingSchema")!=3 ||
+            db.ExecuteScalar<int>("SELECT count(*) FROM TrainingRepresentatives")!=106) ||
            db.ExecuteScalar<string>("PRAGMA quick_check")!="ok")
             throw new InvalidDataException("Seed không khớp schema hoặc danh mục AIM2 v4.");
     }

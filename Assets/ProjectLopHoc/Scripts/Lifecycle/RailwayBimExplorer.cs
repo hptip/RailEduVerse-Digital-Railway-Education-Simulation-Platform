@@ -24,6 +24,8 @@ sealed class RailwayBimExplorer
     float searchAt = float.PositiveInfinity;
     bool fromTree;
     bool trainingByComponent=true;
+    int finalProfileFilter;
+    static readonly string[] FinalProfileLabels = {"Có thông tin BIM", "Chưa có thông tin BIM", "Tất cả cấu kiện"};
     readonly Button profileFilter;
     string lastSelection;
     Vector2 oldSize;
@@ -232,6 +234,12 @@ sealed class RailwayBimExplorer
         profileFilter.onClick.RemoveAllListeners();
         profileFilter.onClick.AddListener(() =>
         {
+            if(ui.controller.Aim2Candidate?.IsFinal106==true)
+            {
+                finalProfileFilter=(finalProfileFilter+1)%FinalProfileLabels.Length;
+                Refresh(lastSelection);
+                return;
+            }
             if(ui.controller.Aim2Candidate?.IsTraining==true)
             {
                 trainingByComponent=!trainingByComponent;
@@ -296,7 +304,13 @@ sealed class RailwayBimExplorer
 
     public void Refresh(string id)
     {
-        if(ui.controller.Aim2Candidate is {IsTraining:true} candidate)
+        if(ui.controller.Aim2Candidate is {IsFinal106:true} final)
+        {
+            tree.UseFinalTrainingTree(final,finalProfileFilter);
+            Label(profileFilter,FinalProfileLabels[finalProfileFilter],12);
+            ColorButton(profileFilter,finalProfileFilter!=2);
+        }
+        else if(ui.controller.Aim2Candidate is {IsTraining:true} candidate)
         {
             tree.UseTrainingTree(candidate,trainingByComponent);
             Label(profileFilter,trainingByComponent?"Theo cấu kiện":"Theo vị trí",14);
@@ -327,6 +341,8 @@ sealed class RailwayBimExplorer
         bool listing = tab == "General";
         bool selected = id != null || ui.controller.GroupSelection != null;
         bool life = tab == "Lifecycle" && id != null && (ui.controller.GroupSelection == null || ui.controller.Unified != null);
+        if(life && ui.controller.Aim2Candidate is {IsFinal106:true} final)
+            life=final.HasTrainingProfile(final.Resolve(id));
         list.gameObject.SetActive(listing);
         details.gameObject.SetActive(!listing);
         empty.gameObject.SetActive(!selected);

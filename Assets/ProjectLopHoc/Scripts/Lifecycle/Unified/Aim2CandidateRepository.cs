@@ -37,6 +37,7 @@ internal sealed partial class Aim2CandidateRepository : IDisposable
             db.Execute("PRAGMA foreign_keys=ON");
             Version=db.ExecuteScalar<int>("PRAGMA user_version");
             IsTraining=db.ExecuteScalar<int>("SELECT count(*) FROM sqlite_schema WHERE name='TrainingSchema' AND type='table'")!=0;
+            TrainingSchemaVersion=IsTraining?db.ExecuteScalar<int>("SELECT Version FROM TrainingSchema"):0;
             if ((Version!=3&&Version!=4) ||
                 db.ExecuteScalar<string>("SELECT RegistryHash FROM RegistrySnapshot")!=RegistryFingerprint ||
                 db.ExecuteScalar<int>("SELECT count(*) FROM TypeFactProvenance") == 0)
@@ -267,6 +268,10 @@ internal sealed partial class Aim2CandidateRepository
         "Nguồn","Mã nội dung","Tên nội dung","Giá trị","Đơn vị"};
 
     internal bool IsTraining {get;private set;}
+    int TrainingSchemaVersion { get; }
+    internal bool IsFinal106 => TrainingSchemaVersion >= 3;
+    internal bool HasTrainingProfile(Asset asset) => asset != null && db.ExecuteScalar<int>(
+        "SELECT count(*) FROM TrainingRepresentatives WHERE AssetKey=?", asset.AssetKey) == 1;
     int TrainingRevision=>db.ExecuteScalar<int>("SELECT Revision FROM TrainingSchema");
     internal string RepresentativeId(Asset asset)=>db.ExecuteScalar<string>(
         "SELECT a.AssetId FROM AssetTypeAssignments x JOIN TrainingRepresentatives t USING(AssetTypeKey) "+
@@ -299,6 +304,15 @@ SELECT a.AssetKey,a.AssetId,a.DisplayName,a.TypeKey,r.AssetTypeKey TypeId,a.Syst
 FROM TrainingRepresentatives r JOIN AssetTypes t USING(AssetTypeKey) JOIN Assets a USING(AssetKey) JOIN ModelBinding b USING(AssetKey)
 ORDER BY a.System,a.TypeKey,r.AssetTypeKey");
 
+    internal List<TrainingAsset> TrainingCatalog(bool missingOnly) => db.Query<TrainingAsset>(@"
+SELECT a.AssetKey,a.AssetId,a.DisplayName,a.TypeKey,x.AssetTypeKey TypeId,a.System,a.Section,a.Location,
+       b.OwnerZone Zone,a.StartM,a.EndM,coalesce(nullif(a.LegacyId,''),a.InternalKey) ViewerKey
+FROM Assets a JOIN AssetTypeAssignments x USING(AssetKey) JOIN ModelBinding b USING(AssetKey)
+LEFT JOIN TrainingRepresentatives r USING(AssetKey)
+WHERE a.Retired=0 AND (a.Level='Physical' OR r.AssetKey IS NOT NULL)
+  AND (?=0 OR r.AssetKey IS NULL)
+ORDER BY a.System,a.TypeKey,a.AssetId",missingOnly ? 1 : 0);
+
     [UnityEngine.Scripting.Preserve] internal sealed class TrainingFact
     {
         public string Owner {get;set;}
@@ -314,6 +328,7 @@ ORDER BY a.System,a.TypeKey,r.AssetTypeKey");
 
     internal System.Collections.Generic.List<TrainingFact> TrainingFacts(Asset asset)
     {
+        if (IsFinal106 && !HasTrainingProfile(asset)) return new List<TrainingFact>();
         var result=db.Query<TrainingFact>(@"
 SELECT x.AssetTypeKey Owner, t.Name OwnerName,'Chung' GroupName,p.PropertyKey FieldKey,
        d.Label,coalesce(p.TextValue,cast(p.NumberValue AS TEXT),case p.BoolValue when 1 then 'TRUE' when 0 then 'FALSE' end) Value,
@@ -321,19 +336,19 @@ SELECT x.AssetTypeKey Owner, t.Name OwnerName,'Chung' GroupName,p.PropertyKey Fi
 FROM AssetTypeAssignments x JOIN AssetTypes t USING(AssetTypeKey) JOIN TypeProperties p USING(AssetTypeKey)
 JOIN PropertyDefinitions d USING(PropertyKey) LEFT JOIN TypeFactProvenance f USING(AssetTypeKey,PropertyKey)
 WHERE x.AssetKey=? AND d.Stage='Technical' AND d.Retired=0 AND p.State='Known'
-  AND p.PropertyKey NOT LIKE 'AIM.TECH.Proxy.%' AND d.Label NOT LIKE 'Phân nhóm mẫu theo catalog'
-ORDER BY d.Label",asset.AssetKey);
+  AND p.PropertyKey NOT LIKE 'AIM.TECH.Proxy.%' AND d.Label<>?
+ORDER BY d.Label",asset.AssetKey,"Phân nhóm mẫu theo catalog");
         result.AddRange(db.Query<TrainingFact>(@"
-SELECT a.AssetId Owner,a.DisplayName OwnerName,'Riêng' GroupName,'MODEL.'||g.Axis FieldKey,'Kích thước bao theo '||g.Axis Label,
+SELECT a.AssetId Owner,a.DisplayName OwnerName,? GroupName,'MODEL.'||g.Axis FieldKey,?||g.Axis Label,
        cast(g.ExtentMm AS TEXT) Value,'mm' Unit,'Number' ValueType,'MODEL' Source
-FROM GeometryMeasurements g JOIN Assets a USING(AssetKey) WHERE a.AssetKey=? ORDER BY g.Axis",asset.AssetKey));
+FROM GeometryMeasurements g JOIN Assets a USING(AssetKey) WHERE a.AssetKey=? ORDER BY g.Axis","Riêng","Kích thước bao theo ",asset.AssetKey));
         result.AddRange(db.Query<TrainingFact>(@"
-SELECT a.AssetId Owner,a.DisplayName OwnerName,'Riêng' GroupName,p.PropertyKey FieldKey,
+SELECT a.AssetId Owner,a.DisplayName OwnerName,? GroupName,p.PropertyKey FieldKey,
        d.Label,coalesce(p.TextValue,cast(p.NumberValue AS TEXT),case p.BoolValue when 1 then 'TRUE' when 0 then 'FALSE' end) Value,
        d.Unit,d.ValueType,p.Provenance Source
 FROM PropertyValues p JOIN Assets a ON a.AssetKey=p.OwnerKey JOIN PropertyDefinitions d USING(PropertyKey)
 WHERE a.AssetKey=? AND d.Stage='Technical' AND d.Retired=0 AND p.State='Known'
-ORDER BY d.Label",asset.AssetKey));
+ORDER BY d.Label","Riêng",asset.AssetKey));
         return result;
     }
 
@@ -352,10 +367,26 @@ ORDER BY d.Label",asset.AssetKey));
     }
 
     internal System.Collections.Generic.List<TrainingRecord> TrainingLifecycle(string stage,string assetKey=null)=>db.Query<TrainingRecord>(@"
-SELECT r.RecordId,a.AssetId,a.DisplayName,r.Date,r.Status,r.Provenance,v.FieldKey,v.Label,v.Value,v.Unit
+SELECT r.RecordId,a.AssetId,a.DisplayName,r.Date,r.Status,r.Provenance,v.FieldKey,v.Label,cast(v.Value AS TEXT) Value,v.Unit
 FROM TrainingRecords r JOIN Assets a USING(AssetKey) JOIN TrainingRecordValues v USING(RecordId)
-WHERE r.Stage=? AND (? IS NULL OR a.AssetKey=?) ORDER BY a.AssetId,r.Date,r.RecordId,v.FieldKey",
-        stage,assetKey,assetKey);
+WHERE r.Stage=? AND (? IS NULL OR a.AssetKey=?)
+  AND (?=0 OR EXISTS(SELECT 1 FROM TrainingRepresentatives p WHERE p.AssetKey=a.AssetKey))
+ORDER BY a.AssetId,r.Date,r.RecordId,v.FieldKey",
+        stage,assetKey,assetKey,IsFinal106 ? 1 : 0);
+
+    internal static string TrainingRecordValueType(string key)
+    {
+        if (key.StartsWith("FINAL.", StringComparison.Ordinal)) return key.Split('.')[1];
+        return "Text";
+    }
+
+    List<RegistryCode> TrainingExportCodes(List<TrainingAsset> assets)
+    {
+        var codes = RegistryCodes().ToList();
+        if (!IsFinal106) return codes;
+        var used = assets.SelectMany(row => row.AssetId.Split('-').Take(5)).ToHashSet(StringComparer.Ordinal);
+        return codes.Where(code => used.Contains(code.Code)).ToList();
+    }
 
     internal void ExportTraining(string path)
     {
@@ -372,7 +403,7 @@ WHERE r.Stage=? AND (? IS NULL OR a.AssetKey=?) ORDER BY a.AssetId,r.Date,r.Reco
             list.Add((TrainingSheets[i],TrainingRecordColumns,TrainingLifecycle(TrainingStages[i]).ConvertAll(r=>
                 new[]{r.RecordId,r.AssetId,r.DisplayName,r.Date,r.Status,r.Provenance,r.FieldKey,r.Label,r.Value,r.Unit}).ToArray()));
         var codes=new System.Collections.Generic.List<string[]>();
-        foreach(var c in RegistryCodes())
+        foreach(var c in TrainingExportCodes(assets))
             codes.Add(new[]{c.GroupName,c.Namespace,c.Code,c.Label,c.Source});
         list.Add(("09_DanhMucMa",new[]{"Nhóm mã","Phạm vi","Mã","Tên tiếng Việt","Nguồn"},codes.ToArray()));
         if(HasTrainingMedia)
@@ -380,7 +411,7 @@ WHERE r.Stage=? AND (? IS NULL OR a.AssetKey=?) ORDER BY a.AssetId,r.Date,r.Reco
                 "Đường dẫn tương đối","Ngày chụp","Nguồn","Mô tả","Vai trò"},
                 TrainingMedia().ConvertAll(a=>new[]{a.MediaId,a.TargetKind,a.TargetKey,a.TargetKind=="LifecycleRecord"?a.TargetKey:"",
                     a.Kind,a.Name,a.RelativePath,a.Captured,a.Source,a.Description,a.Role}).ToArray()));
-        UttUnifiedBimWorkbook.WriteTraining(path,list,TrainingRevision,RegistryFingerprint,HasTrainingMedia);
+        UttUnifiedBimWorkbook.WriteTraining(path,list,TrainingRevision,RegistryFingerprint,HasTrainingMedia,IsFinal106);
     }
 }
 
@@ -388,7 +419,7 @@ WHERE r.Stage=? AND (? IS NULL OR a.AssetKey=?) ORDER BY a.AssetId,r.Date,r.Reco
 internal sealed partial class Aim2CandidateRepository
 {
     readonly string[] mediaSources={"FIELD_PHOTO","TECHNICAL_REFERENCE","MODEL_RENDER","VR_EVIDENCE","SIMULATED"};
-    internal bool HasTrainingMedia=>IsTraining&&db.ExecuteScalar<int>("SELECT Version FROM TrainingSchema")>=2;
+    internal bool HasTrainingMedia=>TrainingSchemaVersion>=2;
 
     internal string TrainingMediaRoot=>Path.Combine(Path.GetDirectoryName(DatabasePath),"BIM_Media");
 
@@ -574,6 +605,22 @@ ORDER BY l.SortOrder,coalesce(m.Captured,m.Imported) DESC,m.MediaId",targetKind,
     }
 
     internal byte[] ReadTrainingMedia(MediaEntry item)=>ReadMediaFile(MediaPath(item.RelativePath),item.SizeBytes,item.Hash);
+    internal bool HasTrainingMediaFile(MediaEntry item) => File.Exists(MediaPath(item.RelativePath));
+
+    internal void InstallTrainingMedia(MediaEntry item,byte[] bytes)
+    {
+        if (bytes.Length != item.SizeBytes || MediaDigest(bytes) != item.Hash)
+            throw new InvalidDataException("Ảnh đi kèm không khớp dữ liệu BIM.");
+        string path=MediaPath(item.RelativePath);
+        Directory.CreateDirectory(Path.GetDirectoryName(path));
+        string pending=path+"."+Guid.NewGuid().ToString("N")+".tmp";
+        try
+        {
+            File.WriteAllBytes(pending,bytes);
+            if (!File.Exists(path)) File.Move(pending,path);
+        }
+        finally { if(File.Exists(pending))File.Delete(pending); }
+    }
     internal byte[] ReadTrainingThumbnail(MediaEntry item)
     {
         string path=ThumbnailPath(item.Hash);
@@ -715,13 +762,13 @@ internal sealed partial class Aim2CandidateRepository
                 ReadTrainingMedia(media);
             }
             string inspection="PRACTICE:"+sessionId+":Inspection", maintenance="PRACTICE:"+sessionId+":Maintenance";
-            db.Execute("INSERT INTO TrainingRecords VALUES(?,?, 'Operation',?,'Thực hành · Kiểm tra','SIMULATED')",inspection,asset.AssetKey,date);
-            db.Execute("INSERT INTO TrainingRecords VALUES(?,?, 'Maintenance',?,'Thực hành · Bảo trì','SIMULATED')",maintenance,asset.AssetKey,date);
+            db.Execute("INSERT INTO TrainingRecords VALUES(?,?,'Operation',?,?,'SIMULATED')",inspection,asset.AssetKey,date,"Thực hành · Kiểm tra");
+            db.Execute("INSERT INTO TrainingRecords VALUES(?,?,'Maintenance',?,?,'SIMULATED')",maintenance,asset.AssetKey,date,"Thực hành · Bảo trì");
             Value(inspection,"Position","Vị trí bất thường",location);
-            Value(inspection,"Defect","Dấu hiệu mô phỏng",defect);
+            Value(inspection,"Defect","Dấu hiệu bất thường",defect);
             Value(inspection,"Assessment","Hiện trạng và phép đo",assessment);
             Value(maintenance,"Action","Công việc đã thực hiện",action);
-            Value(maintenance,"Result","Kết quả mô phỏng",outcome);
+            Value(maintenance,"Result","Kết quả thực hành",outcome);
             Value(maintenance,"Inspection","Hồ sơ kiểm tra liên quan",inspection);
             foreach(var key in new[]{inspection,maintenance})Value(key,"Session","Phiên thực hành",sessionId);
             db.Execute("INSERT INTO TrainingPracticeResults VALUES(?,?,?,?,?,?,?,?)",

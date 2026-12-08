@@ -67,18 +67,49 @@ sealed class RailwayBimTree
     int renderedStart = -1, renderedCount = -1;
 
     bool trainingTree;
+    int finalTrainingMode=-1;
+    int finalCatalogCount;
+
+    internal void UseFinalTrainingTree(Aim2CandidateRepository candidate, int mode)
+    {
+        if (finalTrainingMode == mode) return;
+        finalTrainingMode = mode;
+        var representatives = candidate.TrainingRepresentatives();
+        var keys = representatives.Select(row => row.AssetKey).ToHashSet(StringComparer.Ordinal);
+        var records = mode == 0 ? representatives : candidate.TrainingCatalog(mode == 1);
+        finalCatalogCount = records.Count;
+        ClearTrainingTree();
+        var route=Group(null,"training:YTH","Tuyến Yên Tử – Hạ Long Xanh");
+        roots.Add(route);
+        expanded.Add(route.Key);
+        var systems=candidate.RegistryCodes().Where(code=>code.GroupName=="Hệ thống"&&!string.IsNullOrEmpty(code.Label))
+            .ToDictionary(code=>code.Code,code=>code.Label,StringComparer.Ordinal);
+        foreach(var record in records)
+        {
+            var system=Group(route,record.System,systems.TryGetValue(record.System,out var name)?name:record.System);
+            var category=Group(system,record.TypeKey,RailwayBimVietnamese.Text(record.TypeKey.Split('/').Last()));
+            string display=RailwayBimVietnamese.Text(System.Text.RegularExpressions.Regex.Replace(record.DisplayName,@" · khu \d+ · \d+$",""));
+            var node=new Node {
+                Key=record.ViewerKey, Label=display+" · "+record.AssetId,
+                SearchText=string.Join("\n",display,record.AssetId,record.ViewerKey,record.Section),
+                ZoneToOpen=record.Zone, Start=(float)(record.StartM??0), End=(float)(record.EndM??0),
+                HasProfile=keys.Contains(record.AssetKey), Type=record.TypeKey,
+                Asset=new BimAsset {AssetID=record.ViewerKey,AssetType="Component",DisplayName=display}
+            };
+            Attach(category,node);
+            assets.Add(node.Key,node);
+            orderedAssets.Add(node);
+        }
+        SetDepth(route,0);
+        CountProfiles(route);
+        Rebuild();
+    }
 
     internal void UseTrainingTree(Aim2CandidateRepository candidate,bool byComponent)
     {
         if(trainingTree==byComponent)return;
         trainingTree=byComponent;
-        assets.Clear();
-        orderedAssets.Clear();
-        searchableGroups.Clear();
-        groups.Clear();
-        roots.Clear();
-        expanded.Clear();
-        onlyCompleteProfiles=false;
+        ClearTrainingTree();
         if(!byComponent)return;
 
         var route=Group(null,"training:YTH","Tuyến Yên Tử – Hạ Long Xanh");
@@ -104,6 +135,17 @@ sealed class RailwayBimTree
         SetDepth(route,0);
         CountProfiles(route);
         Rebuild();
+    }
+
+    void ClearTrainingTree()
+    {
+        assets.Clear();
+        orderedAssets.Clear();
+        searchableGroups.Clear();
+        groups.Clear();
+        roots.Clear();
+        expanded.Clear();
+        onlyCompleteProfiles=false;
     }
 
     public RailwayBimTree(ScrollRect scroll, Button template, TMP_Text count, TMP_Text hint, Action<string, bool> select, Action<RailwayBimSelectionScope> selectGroup = null)
@@ -473,7 +515,8 @@ sealed class RailwayBimTree
             }
         }
         var route = roots.FirstOrDefault();
-        string stats = route == null ? "" : onlyCompleteProfiles
+        string stats = route == null ? "" : finalTrainingMode >= 0
+            ? $" · {finalCatalogCount:N0} cấu kiện" : onlyCompleteProfiles
             ? $" · {route.Profiles:N0} cấu kiện đủ hồ sơ"
             : $" · {route.Profiles:N0}/{route.LeafCount:N0} đủ hồ sơ";
         count.text = query.Length == 0 ? $"{visible.Count:N0} mục đang mở" + stats :

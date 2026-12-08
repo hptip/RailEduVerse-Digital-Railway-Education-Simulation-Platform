@@ -406,5 +406,5 @@ public sealed partial class RailwayBimController:MonoBehaviour
     void EnsureLine(){if(measureLine!=null)return;var g=new GameObject("Measurement");g.transform.SetParent(transform);measureLine=g.AddComponent<LineRenderer>();measureLine.sharedMaterial=outline.outlineMaterial;measureLine.positionCount=2;measureLine.startWidth=measureLine.endWidth=.015f;}
     public void Measure(){Measuring=!Measuring;measureStart=null;Message(Measuring?"Chọn hai điểm 3D để đo":"Đã tắt công cụ đo");}
     public void Message(string text){LastStatus=text;Status?.Invoke(text);}
-    void OnDestroy(){ViewModes.Reset();interiors.Reset();infrastructureStore?.Dispose();bridgeStore?.Dispose();Unified?.Dispose();Unified=null;Aim2Candidate?.Dispose();Aim2Candidate=null;Store?.Dispose();Store=null;}
+    void OnDestroy(){ViewModes.Reset();interiors.Reset();infrastructureStore?.Dispose();bridgeStore?.Dispose();Unified?.Dispose();Unified=null;pendingAim2Candidate?.Dispose();Aim2Candidate?.Dispose();Aim2Candidate=null;Store?.Dispose();Store=null;}
 }
