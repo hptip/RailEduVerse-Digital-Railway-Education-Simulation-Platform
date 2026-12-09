@@ -42,7 +42,6 @@ public partial class RailPracticeManager
         // Cầm – lắp cấu kiện bằng NẮM (grip) như cầm thật; bấm cần phải để xoay cấu kiện 90°
         if (_proc != null && _proc.Cur != null && (_proc.Cur.kind == StepKind.Place || _proc.Cur.kind == StepKind.Remove) && !ProcUiModal)
         {
-            if (stickDown) { ProcPointer(false, false, false, Vector2.zero, true, false); return; }
             if (gripDown) { ProcPointer(true, true, false, Vector2.zero, false, false, new Ray(origin.position, origin.forward)); return; }
         }
         if (!trig && !up) return;

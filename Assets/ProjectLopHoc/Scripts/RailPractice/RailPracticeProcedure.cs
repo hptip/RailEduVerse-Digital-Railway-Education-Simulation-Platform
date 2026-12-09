@@ -65,7 +65,7 @@ public partial class RailPracticeManager
         {
             case Defect.MissingClip:
                 s.Add(new ProcStep(StepKind.Hold, "Làm sạch bản đệm góc và lỗ vít bằng chổi sắt", 1.5f));
-                s.Add(new ProcStep(StepKind.Place, "Cầm kẹp SKL mới, xoay đúng hướng, đặt lên bản đệm góc"));
+                s.Add(new ProcStep(StepKind.Place, "Cầm kẹp SKL mới, đặt lên bản đệm góc"));
                 s.Add(new ProcStep(StepKind.Hold, "Siết vít đường bằng cờ lê lực đến mô-men quy định", 3f) { torque = true });
                 break;
             case Defect.LooseClip:
@@ -76,7 +76,7 @@ public partial class RailPracticeManager
             case Defect.MissingBolt:
                 s.Add(new ProcStep(StepKind.Click, "Kiểm tra chốt nhựa trong lỗ vít (bấm vào lỗ vít)"));
                 s.Add(new ProcStep(StepKind.Hold, "Làm sạch lỗ vít bằng chổi sắt", 1.5f));
-                s.Add(new ProcStep(StepKind.Place, "Cầm bu lông mới, xoay đúng hướng, lắp vào lỗ vít"));
+                s.Add(new ProcStep(StepKind.Place, "Cầm bu lông mới, lắp vào lỗ vít"));
                 s.Add(new ProcStep(StepKind.Hold, "Siết bu lông bằng cờ lê lực đến mô-men quy định", 3f) { torque = true });
                 break;
             case Defect.LooseBolt:
@@ -240,7 +240,7 @@ public partial class RailPracticeManager
         foreach (var rr in _proc.ghost.GetComponentsInChildren<Renderer>()) rr.sharedMaterial = gm;
         _proc.held = model;
         _proc.heldBaseRot = gRot;
-        _proc.rotOffset = 1 + UnityEngine.Random.Range(0, 3);
+        _proc.rotOffset = 0; // cấu kiện cầm lên đã đúng hướng (bỏ công đoạn xoay 90°)
     }
 
     void Piece2(Transform parent, Vector3 local, Vector3 size, Material mat)
@@ -314,7 +314,7 @@ public partial class RailPracticeManager
     {
         if (_proc == null || _proc.Cur == null) return false;
         var st = _proc.Cur;
-        if (rotate && st.kind == StepKind.Place && _proc.held != null) { _proc.rotOffset = (_proc.rotOffset + 1) % 4; RefreshProc(); return true; }
+        if (rotate) return false; // đã bỏ công đoạn xoay cấu kiện 90°
         if (confirm)
         {
             if (st.kind == StepKind.PhotoBefore || st.kind == StepKind.PhotoAfter) { ProcPhoto(); return true; }
@@ -474,7 +474,6 @@ public partial class RailPracticeManager
                 case StepKind.Click: sb.Append("<color=#FFD77A>Bấm vào vòng vàng tại vị trí xử lý.</color>"); break;
                 case StepKind.Place:
                     sb.Append("<color=#FFD77A>Nhắm vào bóng xanh (vị trí lắp) và bấm để đặt.</color>\n");
-                    sb.Append(_proc.rotOffset == 0 ? "Hướng lắp: <color=#3DDC97>đúng</color>" : $"Hướng lắp: <color=#FF9C8A>lệch {_proc.rotOffset * 90}°</color> – bấm <b>R</b> (VR: bấm cần phải) để xoay");
                     if (UttVrRig.Active) sb.Append("\n<size=14>VR: đưa tay tới bóng xanh, bóp <b>nắm (grip)</b> hoặc cò để lắp.</size>");
                     break;
                 case StepKind.Remove: sb.Append(_proc.progress < 0.5f ? "<color=#FFD77A>Bấm vào vật cản (vòng vàng) để nhấc lên.</color>" : "<color=#FFD77A>Mang tới vòng xanh ngoài đường, bấm để đặt.</color>"); break;
@@ -485,7 +484,7 @@ public partial class RailPracticeManager
         _procText.text = sb.ToString();
         bool action = st != null && (st.kind == StepKind.PhotoBefore || st.kind == StepKind.PhotoAfter || st.kind == StepKind.Prepare);
         _procActionBtn.SetActive(action);
-        _procRotBtn.SetActive(st != null && st.kind == StepKind.Place);
+        _procRotBtn.SetActive(false); // không còn công đoạn xoay cấu kiện
         if (action) _procActionLabel.text = st.kind == StepKind.Prepare ? "<b>Enter</b>   Mở xe dụng cụ" : "<b>Enter</b>   Chụp ảnh";
     }
 

@@ -249,8 +249,8 @@ public partial class RailPracticeManager
         _inspectPanel = p.gameObject; _inspectPanel.SetActive(false);
 
         // --- Bảng xác nhận: mức độ + đề xuất xử lý
-        var c = Box(root, "XacNhan", new Vector2(0.5f, 0.5f), new Vector2(250f, -10f), new Vector2(1260f, 540f), true);
-        _confirmTitle = PanelText(c, 20, 30f, 450f, 30f, 18f);
+        var c = Box(root, "XacNhan", new Vector2(0.5f, 0.5f), new Vector2(250f, -10f), new Vector2(1260f, 384f), true);
+        _confirmTitle = PanelText(c, 20, 30f, 294f, 30f, 18f);
         var sl = Label(c, 17, TextAlignmentOptions.TopLeft);
         sl.rectTransform.anchorMin = sl.rectTransform.anchorMax = sl.rectTransform.pivot = new Vector2(0f, 1f);
         sl.rectTransform.anchoredPosition = new Vector2(30f, -92f); sl.rectTransform.sizeDelta = new Vector2(800f, 26f);
@@ -260,23 +260,14 @@ public partial class RailPracticeManager
             int k = i;
             _sevBtns.Add(MakeButton(c, "", new Vector2(30f + i * 405f, -122f), new Vector2(395f, 54f), () => { _pendingSev = k; RefreshConfirm(); }));
         }
-        var pl = Label(c, 17, TextAlignmentOptions.TopLeft);
-        pl.rectTransform.anchorMin = pl.rectTransform.anchorMax = pl.rectTransform.pivot = new Vector2(0f, 1f);
-        pl.rectTransform.anchoredPosition = new Vector2(30f, -190f); pl.rectTransform.sizeDelta = new Vector2(800f, 26f);
-        pl.text = "<color=#B8B8D8><b>Đề xuất xử lý</b></color>";
-        for (int i = 0; i < RepairNames.Length; i++)
-        {
-            int k = i;
-            _propBtns.Add(MakeButton(c, "", new Vector2(30f + (i % 4) * 302f, -220f - (i / 4) * 62f), new Vector2(294f, 54f), () => { _pendingProp = k; RefreshConfirm(); }));
-            _propBtns[i].label.fontSize = 15;
-        }
-        var infoBox = Box(c, "CanCu", new Vector2(0f, 1f), new Vector2(30f, -352f), new Vector2(1200f, 96f), false);
+        // Khảo sát chỉ xác nhận loại + mức độ; biện pháp xử lý do bước bảo trì quyết định (không chọn đề xuất ở đây).
+        var infoBox = Box(c, "CanCu", new Vector2(0f, 1f), new Vector2(30f, -196f), new Vector2(1200f, 96f), false);
         infoBox.GetComponent<Image>().color = new Color(0f, 0f, 0f, 0.28f);
         _confirmInfo = PanelText(infoBox, 15, 14f, 6f, 14f, 6f);
-        var sb = MakeButton(c, "<b>Enter</b>   Lưu vào hồ sơ", new Vector2(30f, -462f), new Vector2(400f, 56f), SaveRecord, true);
+        var sb = MakeButton(c, "<b>Enter</b>   Lưu vào hồ sơ", new Vector2(30f, -306f), new Vector2(400f, 56f), SaveRecord, true);
         _saveBtn = sb.go.GetComponent<UnityEngine.UI.Button>();
-        MakeButton(c, "Quay lại", new Vector2(445f, -462f), new Vector2(240f, 56f), () => { _confirmPanel.SetActive(false); _pickPanel.SetActive(true); });
-        MakeButton(c, "<b>Esc</b>   Đóng", new Vector2(700f, -462f), new Vector2(200f, 56f), ClosePick);
+        MakeButton(c, "Quay lại", new Vector2(445f, -306f), new Vector2(240f, 56f), () => { _confirmPanel.SetActive(false); _pickPanel.SetActive(true); });
+        MakeButton(c, "<b>Esc</b>   Đóng", new Vector2(700f, -306f), new Vector2(200f, 56f), ClosePick);
         _confirmPanel = c.gameObject; _confirmPanel.SetActive(false);
 
         // --- Phiếu giao nhiệm vụ
@@ -328,7 +319,7 @@ public partial class RailPracticeManager
         sb.Append("1. Đi tuần dọc cả hai đường, quan sát từng cụm liên kết.\n");
         sb.Append("2. Thấy dấu hiệu bất thường: bấm vào chi tiết → <b>đánh dấu nghi vấn</b> hoặc kiểm tra ngay.\n");
         sb.Append("3. <b>Kiểm tra bằng dụng cụ phù hợp</b> (cờ lê lực, thước lá, thước kẹp, máy siêu âm…). Chỉ xác nhận hư hỏng khi đã có kết quả kiểm tra.\n");
-        sb.Append("4. Xác nhận: <b>loại hư hỏng, mức độ, đề xuất xử lý</b>.\n");
+        sb.Append("4. Xác nhận: <b>loại hư hỏng và mức độ</b>.\n");
         sb.Append("5. <b>Chụp ảnh</b>: ảnh chi tiết trong bảng kiểm tra, ảnh tổng thể bằng phím <b>P</b> (VR: menu).\n");
         sb.Append("6. Mở bảng nhiệm vụ <b>N</b> → <b>Hồ sơ khảo sát</b>: xem lại, sửa, rồi <b>lưu và nộp</b>.\n\n");
         sb.Append("<color=#FFD77A>An toàn: luôn ở trong rào chắn, không đứng trên ray khi có tàu.</color>");
@@ -421,9 +412,9 @@ public partial class RailPracticeManager
                 return;
             }
         }
-        _pendingType = type; _pendingSev = -1; _pendingProp = -1;
+        _pendingType = type; _pendingSev = -1; _pendingProp = (int)type; // biện pháp chuẩn theo loại lỗi (không hỏi ở khảo sát)
         _pickPanel.SetActive(false);
-        _confirmTitle.text = $"<size=26><b>Xác nhận hư hỏng · Bước 2/2: mức độ và đề xuất</b></size>\n<color=#B8B8D8><size=17>{DefectNames[(int)type]} · {PartLabel(_pickPart)}</size></color>";
+        _confirmTitle.text = $"<size=26><b>Xác nhận hư hỏng · Bước 2/2: mức độ hư hỏng</b></size>\n<color=#B8B8D8><size=17>{DefectNames[(int)type]} · {PartLabel(_pickPart)}</size></color>";
         _confirmPanel.transform.SetAsLastSibling();
         _confirmPanel.SetActive(true);
         RefreshConfirm();
@@ -443,12 +434,12 @@ public partial class RailPracticeManager
         sb.Append(_detailPhoto.ContainsKey(k) ? "<color=#3DDC97>Có ảnh chi tiết</color>" : "<color=#FFD77A>Chưa có ảnh chi tiết (Quay lại → chụp)</color>");
         if (_measureLog.TryGetValue(k, out var log) && log.Count > 0) sb.Append("\n<size=14>").Append(log[log.Count - 1]).Append("</size>");
         _confirmInfo.text = sb.ToString();
-        _saveBtn.interactable = _pendingSev >= 0 && _pendingProp >= 0;
+        _saveBtn.interactable = _pendingSev >= 0;
     }
 
     void SaveRecord()
     {
-        if (_pendingSev < 0 || _pendingProp < 0) { Toast("Chọn mức độ và đề xuất xử lý trước khi lưu."); return; }
+        if (_pendingSev < 0) { Toast("Chọn mức độ hư hỏng trước khi lưu."); return; }
         if (_mode == Mode.Tutorial)
         {
             var cur = CurrentStep();
@@ -456,7 +447,6 @@ public partial class RailPracticeManager
             {
                 int want = TrueSev(cur);
                 if (_pendingSev != want) { Toast($"Mức độ chưa phù hợp. Gợi ý: <b>{SevShort[want]}</b> – xem mức nguy hiểm trong bảng bên trái."); return; }
-                if (_pendingProp != (int)cur.type) { Toast($"Đề xuất chưa đúng. Với lỗi này cần: <b>{RepairNames[(int)cur.type]}</b>."); return; }
             }
         }
         string k = Key(_pickPart);
@@ -512,7 +502,7 @@ public partial class RailPracticeManager
             sb.Append($"{sel}<b>{i + 1}. {DefectNames[(int)m.type]}</b> · {SevShort[Mathf.Clamp(m.sev, 0, 2)]}  ");
             sb.Append(m.evidence ? "<color=#3DDC97>[có đo]</color> " : "<color=#FFD77A>[chưa đo]</color> ");
             sb.Append(m.photo != null ? "<color=#3DDC97>[có ảnh]</color>\n" : "<color=#FFD77A>[chưa ảnh]</color>\n");
-            sb.Append($"<size=14><color=#B8B8D8>     {PartLabel(m.part)}\n     Đề xuất: {(m.proposal >= 0 ? RepairNames[m.proposal] : "—")}</color></size>\n");
+            sb.Append($"<size=14><color=#B8B8D8>     {PartLabel(m.part)}</color></size>\n");
         }
         if (_suspects.Count > 0) sb.Append($"\n<color=#FFD77A>Còn {_suspects.Count} cờ vàng nghi vấn chưa kết luận – kiểm tra lại hoặc bỏ đánh dấu.</color>\n");
         if (CoveragePct() < 80 && _mode == Mode.Random) sb.Append("<color=#FFD77A>Chưa tuần hết phạm vi (< 80%).</color>\n");
@@ -673,7 +663,7 @@ public partial class RailPracticeManager
     string SurveyTutorialHint(DefectRec cur)
     {
         int i = (int)cur.type;
-        return $"<b>Kiểm tra bằng:</b> {CheckToolNames[EvidenceTool[i]]}\n<b>Mức độ:</b> {SevShort[TrueSev(cur)]} · <b>Đề xuất:</b> {RepairNames[i]}\n\n" +
+        return $"<b>Kiểm tra bằng:</b> {CheckToolNames[EvidenceTool[i]]}\n<b>Mức độ:</b> {SevShort[TrueSev(cur)]}\n\n" +
                "<color=#FFD77A>Tới mũi tên vàng → bấm vào chi tiết → đo bằng dụng cụ → chụp ảnh chi tiết → Xác nhận hư hỏng.</color>";
     }
 }

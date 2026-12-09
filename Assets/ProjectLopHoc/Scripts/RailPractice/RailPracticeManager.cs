@@ -429,21 +429,28 @@ public sealed partial class RailPracticeManager : MonoBehaviour
             switch (type)
             {
                 case Defect.RailCrack:
-                    if (v == 0)
+                    // Vết nứt mảnh dán sát bề mặt ray (RailPracticeCrackFx.cs) – không dùng khối hộp lồi ra ngoài
                     {
-                        rec.spawned.Add(Piece("Vết nứt (mặt ray)", top + Vector3.up * 0.0015f, rot, new Vector3(0.078f, 0.004f, 0.008f), crackMaterial));
-                        rec.spawned.Add(Piece("Vết nứt (má ray)", top + sideV * 0.035f - Vector3.up * 0.022f, rot, new Vector3(0.005f, 0.06f, 0.008f), crackMaterial));
-                    }
-                    else if (v == 1)
-                    {
-                        rec.spawned.Add(Piece("Vết nứt dọc thân ray", top + sideV * 0.0085f - Vector3.up * 0.075f, rot, new Vector3(0.004f, 0.008f, 0.24f), crackMaterial));
-                        rec.spawned.Add(Piece("Vết nứt dọc thân ray (nhánh)", top + sideV * 0.0085f - Vector3.up * 0.068f + rot * Vector3.forward * 0.09f,
-                            rot * Quaternion.Euler(28f, 0f, 0f), new Vector3(0.004f, 0.007f, 0.07f), crackMaterial));
-                    }
-                    else
-                    {
-                        rec.spawned.Add(Piece("Vết nứt chéo (mặt ray)", top + Vector3.up * 0.0015f, rot * Quaternion.Euler(0f, 35f, 0f), new Vector3(0.09f, 0.004f, 0.008f), crackMaterial));
-                        rec.spawned.Add(Piece("Vệt gỉ chảy", top + sideV * 0.036f - Vector3.up * 0.03f, rot, new Vector3(0.004f, 0.07f, 0.03f), spallMaterial));
+                        Vector3 fwd = rot * Vector3.forward, acr = rot * Vector3.right;
+                        if (v == 0)
+                        {
+                            // nứt ngang mặt lăn, chạy tiếp xuống má ray
+                            CrackWithBranches(rec.spawned, "Vết nứt ngang (mặt ray)", top, acr, Vector3.down, 0.07f, 0.0023f, crackMaterial, 1);
+                            var s2 = CrackLine("Vết nứt (má ray)", top + sideV * 0.06f - Vector3.up * 0.018f, Vector3.up, -sideV, 0.032f, 0.002f, crackMaterial);
+                            if (s2 != null) rec.spawned.Add(s2);
+                        }
+                        else if (v == 1)
+                        {
+                            // nứt dọc thân ray (bụng ray), có nhánh
+                            CrackWithBranches(rec.spawned, "Vết nứt dọc thân ray", top - Vector3.up * 0.075f + sideV * 0.06f, fwd, -sideV, 0.24f, 0.0025f, crackMaterial, 2);
+                        }
+                        else
+                        {
+                            // nứt chéo mặt lăn + vệt gỉ chảy mờ trên má ray
+                            CrackWithBranches(rec.spawned, "Vết nứt chéo (mặt ray)", top, Quaternion.AngleAxis(35f, Vector3.up) * acr, Vector3.down, 0.085f, 0.0023f, crackMaterial, 1);
+                            var rust = CrackLine("Vệt gỉ chảy", top + sideV * 0.06f - Vector3.up * 0.028f, Vector3.up, -sideV, 0.04f, 0.012f, spallMaterial, 0.0015f);
+                            if (rust != null) rec.spawned.Add(rust);
+                        }
                     }
                     break;
                 case Defect.RailSpalling:

@@ -41,46 +41,76 @@ public sealed class UttActionPanel : MonoBehaviour
     // ---------------------------------------------------------------- nội dung theo scene
     static List<Act> Actions()
     {
+        // Đủ các chức năng của bảng phím bản Web, theo tình huống (có ghế lái, đang lái, có bảng bài giảng, đang trình chiếu…)
         var a = new List<Act>();
         string s = SceneManager.GetActiveScene().name;
         if (s == "Login") return a;
-        bool practice = RailPracticeManager.Instance != null;
-        if (practice)
+        bool vr = UttVrRig.Active;
+        bool driving = false;
+        foreach (var fp in UnityEngine.Object.FindObjectsByType<FirstPersonController>(FindObjectsSortMode.None))
+            if (fp != null && fp.isActiveAndEnabled && fp.isDriving) { driving = true; break; }
+        bool hasSeat = UnityEngine.Object.FindFirstObjectByType<TrainSeatInteractable>() != null;
+        bool hasBoard = UnityEngine.Object.FindFirstObjectByType<ProjectLopHoc.UI.DashboardManager>() != null || s == "Classroom";
+
+        // --- Thực hành bảo trì
+        var rp = RailPracticeManager.Instance;
+        if (rp != null)
         {
-            a.Add(new Act("N", "Bảng nhiệm vụ: chọn bài, hồ sơ, nộp", () => UttKeyPulse.Press(Key.N)));
+            a.Add(new Act("N", "Bảng nhiệm vụ: chọn bài, nộp, dịch chuyển", () => UttKeyPulse.Press(Key.N)));
+            a.Add(new Act("", "Hướng dẫn bài đang làm", rp.PanelGuide));
+            a.Add(new Act("", "Sổ tay tra cứu các loại hư hỏng", rp.PanelBook));
             a.Add(new Act("P", "Chụp ảnh tổng thể", () => UttKeyPulse.Press(Key.P)));
-            a.Add(new Act("R", "Xoay cấu kiện đang cầm 90°", () => UttKeyPulse.Press(Key.R)));
-            a.Add(new Act("", "Hồ sơ khảo sát", () => RailPracticeManager.Instance?.OpenDossier()));
+            a.Add(new Act("", "Hồ sơ khảo sát", rp.OpenDossier));
+            if (rp.PanelHasNpc) a.Add(new Act("", "Hỏi đốc công", rp.PanelNpc));
         }
-        switch (s)
+
+        // --- Tàu: ghế lái, lái tàu, nhìn từ ngoài
+        if (driving)
         {
-            case "Classroom":
-                a.Add(new Act("L", "Bảng lớp học: bài giảng, quiz", UttClassPanel.Toggle));
-                a.Add(new Act("G", "Giơ tay / hạ tay", () => UttKeyPulse.Press(Key.G)));
-                a.Add(new Act("Z", "Phóng to bảng chiếu", () => UttKeyPulse.Press(Key.Z)));
-                if (UttSession.IsLecturer)
-                {
-                    a.Add(new Act("P", "Bắt đầu / dừng trình chiếu", () => UttKeyPulse.Press(Key.P)));
-                    a.Add(new Act("PgDn", "Slide sau", () => UttKeyPulse.Press(Key.PageDown)));
-                    a.Add(new Act("PgUp", "Slide trước", () => UttKeyPulse.Press(Key.PageUp)));
-                }
-                break;
-            case "YenTuHaLongXanh":
-            case "Showroom":
-            case "YenTuHaLongXanh_SaBan":
-                a.Add(new Act("F", "Ngồi / rời ghế lái (khi đứng gần)", () => UttKeyPulse.Press(Key.F)));
-                a.Add(new Act("Space", "Dừng tàu", () => UttKeyPulse.Press(Key.Space)));
-                a.Add(new Act("B", "Xem tàu từ bên ngoài / vào lại", () => UttKeyPulse.Press(Key.B)));
-                a.Add(new Act("Home", "Về góc nhìn tàu ban đầu", () => UttKeyPulse.Press(Key.Home)));
-                break;
-            case "QuanLyVongDoiTaiSan":
-                a.Add(new Act("F2", "Bảng tài sản BIM", () => UttKeyPulse.Press(Key.F2)));
-                a.Add(new Act("F", "Phóng tới cấu kiện đang chọn", () => UttKeyPulse.Press(Key.F)));
-                break;
+            a.Add(new Act("Space", "Dừng tàu", () => UttKeyPulse.Press(Key.Space)));
+            a.Add(new Act("F", "Rời ghế lái", () => UttKeyPulse.Press(Key.F)));
         }
-        a.Add(new Act("M", "Bản đồ", () => UttKeyPulse.Press(Key.M)));
+        else if (hasSeat) a.Add(new Act("F", "Ngồi ghế lái (khi đứng gần)", () => UttKeyPulse.Press(Key.F)));
+        if (s == "YenTuHaLongXanh" || s == "Showroom" || s == "YenTuHaLongXanh_SaBan")
+        {
+            if (!driving) a.Add(new Act("Space", "Dừng tàu", () => UttKeyPulse.Press(Key.Space)));
+            a.Add(new Act("B", "Xem tàu từ bên ngoài / vào lại", () => UttKeyPulse.Press(Key.B)));
+            a.Add(new Act("Home", "Về góc nhìn tàu ban đầu", () => UttKeyPulse.Press(Key.Home)));
+        }
+
+        // --- Lớp học / bài giảng
+        if (hasBoard)
+        {
+            a.Add(new Act("L", "Bảng lớp học: bài giảng, quiz", UttClassPanel.Toggle));
+            a.Add(new Act("Z", "Phóng to bảng chiếu", () => UttKeyPulse.Press(Key.Z)));
+            if (UttSession.IsLecturer)
+            {
+                a.Add(new Act("P", "Bắt đầu / dừng trình chiếu", () => UttKeyPulse.Press(Key.P)));
+                a.Add(new Act("PgDn", "Slide sau", () => UttKeyPulse.Press(Key.PageDown)));
+                a.Add(new Act("PgUp", "Slide trước", () => UttKeyPulse.Press(Key.PageUp)));
+                a.Add(new Act("B", "Ẩn / hiện thanh trình chiếu", () => UttKeyPulse.Press(Key.B)));
+            }
+            else a.Add(new Act("G", "Giơ tay / hạ tay", () => UttKeyPulse.Press(Key.G)));
+        }
+
+        // --- Quản lý vòng đời tài sản
+        if (s == "QuanLyVongDoiTaiSan")
+        {
+            a.Add(new Act("F2", "Ẩn / hiện bảng tài sản BIM", () => UttKeyPulse.Press(Key.F2)));
+            a.Add(new Act("F", "Phóng tới cấu kiện đang chọn", () => UttKeyPulse.Press(Key.F)));
+            a.Add(new Act("Esc", "Bỏ chọn cấu kiện", () =>
+            {
+                var c = UnityEngine.Object.FindFirstObjectByType<RailwayBimController>();
+                if (c != null) c.ClearSelection();
+            }));
+        }
+
+        // --- Chung
+        a.Add(new Act("M", "Bản đồ khu vực", () => UttKeyPulse.Press(Key.M)));
+        a.Add(new Act("+", "Phóng to bản đồ nhỏ", () => UttKeyPulse.Press(Key.Equals)));
+        a.Add(new Act("−", "Thu nhỏ bản đồ nhỏ", () => UttKeyPulse.Press(Key.Minus)));
         a.Add(new Act("T", "Chat", () => UttKeyPulse.Press(Key.T)));
-        if (!UttVrRig.Active) // VR: chuyển khu vực, cá nhân, cài đặt nằm ở menu tổng (nút Y)
+        if (!vr) // VR: chuyển khu vực, cá nhân, cài đặt nằm ở menu tổng (nút Y)
         {
             a.Add(new Act("F1", "Chuyển khu vực", UttProfilePanel.ToggleAreas));
             a.Add(new Act("E", "Menu tổng: cá nhân, khu vực, cài đặt", () => UttKeyPulse.Press(Key.E)));
