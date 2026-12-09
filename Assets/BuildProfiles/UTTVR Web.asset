@@ -68,6 +68,8 @@ MonoBehaviour:
     m_path: Assets/ProjectLopHoc/Generated/RuntimeZones/Zone_025.unity
   - m_enabled: 1
     m_path: Assets/ProjectLopHoc/Generated/RuntimeZones/Zone_026.unity
+  - m_enabled: 1
+    m_path: Assets/ProjectLopHoc/Scenes/ThucHanhBaoTri.unity
   m_HasScriptingDefines: 0
   m_ScriptingDefines: []
   m_PlayerSettingsYaml:

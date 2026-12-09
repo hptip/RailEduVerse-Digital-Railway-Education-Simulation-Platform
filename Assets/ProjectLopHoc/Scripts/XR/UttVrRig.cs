@@ -253,6 +253,12 @@ public sealed class UttVrRig : MonoBehaviour
         if (FindFirstObjectByType<XROrigin>() == null) return;
         foreach (var c in FindObjectsByType<Canvas>(FindObjectsSortMode.None))
         {
+            // The credit anchors itself at the edge of the view, independently of floating menus.
+            if (c.TryGetComponent<UttCreditWatermark>(out _))
+            {
+                if (c.renderMode == RenderMode.WorldSpace && !_converted.Contains(c)) _converted.Add(c);
+                continue;
+            }
             // menu chuyển khu vực (nút Y) vốn là bảng nổi: cũng cho nằm trên cùng
             if (c.name == "Scene Selector Canvas" && !_converted.Contains(c)) { _converted.Add(c); continue; }
             // bảng nổi có sẵn trong scene (XRWorldSpaceCanvas / XRRigFollowPanel – vd. Yên Tử, Showroom): cũng cho nằm trên cùng, không bị tàu che

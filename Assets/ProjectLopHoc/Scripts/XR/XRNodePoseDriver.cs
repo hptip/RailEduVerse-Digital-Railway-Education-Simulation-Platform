@@ -12,11 +12,6 @@ public sealed class XRNodePoseDriver : MonoBehaviour
 {
     [SerializeField] private XRNode node = XRNode.Head;
     [SerializeField] private bool usePointerPose;
-    internal bool UsePointerPose
-    {
-        get => usePointerPose;
-        set => usePointerPose = value;
-    }
     [SerializeField] public bool trackPosition = true;
     private UnityEngine.XR.InputDevice _device;
 
@@ -28,6 +23,12 @@ public sealed class XRNodePoseDriver : MonoBehaviour
     {
         string handUsage = node == XRNode.LeftHand ? "LeftHand" :
                            node == XRNode.RightHand ? "RightHand" : string.Empty;
+
+#if ENABLE_INPUT_SYSTEM
+        // OpenXR's controller aim space points along the ray. The native device pose describes the grip.
+        if (usePointerPose && handUsage.Length > 0 &&
+            TryApplyInputSystemPose(handUsage, simulatedOnly: false, aimOnly: true)) return;
+#endif
 
          // Ưu tiên tư thế từ XR runtime (UnityEngine.XR.InputDevices): luôn cập nhật kể cả khi cửa sổ Unity không được chọn.
         // Input System có thể ngừng cập nhật thiết bị XR khi mất focus (đeo kính qua Link) → tia đứng yên dù cò vẫn bấm được.
@@ -100,7 +101,7 @@ public sealed class XRNodePoseDriver : MonoBehaviour
     }
 
 #if ENABLE_INPUT_SYSTEM
-    private bool TryApplyInputSystemPose(string handUsage, bool simulatedOnly)
+    private bool TryApplyInputSystemPose(string handUsage, bool simulatedOnly, bool aimOnly = false)
     {
         // First pass intentionally excludes XR Device Simulator when asking for
         // a physical controller, and vice versa on the second pass.
@@ -125,20 +126,29 @@ public sealed class XRNodePoseDriver : MonoBehaviour
                 }
                 if (!matchesHand) continue;
 
+                if (aimOnly)
+                {
+                    var aimState = (InputTrackingState)(controller.TryGetChildControl<IntegerControl>("pointer/trackingState")?.ReadValue() ?? 0);
+                    var aimRotation = controller.TryGetChildControl<QuaternionControl>("pointerRotation");
+                    var aimPosition = controller.TryGetChildControl<Vector3Control>("pointerPosition");
+                    if ((aimState & InputTrackingState.Rotation) == 0 || aimRotation == null ||
+                        (trackPosition && ((aimState & InputTrackingState.Position) == 0 || aimPosition == null)))
+                        continue;
+                    Quaternion aim = aimRotation.ReadValue();
+                    if (Quaternion.Dot(aim, aim) < .5f) continue;
+                    transform.localRotation = aim;
+                    if (trackPosition) transform.localPosition = aimPosition.ReadValue();
+                    return true;
+                }
+
                 var trackingControl = controller.TryGetChildControl<IntegerControl>("trackingState");
                 var trackedControl = controller.TryGetChildControl<ButtonControl>("isTracked");
                 int tracking = trackingControl != null ? trackingControl.ReadValue() : 0;
                 bool tracked = (tracking & (int)(InputTrackingState.Position | InputTrackingState.Rotation)) != 0 ||
                                (trackedControl != null && trackedControl.isPressed);
 
-                string positionName = usePointerPose ? "pointerPosition" : "devicePosition";
-                string rotationName = usePointerPose ? "pointerRotation" : "deviceRotation";
-                var positionControl = controller.TryGetChildControl<Vector3Control>(positionName);
-                var rotationControl = controller.TryGetChildControl<QuaternionControl>(rotationName);
-                if (positionControl == null && usePointerPose)
-                    positionControl = controller.TryGetChildControl<Vector3Control>("devicePosition");
-                if (rotationControl == null && usePointerPose)
-                    rotationControl = controller.TryGetChildControl<QuaternionControl>("deviceRotation");
+                var positionControl = controller.TryGetChildControl<Vector3Control>("devicePosition");
+                var rotationControl = controller.TryGetChildControl<QuaternionControl>("deviceRotation");
 
                 Vector3 position = positionControl != null ? positionControl.ReadValue() : Vector3.zero;
                 Quaternion rotation = rotationControl != null ? rotationControl.ReadValue() : Quaternion.identity;

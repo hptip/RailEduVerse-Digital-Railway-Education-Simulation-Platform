@@ -135,8 +135,6 @@ public sealed class RailwayBimVrPresentation:MonoBehaviour
     sealed class HandPointer
     {
         public XRRayInteractor Ray;
-        public XRNodePoseDriver AimDriver;
-        public bool OriginalUsePointerPose;
         public LineRenderer Beam;
         public LineRenderer Reticle;
     }
@@ -149,15 +147,8 @@ public sealed class RailwayBimVrPresentation:MonoBehaviour
         var aim = ray.rayOriginTransform != null ? ray.rayOriginTransform.GetComponent<XRNodePoseDriver>() : null;
         if (aim == null) return;
 
-        var pointer = new HandPointer
-        {
-            Ray = ray,
-            AimDriver = aim,
-            OriginalUsePointerPose = aim.UsePointerPose
-        };
+        var pointer = new HandPointer { Ray = ray };
         handPointers.Add(pointer);
-        // Keep the tracked child as the ray origin. The controller root's pose driver is disabled.
-        aim.UsePointerPose = false;
 
         if (pointerMaterial == null)
         {
@@ -285,7 +276,6 @@ public sealed class RailwayBimVrPresentation:MonoBehaviour
     {
         foreach (var pointer in handPointers)
         {
-            if (pointer.AimDriver != null) pointer.AimDriver.UsePointerPose = pointer.OriginalUsePointerPose;
             if (pointer.Beam != null) Destroy(pointer.Beam.gameObject);
             if (pointer.Reticle != null) Destroy(pointer.Reticle.gameObject);
         }
