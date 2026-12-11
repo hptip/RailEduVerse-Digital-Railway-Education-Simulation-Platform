@@ -8,8 +8,9 @@ using UnityEngine;
 /// Điều phối Push-to-Talk: IVoiceTrigger → VoiceInputController → GroqSpeechToText.
 ///
 /// QUY TẮC:
-///  - Chỉ đưa transcript vào ô nhập. KHÔNG bao giờ gọi AIChatbotIntegration / XkiroBrain.
-///    Người dùng phải tự nhấn Gửi (AIChatbotUIController.Send).
+///  - Đưa transcript vào ô nhập. KHÔNG gọi thẳng AIChatbotIntegration / XkiroBrain.
+///    autoSendTranscript = true (mặc định): tự gọi AIChatbotUIController.Send() sau khi nhận diện xong;
+///    tắt thì người dùng tự nhấn Gửi.
 ///  - Mỗi lần nhấn mic là một PHIÊN riêng (sessionId + CancellationTokenSource).
 ///    Phiên cũ bị hủy sẽ không bao giờ được cập nhật UI/transcript nữa.
 ///  - Không chứa code hiển thị; giao diện nằm ở VoiceInputView (lắng nghe StateChanged).
@@ -27,6 +28,8 @@ public sealed class VoiceInputController : MonoBehaviour
 
     [Header("Hành vi")]
     [SerializeField, Min(0.1f)] private float minimumRecordingSeconds = 0.4f;
+    [Tooltip("Bật: nói xong tự gửi câu hỏi cho AI (nói → trả lời → tự đọc). Tắt: chỉ điền vào ô nhập, người dùng tự bấm Gửi.")]
+    [SerializeField] private bool autoSendTranscript = true;
     [Tooltip("Bật: nối transcript vào chữ đang có trong ô nhập. Tắt: thay thế.")]
     [SerializeField] private bool appendTranscript = true;
     [Tooltip("Thời gian tối đa đợi phiên cũ (đã hủy) dọn xong trước khi bắt đầu phiên mới.")]
@@ -279,6 +282,16 @@ public sealed class VoiceInputController : MonoBehaviour
             string combined = appendTranscript && !string.IsNullOrWhiteSpace(current)
                 ? current.TrimEnd() + " " + transcript
                 : transcript;
+            if (autoSendTranscript && uiController.inputField != null)
+            {
+                // Nói → gửi ngay. Không focus ô nhập để kính VR không bật bàn phím hệ thống.
+                uiController.inputField.text = combined;
+                EndSession(id, VoiceState.TranscriptReady, "Đã nhận diện, đang gửi câu hỏi…"); // mở khóa Send
+                if (!IsCurrent(id)) return;
+                uiController.Send(); // trên kính VR Send() không focus ô nhập → không bật bàn phím
+                return;
+            }
+
             uiController.SetInputText(combined); // focus + caret ở cuối, KHÔNG gửi
 
             EndSession(id, VoiceState.TranscriptReady, limitReached

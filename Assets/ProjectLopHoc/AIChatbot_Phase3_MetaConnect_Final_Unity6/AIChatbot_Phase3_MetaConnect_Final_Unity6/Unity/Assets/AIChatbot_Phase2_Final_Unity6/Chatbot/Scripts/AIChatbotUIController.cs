@@ -166,10 +166,13 @@ public class AIChatbotUIController : MonoBehaviour
 
     public void Toggle() { if (IsOpen) Close(); else Open(); }
 
+    /// <summary>Trên kính VR không tự focus ô nhập (focus = bật bàn phím hệ thống). Người dùng bấm vào ô nhập nếu muốn gõ.</summary>
+    static bool AutoFocusAllowed => !UnityEngine.XR.XRSettings.isDeviceActive;
+
     IEnumerator FocusNextFrame()
     {
         yield return null; // tránh ký tự 'C' lọt vào ô nhập
-        if (IsOpen && inputField != null) inputField.ActivateInputField();
+        if (IsOpen && inputField != null && AutoFocusAllowed) inputField.ActivateInputField();
     }
 
     // ---------- Gửi / nhận ----------
@@ -190,7 +193,7 @@ public class AIChatbotUIController : MonoBehaviour
         integration.Ask(text, OnReply, OnError);
         // Ask() đã giao request cho XkiroBrain (HTTP đang chạy). Nếu Ask báo lỗi ngay thì _busy đã false.
         if (_busy) SetStatusText("AI đang tạo câu trả lời…");
-        inputField.ActivateInputField();
+        if (AutoFocusAllowed) inputField.ActivateInputField();
         onMessageSent.Invoke();
     }
 
@@ -273,7 +276,7 @@ public class AIChatbotUIController : MonoBehaviour
     /// <summary>Focus ô nhập, caret ở cuối, không bôi đen. Không làm gì nếu chatbot đang đóng.</summary>
     public void FocusInput()
     {
-        if (!IsOpen || inputField == null) return;
+        if (!IsOpen || inputField == null || !AutoFocusAllowed) return;
         inputField.ActivateInputField();
         inputField.MoveTextEnd(false);
     }

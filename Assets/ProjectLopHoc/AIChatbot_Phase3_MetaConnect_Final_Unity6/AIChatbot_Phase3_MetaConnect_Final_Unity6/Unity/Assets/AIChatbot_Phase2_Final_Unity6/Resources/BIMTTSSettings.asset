@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 52300832bfae4bbf850b0d7fbc9250de, type: 3}
   m_Name: BIMTTSSettings
   m_EditorClassIdentifier: 
-  proxyUrlEditorWindows: https://bim-tts-proxy.bim4d-ai.workers.dev
-  appKey:
+  proxyUrlEditorWindows: https://utt-ai-proxy.alex-nguyn.workers.dev
+  appKey: utt-chatbot-9Fq2-Lm7x-Rt45-Wz8k
   modelVietnamese: tts-vi
   modelEnglish: tts-en
   vietnameseVoices:
@@ -29,13 +29,13 @@ MonoBehaviour:
   - "Anh Kh\xF4i"
   - "Minh Tri\u1EBFt"
   - "\u0110\u1EE9c Tr\xED"
-  defaultVietnameseVoice: "Tr\u00FAc Ly"
+  defaultVietnameseVoice: "Tr\xFAc Ly"
   englishVoices: []
   defaultEnglishVoice: 
   defaultLanguage: 1
   defaultAutoLanguage: 0
   defaultSpeed: 1
-  autoSpeakDefault: 0
+  autoSpeakDefault: 1
   minSpeed: 0.7
   maxSpeed: 1.5
   firstChunkChars: 220
