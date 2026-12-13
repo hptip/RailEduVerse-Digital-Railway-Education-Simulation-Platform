@@ -32,7 +32,7 @@ MonoBehaviour:
     m_path: Assets/ProjectLopHoc/Scenes/YenTuHaLongXanh.unity
   - m_enabled: 1
     m_path: Assets/ProjectLopHoc/Scenes/QuanLyVongDoiTaiSan.unity
-  - m_enabled: 1
+  - m_enabled: 0
     m_path: Assets/ChiTietSaBan/ChiTiet/ChiTietSaBan.unity
   - m_enabled: 1
     m_path: Assets/ProjectLopHoc/Generated/RuntimeZones/Zone_010.unity

@@ -1453,34 +1453,38 @@ public sealed partial class RailPracticeManager
         _npc.transform.rotation = Quaternion.LookRotation(TangentAt(3.4f), Vector3.up);
         _npcBody = new GameObject("Than").transform;
         _npcBody.SetParent(_npc.transform, false);
-        var pants = LitColor(new Color(0.16f, 0.20f, 0.33f));
-        var shirt = LitColor(new Color(0.22f, 0.32f, 0.52f));
-        var vest = LitColor(new Color(1.0f, 0.45f, 0.05f));
-        var stripe = LitColor(new Color(0.86f, 0.88f, 0.90f));
-        var skin = LitColor(new Color(0.86f, 0.66f, 0.50f));
-        var hat = LitColor(new Color(1.0f, 0.82f, 0.10f));
-        var shoe = LitColor(new Color(0.10f, 0.10f, 0.10f));
-        var b = _npcBody;
-        Part(b, PrimitiveType.Cube, new Vector3(-0.1f, 0.42f, 0f), new Vector3(0.14f, 0.8f, 0.16f), pants);
-        Part(b, PrimitiveType.Cube, new Vector3(0.1f, 0.42f, 0f), new Vector3(0.14f, 0.8f, 0.16f), pants);
-        Part(b, PrimitiveType.Cube, new Vector3(-0.1f, 0.04f, 0.04f), new Vector3(0.15f, 0.08f, 0.26f), shoe);
-        Part(b, PrimitiveType.Cube, new Vector3(0.1f, 0.04f, 0.04f), new Vector3(0.15f, 0.08f, 0.26f), shoe);
-        Part(b, PrimitiveType.Cube, new Vector3(0f, 1.12f, 0f), new Vector3(0.44f, 0.62f, 0.25f), vest);
-        Part(b, PrimitiveType.Cube, new Vector3(0f, 1.0f, 0f), new Vector3(0.45f, 0.045f, 0.26f), stripe);
-        Part(b, PrimitiveType.Cube, new Vector3(0f, 1.22f, 0f), new Vector3(0.45f, 0.045f, 0.26f), stripe);
-        Part(b, PrimitiveType.Cube, new Vector3(-0.29f, 1.12f, 0f), new Vector3(0.12f, 0.6f, 0.13f), shirt);
-        Part(b, PrimitiveType.Cube, new Vector3(0.29f, 1.12f, 0f), new Vector3(0.12f, 0.6f, 0.13f), shirt);
-        Part(b, PrimitiveType.Sphere, new Vector3(-0.29f, 0.78f, 0f), new Vector3(0.1f, 0.1f, 0.1f), skin);
-        Part(b, PrimitiveType.Sphere, new Vector3(0.29f, 0.78f, 0f), new Vector3(0.1f, 0.1f, 0.1f), skin);
-        Part(b, PrimitiveType.Cube, new Vector3(0f, 1.47f, 0f), new Vector3(0.1f, 0.08f, 0.1f), skin);
-        Part(b, PrimitiveType.Sphere, new Vector3(0f, 1.6f, 0f), new Vector3(0.24f, 0.26f, 0.24f), skin);
-        Part(b, PrimitiveType.Sphere, new Vector3(-0.05f, 1.62f, 0.11f), new Vector3(0.03f, 0.035f, 0.02f), shoe);
-        Part(b, PrimitiveType.Sphere, new Vector3(0.05f, 1.62f, 0.11f), new Vector3(0.03f, 0.035f, 0.02f), shoe);
-        Part(b, PrimitiveType.Cube, new Vector3(0f, 1.535f, 0.112f), new Vector3(0.06f, 0.008f, 0.01f), shoe);
-        Part(b, PrimitiveType.Sphere, new Vector3(0f, 1.7f, 0f), new Vector3(0.28f, 0.16f, 0.3f), hat);
-        Part(b, PrimitiveType.Cylinder, new Vector3(0f, 1.68f, 0.03f), new Vector3(0.33f, 0.008f, 0.36f), hat);
-        // tấm bìa kẹp hồ sơ trên tay
-        Part(b, PrimitiveType.Cube, new Vector3(0.3f, 0.95f, 0.12f), new Vector3(0.2f, 0.26f, 0.015f), stripe, Quaternion.Euler(-25f, 0f, 0f));
+        // Model ông thợ (Resources/Npc/OldWorker.glb); thiếu model thì dựng hình khối như cũ
+        if (!TryBuildNpcModel(_npcBody))
+        {
+            var pants = LitColor(new Color(0.16f, 0.20f, 0.33f));
+            var shirt = LitColor(new Color(0.22f, 0.32f, 0.52f));
+            var vest = LitColor(new Color(1.0f, 0.45f, 0.05f));
+            var stripe = LitColor(new Color(0.86f, 0.88f, 0.90f));
+            var skin = LitColor(new Color(0.86f, 0.66f, 0.50f));
+            var hat = LitColor(new Color(1.0f, 0.82f, 0.10f));
+            var shoe = LitColor(new Color(0.10f, 0.10f, 0.10f));
+            var b = _npcBody;
+            Part(b, PrimitiveType.Cube, new Vector3(-0.1f, 0.42f, 0f), new Vector3(0.14f, 0.8f, 0.16f), pants);
+            Part(b, PrimitiveType.Cube, new Vector3(0.1f, 0.42f, 0f), new Vector3(0.14f, 0.8f, 0.16f), pants);
+            Part(b, PrimitiveType.Cube, new Vector3(-0.1f, 0.04f, 0.04f), new Vector3(0.15f, 0.08f, 0.26f), shoe);
+            Part(b, PrimitiveType.Cube, new Vector3(0.1f, 0.04f, 0.04f), new Vector3(0.15f, 0.08f, 0.26f), shoe);
+            Part(b, PrimitiveType.Cube, new Vector3(0f, 1.12f, 0f), new Vector3(0.44f, 0.62f, 0.25f), vest);
+            Part(b, PrimitiveType.Cube, new Vector3(0f, 1.0f, 0f), new Vector3(0.45f, 0.045f, 0.26f), stripe);
+            Part(b, PrimitiveType.Cube, new Vector3(0f, 1.22f, 0f), new Vector3(0.45f, 0.045f, 0.26f), stripe);
+            Part(b, PrimitiveType.Cube, new Vector3(-0.29f, 1.12f, 0f), new Vector3(0.12f, 0.6f, 0.13f), shirt);
+            Part(b, PrimitiveType.Cube, new Vector3(0.29f, 1.12f, 0f), new Vector3(0.12f, 0.6f, 0.13f), shirt);
+            Part(b, PrimitiveType.Sphere, new Vector3(-0.29f, 0.78f, 0f), new Vector3(0.1f, 0.1f, 0.1f), skin);
+            Part(b, PrimitiveType.Sphere, new Vector3(0.29f, 0.78f, 0f), new Vector3(0.1f, 0.1f, 0.1f), skin);
+            Part(b, PrimitiveType.Cube, new Vector3(0f, 1.47f, 0f), new Vector3(0.1f, 0.08f, 0.1f), skin);
+            Part(b, PrimitiveType.Sphere, new Vector3(0f, 1.6f, 0f), new Vector3(0.24f, 0.26f, 0.24f), skin);
+            Part(b, PrimitiveType.Sphere, new Vector3(-0.05f, 1.62f, 0.11f), new Vector3(0.03f, 0.035f, 0.02f), shoe);
+            Part(b, PrimitiveType.Sphere, new Vector3(0.05f, 1.62f, 0.11f), new Vector3(0.03f, 0.035f, 0.02f), shoe);
+            Part(b, PrimitiveType.Cube, new Vector3(0f, 1.535f, 0.112f), new Vector3(0.06f, 0.008f, 0.01f), shoe);
+            Part(b, PrimitiveType.Sphere, new Vector3(0f, 1.7f, 0f), new Vector3(0.28f, 0.16f, 0.3f), hat);
+            Part(b, PrimitiveType.Cylinder, new Vector3(0f, 1.68f, 0.03f), new Vector3(0.33f, 0.008f, 0.36f), hat);
+            // tấm bìa kẹp hồ sơ trên tay
+            Part(b, PrimitiveType.Cube, new Vector3(0.3f, 0.95f, 0.12f), new Vector3(0.2f, 0.26f, 0.015f), stripe, Quaternion.Euler(-25f, 0f, 0f));
+        }
 
         var cap = _npc.AddComponent<CapsuleCollider>();
         cap.center = new Vector3(0f, 0.9f, 0f); cap.height = 1.8f; cap.radius = 0.35f;
@@ -1508,6 +1512,44 @@ public sealed partial class RailPracticeManager
         _npcBubble.textWrappingMode = TextWrappingModes.Normal;
         _npcBubbleRoot.gameObject.SetActive(false);
         _nameplate = nameGo.transform;
+    }
+
+    const string NpcModelPath = "Npc/OldWorker";
+    const float NpcModelHeight = 1.75f; // chiều cao đốc công (m)
+    const float NpcModelYaw = 0f;       // chỉnh nếu model quay lưng/nghiêng sai hướng
+
+    /// <summary>Nạp model đốc công từ Resources, co về đúng chiều cao, đặt chân chạm đất.</summary>
+    bool TryBuildNpcModel(Transform body)
+    {
+        var prefab = Resources.Load<GameObject>(NpcModelPath);
+        if (prefab == null) return false;
+        var model = Instantiate(prefab, body, false);
+        model.name = "OldWorker";
+        model.transform.localPosition = Vector3.zero;
+        model.transform.localRotation = Quaternion.Euler(0f, NpcModelYaw, 0f);
+        model.transform.localScale = Vector3.one;
+        // bấm chọn đã có CapsuleCollider trên _npc; model không có animation
+        foreach (var c in model.GetComponentsInChildren<Collider>(true)) Destroy(c);
+        foreach (var an in model.GetComponentsInChildren<Animator>(true)) an.enabled = false;
+        foreach (var an in model.GetComponentsInChildren<Animation>(true)) an.enabled = false;
+        var rs = model.GetComponentsInChildren<Renderer>(true);
+        if (rs.Length == 0) { Destroy(model); return false; }
+        foreach (var r in rs) if (r is SkinnedMeshRenderer smr) smr.updateWhenOffscreen = true;
+
+        Bounds bb = NpcBounds(rs);
+        if (bb.size.y < 1e-4f) { Destroy(model); return false; }
+        model.transform.localScale = Vector3.one * (NpcModelHeight / bb.size.y);
+        bb = NpcBounds(rs);
+        Vector3 feet = body.InverseTransformPoint(new Vector3(bb.center.x, bb.min.y, bb.center.z));
+        model.transform.localPosition -= feet;
+        return true;
+    }
+
+    static Bounds NpcBounds(Renderer[] rs)
+    {
+        Bounds bb = rs[0].bounds;
+        for (int i = 1; i < rs.Length; i++) bb.Encapsulate(rs[i].bounds);
+        return bb;
     }
 
     Transform _nameplate;
