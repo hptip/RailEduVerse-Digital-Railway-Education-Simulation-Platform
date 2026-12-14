@@ -1526,7 +1526,7 @@ public sealed partial class RailPracticeManager
         var model = Instantiate(prefab, body, false);
         model.name = "OldWorker";
         model.transform.localPosition = Vector3.zero;
-        model.transform.localRotation = Quaternion.Euler(0f, NpcModelYaw, 0f);
+        model.transform.localRotation = Quaternion.Euler(0f, NpcModelYaw, 0f) * model.transform.localRotation;
         model.transform.localScale = Vector3.one;
         // bấm chọn đã có CapsuleCollider trên _npc; model không có animation
         foreach (var c in model.GetComponentsInChildren<Collider>(true)) Destroy(c);
@@ -1534,7 +1534,36 @@ public sealed partial class RailPracticeManager
         foreach (var an in model.GetComponentsInChildren<Animation>(true)) an.enabled = false;
         var rs = model.GetComponentsInChildren<Renderer>(true);
         if (rs.Length == 0) { Destroy(model); return false; }
-        foreach (var r in rs) if (r is SkinnedMeshRenderer smr) smr.updateWhenOffscreen = true;
+        foreach (var r in rs)
+        {
+            if (!(r is SkinnedMeshRenderer skin)) continue;
+            // Old Worker (Sector347, CC BY 4.0) shares the hair bind space with the body.
+            // Convert only this revision of the body mesh, leaving the imported GLB intact.
+            if (skin.name == "Object_79" && skin.sharedMesh.vertexCount == 12888 && skin.bones.Length == 70)
+            {
+                var poses = skin.sharedMesh.bindposes;
+                if (poses.Length == 70 && Mathf.Approximately(poses[6].m00, -1.631867f))
+                {
+                    var bodyToHair = Matrix4x4.Scale(new Vector3(-1f / 1.631867f, -1f / 3.541609f, -1f / 1.631867f))
+                        * Matrix4x4.TRS(new Vector3(0, 0, 5.8f), Quaternion.identity, new Vector3(.803f, .733f, .801f));
+                    for (int i = 0; i < poses.Length; i++) poses[i] *= bodyToHair;
+                    _npcBodyMesh = Instantiate(skin.sharedMesh);
+                    _npcBodyMesh.bindposes = poses;
+                    skin.sharedMesh = _npcBodyMesh;
+
+                    // Static pose. The conservative skin bounds extend below the soles.
+                    var baked = new Mesh();
+                    skin.BakeMesh(baked, false);
+                    baked.RecalculateBounds();
+                    var bounds = baked.bounds;
+                    Destroy(baked);
+                    float scale = skin.transform.lossyScale.x;
+                    skin.updateWhenOffscreen = false;
+                    skin.localBounds = new Bounds(bounds.center / scale, bounds.size / scale);
+                }
+            }
+            if (skin.sharedMesh != _npcBodyMesh) skin.updateWhenOffscreen = true;
+        }
 
         Bounds bb = NpcBounds(rs);
         if (bb.size.y < 1e-4f) { Destroy(model); return false; }
@@ -1552,6 +1581,7 @@ public sealed partial class RailPracticeManager
         return bb;
     }
 
+    Mesh _npcBodyMesh;
     Transform _nameplate;
 
     void UpdateNpc()
@@ -1565,7 +1595,7 @@ public sealed partial class RailPracticeManager
             var want = Quaternion.LookRotation(to.normalized, Vector3.up);
             _npc.transform.rotation = Quaternion.Slerp(_npc.transform.rotation, want, Time.deltaTime * 3f);
         }
-        if (_npcBody != null) _npcBody.localPosition = new Vector3(0f, Mathf.Sin(Time.time * 1.6f) * 0.006f, 0f);
+        if (_npcBody != null && _npcBodyMesh == null) _npcBody.localPosition = new Vector3(0f, Mathf.Sin(Time.time * 1.6f) * 0.006f, 0f);
 
         bool show = Time.unscaledTime < _npcBubbleUntil;
         if (_npcBubbleRoot.gameObject.activeSelf != show) _npcBubbleRoot.gameObject.SetActive(show);

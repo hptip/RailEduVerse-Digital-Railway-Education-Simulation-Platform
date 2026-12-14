@@ -63,7 +63,19 @@ public sealed class RailwayBimZoneViewer : MonoBehaviour
         controller.bridge = productionLoader.ActiveAdapter;
     }
 
-    internal bool OpenScope(RailwayBimSelectionScope scope, bool focusAnyGroup = false)
+    internal bool LoadingSelection => requested != ActiveZone || NeedsScopeLoad();
+
+    internal void CancelPendingSelection()
+    {
+        requested = ActiveZone;
+        requestedScope = null;
+        requestedFocus = false;
+        pendingBridgeAsset = pendingBridgeGroup = null;
+        pendingInfrastructure = null;
+        pendingGroupFocus = null;
+    }
+
+    internal bool OpenScope(RailwayBimSelectionScope scope, bool focusAnyGroup = false, bool selectionOnly = false)
     {
         // The scope keeps all IDs. The route-level view reuses whichever zone is
         // already visible rather than loading the entire 17-scene environment.
@@ -71,6 +83,12 @@ public sealed class RailwayBimZoneViewer : MonoBehaviour
         var desired = scope.Zones.Where(zone => zones.Any(z => z.id == zone)).ToArray();
         if (desired.Length == 0) return false;
         string anchor = desired.Contains(ActiveZone) ? ActiveZone : desired[0];
+        // A tree click should not load the entire route or queue a group-midpoint focus.
+        if (selectionOnly)
+        {
+            OpenInternal(anchor, false, null);
+            return LoadingSelection;
+        }
         OpenInternal(anchor, false, desired);
         if ((!scope.IsSection && !focusAnyGroup) || anchor == DetailedZone || ActiveZone == anchor && !NeedsScopeLoad()) return false;
         pendingGroupFocus = scope;
@@ -248,9 +266,9 @@ public sealed class RailwayBimZoneViewer : MonoBehaviour
                 foreach (var instance in incoming.Values) Destroy(instance);
                 if (failed && requested == target)
                 {
-                    requested = ActiveZone;
-                    requestedScope = null;
-                    pendingGroupFocus = null;
+                    CancelPendingSelection();
+                    if (controller.cameraController.xrPresentation)
+                        controller.GetComponent<RailwayBimVrPresentation>()?.CancelView();
                 }
                 if (incoming.Count > 0) releaseAssets = true;
                 continue;

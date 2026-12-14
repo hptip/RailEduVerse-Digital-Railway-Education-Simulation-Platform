@@ -13,7 +13,7 @@ namespace BIM4D.AI.Speech
     /// Gọi backend proxy (Cloudflare Worker) -> MetaConnect POST /v1/audio/speech. Unity KHÔNG BAO GIỜ giữ khóa MetaConnect.
     /// Hợp đồng với proxy: POST {proxy}/v1/tts  JSON {text, lang, model, voice, speed}  + header X-App-Key  -> audio/wav.
     /// Lỗi trả theo envelope MetaConnect: {"error":{"code","message","retry_after_seconds"}}.
-    /// Chỉ dùng UnityWebRequest (Editor/Windows); WAV được kiểm tra bằng BIMWavParser ở thread nền.
+    /// Chỉ dùng UnityWebRequest (Editor/Windows); WebGL kiểm tra WAV trên luồng chính.
     /// </summary>
     public sealed class MetaConnectTTSClient : IBIMTextToSpeechProvider
     {
@@ -106,12 +106,16 @@ namespace BIM4D.AI.Speech
 
                     byte[] data = req.downloadHandler.data;
                     string requestId = req.GetResponseHeader("X-Request-Id");
-                    var parsed = await Task.Run(() =>
+                    (bool ok, BIMTtsAudio a, string e) ParseWav()
                     {
-                        BIMTtsAudio a; string e;
-                        bool ok = BIMWavParser.TryParse(data, out a, out e);
-                        return (ok, a, e);
-                    });
+                        bool ok = BIMWavParser.TryParse(data, out var audio, out var error);
+                        return (ok, audio, error);
+                    }
+#if UNITY_WEBGL && !UNITY_EDITOR
+                    var parsed = ParseWav();
+#else
+                    var parsed = await Task.Run(ParseWav, ct);
+#endif
                     ct.ThrowIfCancellationRequested();
                     if (!parsed.ok)
                         throw new BIMTtsException(BIMTtsErrorCode.InvalidAudio, "Âm thanh nhận về không hợp lệ: " + parsed.e, 0f, req.responseCode, requestId);

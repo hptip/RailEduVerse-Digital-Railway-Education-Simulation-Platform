@@ -39,6 +39,7 @@ public sealed partial class RailwayBimController
 
     internal void SelectGroup(RailwayBimSelectionScope scope)
     {
+        CancelSelectionView();
         ReleaseViewEffects();
         RestoreIsolation();
         bridge?.Clear();
@@ -50,6 +51,13 @@ public sealed partial class RailwayBimController
         bool focusPending = desktopNavigation && zoneViewer?.OpenScope(scope) == true;
         zoneViewer?.RefineGroupView(scope);
         RefreshScopeView();
+        if (!desktopNavigation)
+        {
+            // Keep the loaded geometry if it already supplies a usable highlight.
+            if (outline.HighlightedRenderers == 0 && zoneViewer != null)
+                zoneViewer.OpenScope(scope, selectionOnly: true);
+            RequestSelectionView();
+        }
         if (desktopNavigation && scope.IsSection && !focusPending) FocusSelected();
         RailwayBimExplorer.Audit($"BimScope,{scope.Key},{scope.AssetIds.Count},{string.Join("|", scope.Zones)}");
         Changed?.Invoke();

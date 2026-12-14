@@ -80,7 +80,22 @@ public sealed class RailwayBimVrPresentation:MonoBehaviour
     }
     IEnumerator Start(){while(!controller.Ready&&controller.enabled)yield return null;if(WantsHeadset())SetVrMode(true);}
     internal bool WantsHeadset()=>!UttWebPresentation.Active && (Application.platform==RuntimePlatform.Android||XRSettings.isDeviceActive);
-    void RequestView(){if(IsVr)pendingView=true;}
+    bool pendingSelection;
+    internal void CancelView() => pendingView = pendingSelection = false;
+
+    void RequestView()
+    {
+        if (!IsVr) return;
+        pendingSelection = false;
+        pendingView = true;
+    }
+
+    internal void RequestSelectionView()
+    {
+        if (!IsVr) return;
+        pendingView = false;
+        pendingSelection = true;
+    }
     static bool Typing()=>EventSystem.current?.currentSelectedGameObject?.GetComponent<TMP_InputField>()?.isFocused==true;
     void Update()
     {
@@ -123,13 +138,21 @@ public sealed class RailwayBimVrPresentation:MonoBehaviour
     }
     void LateUpdate()
     {
-        if(!IsVr||!controller.Ready)return;if(pendingView){pendingView=false;MoveToCurrentView();}
+        if (!IsVr || !controller.Ready) return;
+        if (pendingView) { pendingView = false; MoveToCurrentView(); }
         foreach (var pointer in handPointers) UpdateHandPointer(pointer);
         foreach(var ray in rays)
         {
             if(ray==null||!ray.isActiveAndEnabled||!ray.selectInput.ReadWasPerformedThisFrame())continue;
             if(ray.TryGetCurrentUIRaycastResult(out var ui)&&(IsBimPanelHit(ui)||!ray.TryGetCurrent3DRaycastHit(out var solid)||ui.distance<=solid.distance+.02f))continue;
             var origin=ray.rayOriginTransform!=null?ray.rayOriginTransform:ray.transform;controller.UsePointer(new Ray(origin.position,origin.forward));
+        }
+        // A pointer selection this frame supersedes any earlier tree request.
+        if (pendingSelection && controller.zoneViewer?.LoadingSelection != true)
+        {
+            pendingSelection = false;
+            if (controller.outline.TryGetOffscreenTarget(out var target))
+                FrameOffscreenPart(target);
         }
     }
     sealed class HandPointer
@@ -267,6 +290,7 @@ public sealed class RailwayBimVrPresentation:MonoBehaviour
         {
             keyboard.Close();RestoreRaySettings();statusOriginal?.Restore();statusOriginal=null;foreach(var pane in panes){pane.original.Restore();if(pane.canvas!=null)Destroy(pane.canvas.gameObject);}panes.Clear();leftPane=assetPane=null;
             dashboard.SetExplorerVrLayout(false, false);
+            CancelView();
             IsVr=false;controller.cameraController.xrPresentation=false;desktop.enabled=true;var listener=desktop.GetComponent<AudioListener>();if(listener!=null)listener.enabled=true;
             if(reusedRig&&Origin?.Camera!=null){Origin.Camera.enabled=false;var xrListener=Origin.Camera.GetComponent<AudioListener>();if(xrListener!=null)xrListener.enabled=false;}
             if(ownedRig!=null)Destroy(ownedRig);ownedRig=null;Origin=null;dashboardCanvas.gameObject.SetActive(visible);ApplySidebar(false);ApplySidebar(true);controller.cameraController.SetFreeMode(!visible);
@@ -321,6 +345,42 @@ public sealed class RailwayBimVrPresentation:MonoBehaviour
             pane.canvas.transform.SetPositionAndRotation(point,rotation);
         }
     }
+    static bool InView(Camera eye, Vector3 point, Camera.MonoOrStereoscopicEye side)
+    {
+        var p = eye.WorldToViewportPoint(point, side);
+        return p.z > eye.nearClipPlane && p.z < eye.farClipPlane &&
+               p.x > .05f && p.x < .95f && p.y > .05f && p.y < .95f;
+    }
+
+    void FrameOffscreenPart(Bounds target)
+    {
+        var eye = Origin?.Camera;
+        if (!eye) return;
+        var head = eye.transform;
+        float distance = Mathf.Max(1.2f, eye.nearClipPlane + .2f,
+            RailwayBimCamera.FitDistance(target, head.rotation, eye.fieldOfView, eye.aspect, .72f, .72f));
+        Physics.SyncTransforms();
+        for (int i = 0; i < 12 && distance < eye.farClipPlane; i++, distance *= 1.35f)
+        {
+            var position = target.center - head.forward * distance;
+            position.y = Mathf.Max(position.y, target.max.y + .3f);
+            if (Physics.CheckSphere(position, .15f, ~0, QueryTriggerInteraction.Ignore)) continue;
+
+            // Predict the translated view in both eyes without changing the tracked pose.
+            var delta = position - head.position;
+            var point = target.center - delta;
+            if (eye.stereoEnabled
+                ? !InView(eye, point, Camera.MonoOrStereoscopicEye.Left) ||
+                  !InView(eye, point, Camera.MonoOrStereoscopicEye.Right)
+                : !InView(eye, point, Camera.MonoOrStereoscopicEye.Mono)) continue;
+
+            Origin.transform.position += delta;
+            if (visible) PlacePanel(true);
+            return;
+        }
+        controller.Message("Không tìm được góc nhìn an toàn. Hãy nhìn ngang và chọn lại cấu kiện.");
+    }
+
     void MoveToCurrentView()
     {
         if(Origin?.Camera==null)return;var head=Origin.Camera.transform;var bounds=controller.cameraController.FocusBounds;var direction=Vector3.ProjectOnPlane(head.forward,Vector3.up).normalized;if(direction.sqrMagnitude<.1f)direction=Origin.transform.forward;

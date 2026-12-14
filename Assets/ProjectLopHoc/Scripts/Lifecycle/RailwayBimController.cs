@@ -106,7 +106,8 @@ public sealed partial class RailwayBimController:MonoBehaviour
         RestoreIsolation();
         SelectedID = null;
         RefreshOutline();
-        if (focus) FocusSelected();
+        if (cameraController.xrPresentation) RequestSelectionView();
+        else if (focus) FocusSelected();
         Changed?.Invoke();
         return true;
     }
@@ -208,13 +209,30 @@ public sealed partial class RailwayBimController:MonoBehaviour
         Store.Require(id);string expected=Level==0?"Segment":Level==1?"Block":"Component";if(Store.Assets[id].AssetType!=expected)throw new ArgumentException("Sai cấp lựa chọn");
         GroupSelection = null;
         bridge?.Clear();
-        if(SelectedID!=id)RestoreIsolation();SelectedID=id;RefreshOutline();Changed?.Invoke();if(!suppressFocus)FocusSelected();
+        if (!suppressFocus) CancelSelectionView();
+        if(SelectedID!=id)RestoreIsolation();SelectedID=id;RefreshOutline();Changed?.Invoke();
+        if (!suppressFocus) RequestSelectionView();
+    }
+
+    internal void CancelSelectionView()
+    {
+        if (!cameraController.xrPresentation) return;
+        zoneViewer?.CancelPendingSelection();
+        GetComponent<RailwayBimVrPresentation>()?.CancelView();
+    }
+
+    void RequestSelectionView()
+    {
+        if (cameraController.xrPresentation)
+            GetComponent<RailwayBimVrPresentation>()?.RequestSelectionView();
+        else FocusSelected();
     }
     public void Locate(string id) => Locate(id, true);
     public void Locate(string id, bool focus)
     {
         GroupSelection = null;
         ReleaseViewEffects();
+        CancelSelectionView();
         if(zoneViewer?.OpenInfrastructureAsset(id,focus)==true)return;
         bool bridgeContext = zoneViewer == null || zoneViewer.ActiveZone == RailwayBimZoneViewer.BridgeZone;
         if ((bridgeContext && SelectBridge(id, focus || SelectedBridge == null)) || zoneViewer?.OpenBridgeAsset(id) == true) return;
@@ -226,11 +244,13 @@ public sealed partial class RailwayBimController:MonoBehaviour
             if (cameraController.ExplorerControls && asset.AssetType == "Component" && Level == 2 && BlockID == asset.BlockID) Select(id);
             else if(asset.AssetType=="Segment"){SetOverview();Select(id);}else{SetOverview();Select(asset.SegmentID);EnterDetails();if(asset.AssetType=="Block")Select(id);else{Select(asset.BlockID);EnterDetails();Select(id);}}
         }
-        finally{suppressFocus=false;}if(focus)FocusSelected();
+        finally{suppressFocus=false;}
+        if (cameraController.xrPresentation || focus) RequestSelectionView();
     }
 
     public void ClearSelection()
     {
+        CancelSelectionView();
         if (SelectedID == null && SelectedBridge == null && GroupSelection == null) return;
         GroupSelection = null;
         ViewModes.Reset();
@@ -247,7 +267,7 @@ public sealed partial class RailwayBimController:MonoBehaviour
         {
             SegmentID=SelectedID;Level=1;foreach(var proxy in overview.Values)proxy.gameObject.SetActive(proxy.assetID!=SegmentID);visible.Clear();
             var bs=catalog.blocks.Where(b=>b.segmentID==SegmentID).ToArray();for(int i=0;i<blockPool.Count;i++){var p=blockPool[i];p.gameObject.SetActive(i<bs.Length);if(i>=bs.Length)continue;var b=bs[i];p.Bind(b.id,Registered(b.id));p.transform.SetPositionAndRotation(b.position,b.rotation);Assign(p,b.overview,b.materials);visible.Add(b.id,p);}
-            cameraController.Focus(segments[SegmentID].bounds,1);
+            if(!suppressFocus || !cameraController.xrPresentation)cameraController.Focus(segments[SegmentID].bounds,1);
         }
         else
         {
@@ -257,7 +277,7 @@ public sealed partial class RailwayBimController:MonoBehaviour
                 string id=BlockID+"-"+catalog.parts[i].key;
                 partPool[i].Bind(id,Registered(id));
             }
-            cameraController.Focus(b.bounds,2);
+            if(!suppressFocus || !cameraController.xrPresentation)cameraController.Focus(b.bounds,2);
         }
         SelectedID=null;LastTransitionMilliseconds=(Time.realtimeSinceStartupAsDouble-started)*1000;Changed?.Invoke();
     }
@@ -268,7 +288,7 @@ public sealed partial class RailwayBimController:MonoBehaviour
         else if(Level==1){string id=SegmentID;SetOverview();SelectedID=id;cameraController.Restore(0,cameraController.zoneBounds);RefreshOutline();Changed?.Invoke();}
     }
     public void SetOverview()
-    {ReleaseViewEffects();bridge?.Clear();RestoreIsolation();outline.Clear();detailRoot.gameObject.SetActive(false);foreach(var p in blockPool)p.gameObject.SetActive(false);foreach(var p in overview.Values)p.gameObject.SetActive(true);visible.Clear();Level=0;SelectedID=null;SegmentID=null;BlockID=null;cameraController.Restore(0,cameraController.zoneBounds);Changed?.Invoke();}
+    {ReleaseViewEffects();bridge?.Clear();RestoreIsolation();outline.Clear();detailRoot.gameObject.SetActive(false);foreach(var p in blockPool)p.gameObject.SetActive(false);foreach(var p in overview.Values)p.gameObject.SetActive(true);visible.Clear();Level=0;SelectedID=null;SegmentID=null;BlockID=null;if(!suppressFocus || !cameraController.xrPresentation)cameraController.Restore(0,cameraController.zoneBounds);Changed?.Invoke();}
     public BimAssetProxy Visible(string id)
     {if(overview.TryGetValue(id,out var proxy)&&Level==0)return proxy;if(visible.TryGetValue(id,out proxy)&&Level==1)return proxy;if(Level==2)return partPool.FirstOrDefault(p=>p.assetID==id);return null;}
     void RefreshOutline()
@@ -323,17 +343,23 @@ public sealed partial class RailwayBimController:MonoBehaviour
         RefreshOutline();Changed?.Invoke();
     }
     public void RestoreIsolation(){foreach(var item in isolated)if(item.Key!=null)item.Key.enabled=item.Value;isolated.Clear();}
+    bool PickBridge(string id)
+    {
+        CancelSelectionView();
+        return SelectBridge(id, !suppressFocus);
+    }
+
     public bool Pick(Ray ray,bool cycle=false)
     {
         if (!ViewingDetailedZone)
-            return bridge != null && bridge.TryPick(ray, out var pickedBridge) && SelectBridge(pickedBridge.assetId, !suppressFocus);
+            return bridge != null && bridge.TryPick(ray, out var pickedBridge) && PickBridge(pickedBridge.assetId);
         var hits=Physics.RaycastAll(ray,2000,~0,QueryTriggerInteraction.Ignore).OrderBy(h=>h.distance).ToArray();var valid=new List<BimAssetProxy>();
         foreach(var hit in hits){
             if (valid.Count == 0 && bridge != null)
             {
                 var identity = hit.collider.GetComponentInParent<BridgeBimIdentity>();
                 if (bridge.Owns(identity) && bridge.TryGetGlobalId(identity.GlobalId, out var entry))
-                    return SelectBridge(entry.assetId, !suppressFocus);
+                    return PickBridge(entry.assetId);
             }
             var proxy=hit.collider.GetComponent<BimAssetProxy>();if(proxy==null){if(valid.Count==0)return false;break;}if(!proxy.GetComponent<Renderer>().enabled||!Store.Assets.TryGetValue(proxy.assetID,out var a))continue;string expected=Level==0?"Segment":Level==1?"Block":"Component";if(a.AssetType==expected&&!valid.Contains(proxy))valid.Add(proxy);if(!cycle&&valid.Count>0)break;}
         if(valid.Count==0)return false;int index=cycle?valid.FindIndex(p=>p.assetID==SelectedID):-1;Select(valid[(index+1)%valid.Count].assetID);return true;

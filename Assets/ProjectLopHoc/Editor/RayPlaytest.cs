@@ -369,16 +369,33 @@ public static class RayPlaytest
     static void RunExtraTests()
     {
         W("— Đốc công, sổ tay, bài được giao, dụng cụ —");
+        var worker = ((GameObject)Get("_npc"))?.transform.Find("Than/OldWorker");
+        Check(worker != null, "Đã nạp OldWorker từ GLB thay vì dùng hình khối dự phòng");
+        if (worker != null)
+        {
+            var renderers = worker.GetComponentsInChildren<Renderer>();
+            Check(renderers.Length > 0, "OldWorker có renderer đang hoạt động");
+            if (renderers.Length > 0)
+            {
+                Bounds bounds = renderers[0].bounds;
+                foreach (var renderer in renderers) bounds.Encapsulate(renderer.bounds);
+                var head = Array.Find(worker.GetComponentsInChildren<Transform>(), t => t.name == "mixamorig:Head_06");
+                Check(head != null && head.position.y - bounds.min.y > bounds.size.y * .7f &&
+                    head.position.y < bounds.max.y, "Xương đầu nằm trong phần trên của mô hình đốc công");
+                Check(Mathf.Abs(bounds.size.y - 1.75f) < 0.02f, $"Chiều cao đốc công {bounds.size.y:F3} m");
+                Check(Mathf.Abs(bounds.min.y - worker.parent.position.y) < 0.02f, "Chân đốc công sát gốc thân");
+            }
+        }
         Check(Get("_npc") != null && Get("_worldBoard") != null && Get("_mapPanel") != null, "Có đốc công, bảng nhiệm vụ trong khu vực, sơ đồ");
         var prim = GameObject.CreatePrimitive(PrimitiveType.Cube);
         var defShader = prim.GetComponent<Renderer>().sharedMaterial.shader;
         UnityEngine.Object.Destroy(prim);
         int bad = 0;
         foreach (var root in new[] { (GameObject)Get("_npc"), (GameObject)Get("_worldBoard") })
-            foreach (var r in root.GetComponentsInChildren<MeshRenderer>(true))
+            foreach (var r in root.GetComponentsInChildren<Renderer>(true))
                 if (r.sharedMaterial == null || r.sharedMaterial.shader == defShader && mgr.obstacleMaterial != null && mgr.obstacleMaterial.shader != defShader) bad++;
         Check(bad == 0, $"Đốc công và bảng nhiệm vụ dùng vật liệu có trong bản build (không bị hồng trên Web) – {bad} chi tiết sai");
-        foreach (var r in ((GameObject)Get("_npc")).GetComponentsInChildren<MeshRenderer>(true)) { W($"  Shader đốc công: {r.sharedMaterial.shader.name}"); break; }
+        foreach (var r in ((GameObject)Get("_npc")).GetComponentsInChildren<Renderer>(true)) { W($"  Shader đốc công: {r.sharedMaterial?.shader?.name}"); break; }
 
         Call("OpenBook", 5);
         Check(GO("_bookPanel").activeSelf && Txt("_bookText").Contains("Nứt ray") && Txt("_bookText").Contains("Trình tự"), "Sổ tay mở đúng mục Nứt ray");
@@ -451,6 +468,16 @@ public static class RayPlaytest
             switch (shot)
             {
                 case 0:
+                    var npc = (GameObject)Get("_npc");
+                    if (npc != null)
+                    {
+                        var target = npc.transform.position + Vector3.up * 1.05f;
+                        var plate = (Transform)Get("_nameplate");
+                        var rotation = plate.rotation;
+                        plate.rotation = Quaternion.LookRotation(-npc.transform.forward);
+                        try { Render(Path.Combine(dir, "rp_doccong.png"), target + npc.transform.forward * 2.3f, target, false); }
+                        finally { plate.rotation = rotation; }
+                    }
                     Set("_toolBusy", false);
                     Call("StartMode", 1); // bài hướng dẫn: đủ 8 loại lỗi theo thứ tự
                     break;

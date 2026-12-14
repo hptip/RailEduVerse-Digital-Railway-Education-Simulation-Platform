@@ -205,6 +205,7 @@ public sealed partial class RailPracticeManager : MonoBehaviour
 
     void OnDestroy()
     {
+        if (_npcBodyMesh != null) Destroy(_npcBodyMesh);
         if (Instance == this) Instance = null;
     }
 

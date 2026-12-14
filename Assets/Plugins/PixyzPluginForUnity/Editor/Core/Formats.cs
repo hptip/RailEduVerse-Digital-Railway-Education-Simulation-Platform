@@ -77,6 +77,9 @@ namespace Pixyz.Plugin4Unity
                         extensions.Remove(unitySupportedFormat);
                     }
                     
+                    // glTFast owns these formats. Unity rejects both importers on duplicate registration.
+                    extensions.Remove(".glb");
+                    extensions.Remove(".gltf");
                     _SupportedFormatsScriptedImporter = extensions.ToArray();
                 }
 

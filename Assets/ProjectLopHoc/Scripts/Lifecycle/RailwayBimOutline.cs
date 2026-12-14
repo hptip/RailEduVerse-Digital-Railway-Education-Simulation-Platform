@@ -29,9 +29,37 @@ public sealed class RailwayBimOutline : MonoBehaviour
         vrPresentation = vr;
     }
 
-    internal bool RendersOn(Camera camera) =>
-        camera != null && camera == (vrPresentation != null && vrPresentation.IsVr
-            ? vrPresentation.Origin?.Camera : desktopCamera);
+    Camera ViewCamera => vrPresentation != null && vrPresentation.IsVr
+        ? vrPresentation.Origin?.Camera : desktopCamera;
+
+    internal bool RendersOn(Camera camera) => camera != null && camera == ViewCamera;
+
+    // Test each highlighted part separately. A group may span empty space between zones.
+    internal bool TryGetOffscreenTarget(out Bounds target)
+    {
+        target = default;
+        var camera = ViewCamera;
+        if (!camera || !camera.isActiveAndEnabled) return false;
+        Plane[] EyePlanes(Camera.StereoscopicEye eye) => GeometryUtility.CalculateFrustumPlanes(
+            camera.GetStereoProjectionMatrix(eye) * camera.GetStereoViewMatrix(eye));
+        var left = camera.stereoEnabled ? EyePlanes(Camera.StereoscopicEye.Left)
+            : GeometryUtility.CalculateFrustumPlanes(camera);
+        var right = camera.stereoEnabled ? EyePlanes(Camera.StereoscopicEye.Right) : null;
+        float nearest = float.PositiveInfinity;
+        foreach (var source in Sources)
+        {
+            if (!IsRenderable(source) || SubmeshCount(source) == 0 || (camera.cullingMask & (1 << source.gameObject.layer)) == 0) continue;
+            var bounds = source.bounds;
+            if (!(bounds.size.sqrMagnitude > 0f)) continue;
+            if (GeometryUtility.TestPlanesAABB(left, bounds) ||
+                (right != null && GeometryUtility.TestPlanesAABB(right, bounds))) return false;
+            float distance = bounds.SqrDistance(camera.transform.position);
+            if (distance >= nearest) continue;
+            nearest = distance;
+            target = bounds;
+        }
+        return nearest < float.PositiveInfinity;
+    }
 
     public void Show(IEnumerable<Renderer> sources)
     {

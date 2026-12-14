@@ -10,7 +10,8 @@ public sealed class RailwayBimOutlineFeature : ScriptableRendererFeature
 
     public override void Create() => pass = new OutlinePass
     {
-        renderPassEvent = RenderPassEvent.AfterRenderingTransparents
+        // Composite before transparent world-space panels and pointers.
+        renderPassEvent = RenderPassEvent.AfterRenderingSkybox
     };
 
     public override void AddRenderPasses(ScriptableRenderer renderer, ref RenderingData renderingData)
@@ -22,8 +23,8 @@ public sealed class RailwayBimOutlineFeature : ScriptableRendererFeature
             if (!outline.RendersOn(camera) || !outline.HasVisibleSource(camera.cullingMask) ||
                 outline.maskMaterial == null || outline.outlineMaterial == null) continue;
             pass.Selection = outline;
-            // URP renders a non-default camera viewport into its own intermediate before the final viewport blit.
-            pass.requiresIntermediateTexture = !renderingData.cameraData.isDefaultViewport;
+            // Keep the scene color available across the XR mask and composite passes.
+            pass.requiresIntermediateTexture = camera.stereoEnabled || !renderingData.cameraData.isDefaultViewport;
             renderer.EnqueuePass(pass);
             return;
         }
@@ -81,7 +82,7 @@ public sealed class RailwayBimOutlineFeature : ScriptableRendererFeature
                 data.mask = mask;
                 data.material = Selection.outlineMaterial;
                 builder.UseTexture(mask, AccessFlags.Read);
-                builder.SetRenderAttachment(color, 0, AccessFlags.Write);
+                builder.SetRenderAttachment(color, 0, AccessFlags.ReadWrite);
                 builder.SetRenderFunc(static (CompositeData data, RasterGraphContext context) =>
                     Blitter.BlitTexture(context.cmd, data.mask, new Vector4(1, 1, 0, 0), data.material, 1));
             }
